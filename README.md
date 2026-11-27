@@ -2,10 +2,63 @@
 
 Recebeu este pacote para revisão? Comece por **[LEIA-ME-PRIMEIRO.md](LEIA-ME-PRIMEIRO.md)**.
 
-**Revisão atual:** [relatório de 28/09/2026](docs/REVIEW_2026-09-28.md) e
+**Auditoria do projeto:** [inventário de 26/11/2026](docs/PROJECT_AUDIT_2026-11-26.md).
+Referências anteriores: [revisão de 28/09/2026](docs/REVIEW_2026-09-28.md) e
 [guia de desenvolvimento modular](docs/MODULAR_DEVELOPMENT.md).
 
 Para editar as telas: `npm ci` e `npm run dev` (execução local por padrão).
+
+## Visão geral do projeto
+
+O ETHRA é um ERP/HIS modular para gestão hospitalar. A interface React/Vite apresenta
+os fluxos; módulos em `src/modules/` concentram services, configurações e componentes
+de domínio; gateways validam e executam operações sensíveis no backend. Rotas e
+permissões ficam em `src/config/` e `src/modules/administration/`.
+
+| Pasta                                         | Responsabilidade                                                                                                                                                              |
+| --------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `src/pages/`, `src/components/`, `src/hooks/` | Telas, composição visual e hooks compartilhados.                                                                                                                              |
+| `src/modules/`                                | Domínios: Administração, Processos, Compras, Fornecedores, Contratos, Estoque, Financeiro, Governança, Privacidade, Integrações, Assistência, Regulação, Faturamento e filas. |
+| `src/platform/`, `src/core/`, `src/lib/`      | Fronteiras de runtime/dados, contratos comuns e infraestrutura transversal.                                                                                                   |
+| `base44/entities/`, `base44/functions/`       | Schemas e gateways Base44 usados pelo ambiente hospedado atual.                                                                                                               |
+| `server/local/`                               | Backend isolado para desenvolvimento local; usa SQLite e arquivos locais, não é o backend de produção.                                                                        |
+| `migration/postgres/`                         | Baseline PostgreSQL gerado para portabilidade; não contém dados nem migração pronta.                                                                                          |
+| `scripts/`, `tests/`                          | Verificadores, inventário/empacotamento e testes automatizados.                                                                                                               |
+| `docs/`, `public/`                            | Documentação do produto/desenvolvimento e assets estáticos.                                                                                                                   |
+
+O provider de produção atual é Base44. A persistência institucional continua nas
+entities do Base44; SQLite é somente para execução local. O alvo recomendado para uma
+futura saída do provider é PostgreSQL gerenciado, mas o baseline em
+`migration/postgres/` ainda precisa de RLS, constraints, auth, storage, migração de dados,
+reconciliação e homologação. Não trate esse SQL como banco operacional.
+
+## Publicar a interface na Vercel (mantendo Base44)
+
+Esta primeira implantação hospeda somente o frontend estático. Autenticação,
+persistência, arquivos privados e gateways continuam no Base44; não configure o servidor
+SQLite local como API de produção. O `vercel.json` habilita deep links do React Router,
+e o build na Vercel omite o plugin de edição/preview do Base44 Builder, mantendo o SDK
+Base44 necessário ao runtime da aplicação.
+
+Configure o projeto Vercel com:
+
+- Framework: Vite; diretório raiz: raiz do repositório.
+- Node.js: 24.x; instalação: `npm ci`; build: `npm run build:base44`; saída: `dist`.
+- Variáveis de ambiente de build, nos ambientes necessários:
+  - `VITE_ETHRA_RUNTIME=base44`
+  - `VITE_BASE44_APP_ID`
+  - `VITE_BASE44_APP_BASE_URL`
+  - `VITE_BASE44_FUNCTIONS_VERSION`
+
+Os três últimos valores são identificadores/configuração pública do app Base44. Toda
+variável `VITE_*` é incorporada ao bundle do navegador: nunca coloque senhas, tokens ou
+segredos nela. Depois do deploy, configure o domínio Vercel e os redirects/origens
+permitidos no Base44 e teste login, rotas protegidas, functions e acesso a arquivos
+privados em um ambiente autorizado. Preview/produção não devem apontar para dados
+institucionais sem autorização e homologação.
+
+Consulte a documentação oficial da [Vercel para Vite](https://vercel.com/docs/frameworks/frontend/vite)
+e [variáveis de ambiente Vite](https://vite.dev/guide/env-and-mode.html).
 
 **Apresentação com dados fictícios:** abra `INICIAR-DEMONSTRACAO.cmd` ou execute
 `npm run local:demo` com o servidor parado. Veja o [roteiro de demonstração](docs/DEMONSTRACAO_GUIADA.md).
@@ -13,7 +66,7 @@ Para editar as telas: `npm ci` e `npm run dev` (execução local por padrão).
 ## Executar no seu PC, sem Base44
 
 Esta cópia inclui um runtime **local de desenvolvimento** com login, SQLite persistente,
-arquivos privados e execução dos 27 gateways originais. As telas e os services continuam
+arquivos privados e execução dos 29 gateways existentes. As telas e os services continuam
 usando as mesmas fronteiras de domínio. Não contém banco nem PDFs do hospital.
 
 Use **Node.js 24.x LTS**. No Windows, abra `INICIAR-ETHRA.cmd`; para preparar pelo terminal:
@@ -76,21 +129,22 @@ A instalação é definida por `package-lock.json`. A validação não exige cre
 não inicia simulações e não invoca functions nem grava processos/pacientes. Ela verifica
 código e produz o build frontend. A instalação de dependências pode precisar de rede.
 
-Ambiente usado nesta entrega: Node.js 20.20.2 e npm 10.8.2. O backend usa Deno na
+Ambiente usado nesta revisão: Node.js 24.19.0 e npm 11.7.0. O backend usa Deno na
 plataforma; a execução das functions em Deno não faz parte do comando de validação estática.
 
 | Comando                           | O que verifica                                                                                                          |
 | --------------------------------- | ----------------------------------------------------------------------------------------------------------------------- |
 | `npm run format:check`            | Formatação das fontes próprias e documentação                                                                           |
 | `npm run check:architecture`      | Imports locais, camadas, ciclos, rotas/permissões, schemas, ausência do LAB e acoplamento de provider fora dos adapters |
-| `npm run check:portability`       | Runtime ETHRA, Data Port, confinamento do SDK Base44 e consistência dos 25 adapters server-side                         |
+| `npm run check:portability`       | Runtime ETHRA, Data Port, confinamento do SDK Base44 e consistência dos 29 adapters server-side                         |
 | `npm run generate:postgres-model` | Regenera o baseline PostgreSQL a partir dos schemas ativos                                                              |
-| `npm run check:postgres-model`    | Detecta drift entre os 129 JSONC ativos e o alvo PostgreSQL                                                             |
+| `npm run check:postgres-model`    | Detecta drift entre os 134 JSONC ativos e o alvo PostgreSQL                                                             |
 | `npm run typecheck`               | Tipos do frontend, incluindo módulos/configuração/hooks; sem emitir arquivos                                            |
 | `npm run lint`                    | Regras e imports não utilizados nas fontes próprias cobertas pelo ESLint                                                |
-| `npm run check:functions`         | Bundle dos 25 entrypoints; resolve os imports locais sem executar funções                                               |
-| `npm test`                        | 464 testes isolados de domínio, Data Port, PostgreSQL target, runtime e gateways, sem banco institucional ou rede       |
-| `npm run build`                   | Build de distribuição do frontend                                                                                       |
+| `npm run check:functions`         | Bundle dos 29 entrypoints; resolve os imports locais sem executar funções                                               |
+| `npm test`                        | 1.615 testes isolados nesta revisão; um é ignorado sem o pacote oficial SIGTAP                                          |
+| `npm run build`                   | Build local de desenvolvimento, em `dist-local`                                                                         |
+| `npm run build:base44`            | Build do frontend com runtime Base44, em `dist` (comando usado na Vercel)                                               |
 | `npm run check`                   | Executa a sequência acima e interrompe em caso de falha                                                                 |
 | `npm run review:package`          | Gera pacote privado para code review, com manifesto SHA-256                                                             |
 | `npm run export:portable`         | Gera pacote portátil do ETHRA com código, schemas, adapters, testes, docs e manifesto; sem banco/credenciais            |
@@ -99,7 +153,8 @@ Os avisos de schemas legados rematerializados pela Base44 são explícitos e sep
 dos erros de arquitetura. Veja `docs/RETIRED_ARTIFACTS.md`. Não se deve apagar tabelas
 ou registros reais para silenciar esses avisos.
 
-Há uma suíte de 464 testes isolados cobrindo regras de domínio, Protocol-first, contratos,
+Há uma suíte de 1.615 testes isolados nesta revisão (1.614 passaram e um foi ignorado
+por ausência do pacote oficial SIGTAP local), cobrindo regras de domínio, Protocol-first, contratos,
 funding temporal, documentos profissionais, Almoxarifado, Faturamento, Financeiro,
 Clinical, Regulação, Agenda/Recepção, Guias, Leitos/Cirurgia, Ativos/Manutenção, Data Port, alvo PostgreSQL, portabilidade, runtime e kernel ERP/HIS. A prévia funcional isolada exercita componentes e gateways reais com banco em memória. Ainda faltam testes end-to-end autenticados no backend hospedado, multiusuário e de concorrência distribuída.
 `check:functions` mantém dependências `npm:`/HTTP externas ao bundle: não valida as
@@ -112,7 +167,7 @@ em `jsconfig.json`, `eslint.config.js` e `.prettierignore`; não há promessa de
 Leia `docs/CODE_REVIEW_GUIDE.md` e, em seguida:
 
 - `docs/ARCHITECTURE.md`: responsabilidades, dependências e exceções intencionais.
-- `docs/DATA_MODEL.md`: 129 schemas do produto agrupados por domínio.
+- `docs/DATA_MODEL.md`: 134 schemas ativos do produto agrupados por domínio.
 - `docs/DEVELOPER_PLAYBOOK.md`: regras de manutenção, auditoria e homologação.
 - `docs/REVIEW_FINDINGS.md`: riscos e limitações concretos para a revisão humana.
 - `docs/BILLING_PROFESSIONALS_CATALOG.md`: cadastro profissional, vínculos PJ/unidade, filtros e diagnóstico de valores.
@@ -167,10 +222,10 @@ tests/                       testes unitários de domínio, runtime e gateways
 docs/                        arquitetura, modelo de dados e guia de revisão
 ```
 
-Os 14 domínios são `administration`, `processes`, `purchases`, `suppliers`, `contracts`,
-`inventory`, `governance`, `finance`, `privacy`, `integrations`, `clinical`, `regulation` e
-`billing`, além de `queues`.
-Há 48 arquivos de services. Componentes existentes em `src/components/purchases`,
+Os domínios incluem `administration`, `processes`, `purchases`, `suppliers`, `contracts`,
+`inventory`, `governance`, `finance`, `privacy`, `integrations`, `clinical`, `regulation`,
+`billing` e `queues`; `cortex` é um módulo transversal. Há 50 páginas e 59 arquivos de
+services. Componentes existentes em `src/components/purchases`,
 `contracts`, `process` e `admin` são mantidos por compatibilidade; não representam
 implementações paralelas de regras de negócio.
 

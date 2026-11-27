@@ -12,7 +12,8 @@ export default defineConfig(async ({ mode }) => {
 
   const plugins = [react()];
 
-  if (runtime === 'base44') {
+  // Vercel serves the static app, so omit Builder-only editor and preview tooling.
+  if (runtime === 'base44' && !process.env.VERCEL) {
     const { default: base44 } = await import('@base44/vite-plugin');
     plugins.unshift(
       base44({

@@ -35,11 +35,14 @@ ETHRA Hospital OS
 │   │   ├── contracts/
 │   │   ├── inventory/
 │   │   ├── governance/
+│   │   ├── finance/
 │   │   ├── privacy/
 │   │   ├── integrations/
 │   │   ├── clinical/
 │   │   ├── regulation/
-│   │   └── billing/
+│   │   ├── billing/
+│   │   ├── queues/
+│   │   └── cortex/                   serviços transversais do assistente
 │   ├── pages/                     composição de telas/rotas
 │   ├── lib/                       infraestrutura transversal
 │   └── hooks/
@@ -88,6 +91,8 @@ SDKs de cloud/banco não entram em pages, components, services ou core. Persist�
 ### Rotas
 
 `src/config/routes.jsx` contém os grupos de rotas protegidas e a associação entre tela e permissão.
+As telas são carregadas sob demanda por rota; `src/App.jsx` fornece o fallback de
+carregamento durante a importação dinâmica.
 
 `src/App.jsx` deve permanecer pequeno: providers, rotas públicas, shell autenticado e montagem das configurações de rota.
 

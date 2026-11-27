@@ -4,7 +4,7 @@ export const SUPPORT_KNOWLEDGE = {
   sources: [
     {
       path: 'src/config/routes.jsx',
-      sha256: 'd5ebee039fcf3d782fd2e4a944d37864ce697d2425e360edf4972a114c402a6c',
+      sha256: '6ccb40d0063477914e1cd35cfe93a9a20a3cac9c0ded0044ebe7eef279a9e1af',
     },
     {
       path: 'src/modules/purchases/config/purchaseConfig.js',
@@ -28,7 +28,7 @@ export const SUPPORT_KNOWLEDGE = {
     },
     {
       path: 'docs/DEVELOPER_PLAYBOOK.md',
-      sha256: '662492134485ff1b56c3e5d7c39d217df50835ea810ab4285b8a139ed363590b',
+      sha256: '58d7e881a49277f9c49400561dc3ad31dfa4d35521cdae40d7cda17f6fd54772',
     },
     {
       path: 'docs/SECTOR_INBOX_WORKFLOW.md',

@@ -225,7 +225,7 @@ Executar:
 npm run check
 ```
 
-O comando inclui arquitetura, Data Port, drift PostgreSQL, portabilidade, bundles de todos os backends, a suíte automatizada atual e o build frontend. Nesta revisão, o conjunto contém 20 entrypoints e 271 testes isolados. Ainda é necessário ampliar testes integrados/end-to-end, multiusuário e concorrência, além de validar o runtime Deno hospedado; build não substitui essas verificações. Consulte `docs/VALIDATION_REPORT.md` e `docs/REVIEW_FINDINGS.md`.
+O comando inclui arquitetura, Data Port, drift PostgreSQL, portabilidade, bundles de todos os backends, a suíte automatizada atual e o build frontend. No inventário desta revisão há 29 entrypoints e 1.615 testes isolados (1.614 passaram; um teste de demonstração foi ignorado por ausência do pacote oficial SIGTAP local). Ainda é necessário ampliar testes integrados/end-to-end, multiusuário e concorrência, além de validar o runtime Deno hospedado; build não substitui essas verificações. Consulte `docs/VALIDATION_REPORT.md` e `docs/REVIEW_FINDINGS.md`.
 
 Checklist:
 

@@ -1,6 +1,6 @@
 # ETHRA Hospital OS — Portabilidade de Dados 2.0
 
-**Revisão:** 21/09/2026
+**Revisão:** 26/11/2026
 
 ## Objetivo
 
@@ -44,11 +44,10 @@ O adapter Base44 apenas traduz o contrato para o provider atual.
 
 ## Estado após a migração
 
-- 42 module services no projeto;
-- 26 services usam Data Port;
-- 26 services usam Runtime ETHRA para auth/functions/integrations quando necessário;
-- 0 acessos `ethraRuntime.entities` dentro de `src/modules`;
-- 0 SDK Base44 fora dos adapters autorizados.
+O inventário atual tem 59 arquivos de services em `src/modules/`; services de cálculo
+puro ou que chamam somente gateways não precisam usar Data Port. Os gates verificam
+que não há acesso `ethraRuntime.entities` nos módulos nem SDK Base44 fora dos adapters
+autorizados.
 
 Services puramente computacionais ou que chamam somente gateways não precisam de Data Port.
 
@@ -95,7 +94,7 @@ lê os schemas ativos do ETHRA e gera:
 - `migration/postgres/schema-manifest.json`
 - `migration/postgres/rls-source.json`
 
-O baseline atual contém **111 schemas**.
+O baseline atual contém **134 schemas ativos**.
 
 ### Estratégia de IDs
 
