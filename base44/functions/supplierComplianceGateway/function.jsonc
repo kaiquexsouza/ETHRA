@@ -1,0 +1,16 @@
+{
+  "name": "supplierComplianceGateway",
+  "entry": "entry.ts",
+  "automations": [
+    {
+      "name": "Regularidade fiscal diária",
+      "type": "scheduled",
+      "schedule_mode": "recurring",
+      "schedule_type": "cron",
+      "cron_expression": "0 11 * * *",
+      "description": "Recalcula validade das certidões dos fornecedores e, se habilitado, renova CND Federal próxima do vencimento.",
+      "function_args": { "action": "daily_status" },
+      "is_active": true,
+    },
+  ],
+}

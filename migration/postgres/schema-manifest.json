@@ -1,0 +1,17 @@
+{
+  "product": "ETHRA Hospital OS",
+  "target": "postgresql",
+  "generator_version": 1,
+  "source_schema_count": 134,
+  "source_sha256": "f5ed5be3898000bee27655f132c9ac1915870a0a25ec22313acf6c1140c37e4d",
+  "sql_file": "0001_ethra_schema.sql",
+  "target_schema": "ethra",
+  "id_strategy": "preserve-source-id-as-text",
+  "rls_translation_status": "not-automatic",
+  "foreign_key_translation_status": "not-automatic",
+  "notes": [
+    "RLS original is exported separately for manual policy translation.",
+    "Cross-table foreign keys are intentionally not inferred from *_id field names.",
+    "The generated DDL is a migration baseline, not a production cutover plan."
+  ]
+}

@@ -1,0 +1,125 @@
+{
+  "name": "FinancialSettlement",
+  "type": "object",
+  "properties": {
+    "organization_id": {
+      "type": "string"
+    },
+    "unit_id": {
+      "type": "string"
+    },
+    "title_id": {
+      "type": "string"
+    },
+    "title_type": {
+      "type": "string",
+      "enum": [
+        "payable",
+        "receivable"
+      ]
+    },
+    "settlement_date": {
+      "type": "string",
+      "format": "date"
+    },
+    "amount": {
+      "type": "number"
+    },
+    "financial_account_id": {
+      "type": "string"
+    },
+    "financial_account_name": {
+      "type": "string"
+    },
+    "payment_method": {
+      "type": "string",
+      "enum": [
+        "pix",
+        "ted",
+        "bank_transfer",
+        "boleto",
+        "cash",
+        "check",
+        "card",
+        "offset",
+        "other"
+      ]
+    },
+    "bank_reference": {
+      "type": "string"
+    },
+    "proof_file_uri": {
+      "type": "string"
+    },
+    "proof_file_name": {
+      "type": "string"
+    },
+    "invoice_file_uri": {
+      "type": "string"
+    },
+    "invoice_file_name": {
+      "type": "string"
+    },
+    "created_by_id": {
+      "type": "string"
+    },
+    "created_by_name": {
+      "type": "string"
+    },
+    "created_at": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "status": {
+      "type": "string",
+      "enum": [
+        "posted",
+        "reversed"
+      ],
+      "default": "posted"
+    },
+    "notes": {
+      "type": "string"
+    }
+  },
+  "required": [
+    "organization_id",
+    "unit_id",
+    "title_id",
+    "title_type",
+    "settlement_date",
+    "amount",
+    "created_by_id",
+    "created_at",
+    "status"
+  ],
+  "rls": {
+    "read": {
+      "$or": [
+        {
+          "data.organization_id": "{{user.data.organization_id}}"
+        },
+        {
+          "user_condition": {
+            "role": "admin"
+          }
+        }
+      ]
+    },
+    "create": {
+      "user_condition": {
+        "role": "admin"
+      }
+    },
+    "update": {
+      "user_condition": {
+        "role": "admin"
+      }
+    },
+    "delete": {
+      "user_condition": {
+        "role": "admin"
+      }
+    }
+  }
+}

@@ -1,0 +1,107 @@
+{
+  "name": "ClinicalVisit",
+  "type": "object",
+  "properties": {
+    "organization_id": {
+      "type": "string"
+    },
+    "unit_id": {
+      "type": "string"
+    },
+    "patient_id": {
+      "type": "string"
+    },
+    "visit_number": {
+      "type": "string"
+    },
+    "visit_type": {
+      "type": "string"
+    },
+    "status": {
+      "type": "string"
+    },
+    "started_at": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "ended_at": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "department_id": {
+      "type": "string"
+    },
+    "responsible_user_id": {
+      "type": "string"
+    },
+    "care_team_user_ids": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "reason": {
+      "type": "string"
+    },
+    "regulation_request_id": {
+      "type": "string"
+    },
+    "appointment_id": {
+      "type": "string"
+    },
+    "queue_ticket_id": {
+      "type": "string"
+    },
+    "bed_occupancy_id": {
+      "type": "string"
+    },
+    "primary_authorization_id": {
+      "type": "string"
+    },
+    "created_by_id": {
+      "type": "string"
+    },
+    "created_at": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "professional_engagement_id": {
+      "type": "string"
+    },
+    "health_professional_id": {
+      "type": "string"
+    }
+  },
+  "required": [
+    "organization_id",
+    "unit_id",
+    "patient_id",
+    "visit_number",
+    "visit_type",
+    "status",
+    "created_by_id",
+    "created_at"
+  ],
+  "rls": {
+    "read": {
+      "user_condition": {
+        "role": "admin"
+      }
+    },
+    "create": {
+      "user_condition": {
+        "role": "admin"
+      }
+    },
+    "update": {
+      "user_condition": {
+        "role": "admin"
+      }
+    },
+    "delete": {
+      "user_condition": {
+        "role": "admin"
+      }
+    }
+  }
+}

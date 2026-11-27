@@ -1,0 +1,140 @@
+{
+  "name": "BillingBatch",
+  "type": "object",
+  "properties": {
+    "organization_id": {
+      "type": "string"
+    },
+    "unit_id": {
+      "type": "string"
+    },
+    "batch_number": {
+      "type": "string"
+    },
+    "competence": {
+      "type": "string"
+    },
+    "payer_type": {
+      "type": "string",
+      "enum": [
+        "SUS",
+        "private_insurance",
+        "self_pay",
+        "other"
+      ]
+    },
+    "billing_type": {
+      "type": "string",
+      "enum": [
+        "BPA_C",
+        "BPA_I",
+        "APAC",
+        "AIH",
+        "TISS",
+        "mixed",
+        "other"
+      ]
+    },
+    "status": {
+      "type": "string",
+      "enum": [
+        "open",
+        "validation",
+        "ready",
+        "submitted",
+        "processed",
+        "closed"
+      ],
+      "default": "open"
+    },
+    "assembly_status": {
+      "type": "string",
+      "enum": [
+        "pending",
+        "partial",
+        "complete"
+      ],
+      "description": "Montagem interna: incompleta nunca equivale a lote validado."
+    },
+    "request_key": {
+      "type": "string",
+      "description": "Identificador de tentativa para reaproveitar a montagem interrompida."
+    },
+    "planned_event_ids": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "total_events": {
+      "type": "integer",
+      "default": 0
+    },
+    "gross_value": {
+      "type": "number",
+      "default": 0
+    },
+    "accepted_value": {
+      "type": "number",
+      "default": 0
+    },
+    "denied_value": {
+      "type": "number",
+      "default": 0
+    },
+    "submitted_at": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "external_reference": {
+      "type": "string"
+    },
+    "created_by_id": {
+      "type": "string"
+    },
+    "created_at": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "closed_at": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "notes": {
+      "type": "string"
+    }
+  },
+  "required": [
+    "organization_id",
+    "unit_id",
+    "batch_number",
+    "competence",
+    "payer_type",
+    "billing_type",
+    "status",
+    "created_by_id",
+    "created_at"
+  ],
+  "rls": {
+    "read": {
+      "user_condition": {
+        "role": "admin"
+      }
+    },
+    "create": {
+      "user_condition": {
+        "role": "admin"
+      }
+    },
+    "update": {
+      "user_condition": {
+        "role": "admin"
+      }
+    },
+    "delete": {
+      "user_condition": {
+        "role": "admin"
+      }
+    }
+  }
+}

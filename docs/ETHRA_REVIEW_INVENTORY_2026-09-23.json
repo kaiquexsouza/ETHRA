@@ -1,0 +1,3515 @@
+{
+  "version": "ethra-review-inventory-v1",
+  "baselineCommit": "534c2c90e6f05edac01f5d0d2b73d564a871559e",
+  "codeCommit": "8c8da120eba4ebfaebe25ecd40ca9dff2a74476a",
+  "appId": "6a9ff99e32235f3b1cc25f96",
+  "modules": [
+    "administration",
+    "billing",
+    "clinical",
+    "contracts",
+    "cortex",
+    "finance",
+    "governance",
+    "integrations",
+    "inventory",
+    "privacy",
+    "processes",
+    "purchases",
+    "queues",
+    "regulation",
+    "suppliers"
+  ],
+  "files": [
+    {
+      "path": "src/App.jsx",
+      "lines": 88,
+      "sha256": "ac9df6fe22c4d7a932ca9b95502e12ed22e26897f49c11cab06b88ad8f131c95"
+    },
+    {
+      "path": "src/api/base44Client.js",
+      "lines": 5,
+      "sha256": "fda940cb7967f0ae2fb06e3def45965e44e27f5adcd16e112d78d251779f41b8"
+    },
+    {
+      "path": "src/api/operationalScope.js",
+      "lines": 4,
+      "sha256": "43517cf57f7bda1a5a5e719704300a67d790179e7d9bf7344bfba4e364b8cf68"
+    },
+    {
+      "path": "src/components/AccessSetupRequired.jsx",
+      "lines": 22,
+      "sha256": "cfebdfa89c5a39007d390f15cd53a34bd99c43402a30afbe73f139ff9eea686e"
+    },
+    {
+      "path": "src/components/AdminOnlyRoute.jsx",
+      "lines": 16,
+      "sha256": "2d48c7e72fdbcb1f2bea5ded72f1a25df452efd07c8cf8f051d22e9ec7655966"
+    },
+    {
+      "path": "src/components/AuthLayout.jsx",
+      "lines": 91,
+      "sha256": "535e1f1439475006d80ca58ba7459f6a9ed915ac49c8d2e2cc2c509e177a4442"
+    },
+    {
+      "path": "src/components/GoogleIcon.jsx",
+      "lines": 24,
+      "sha256": "a5a7968f6438198079345e145f812e19bab573869e2b7c38a6dbb0d334b230d1"
+    },
+    {
+      "path": "src/components/InternalNavigationTracker.jsx",
+      "lines": 11,
+      "sha256": "43a26ebcc5c7f01a1e3a332a22e33b4ce8701b4f494b1e7722a3ef050316951b"
+    },
+    {
+      "path": "src/components/PermissionRoute.jsx",
+      "lines": 30,
+      "sha256": "fa402408cf304ddc2df51c72851f1c0c26ff803ec8ae1d3dede2e91891c687a2"
+    },
+    {
+      "path": "src/components/ProtectedRoute.jsx",
+      "lines": 30,
+      "sha256": "82c4196009db5a572c2037f0d6f9d7b386ffd66f9b1f06b51ec7f144d6133a6b"
+    },
+    {
+      "path": "src/components/ScrollToTop.jsx",
+      "lines": 33,
+      "sha256": "bb784852696e2ae25c59a56a13e2739ca5e4b83c5c1ae3a1954db90f8762d95a"
+    },
+    {
+      "path": "src/components/UserNotRegisteredError.jsx",
+      "lines": 42,
+      "sha256": "76181b5a1df42fc84ca97ab1559f47092e883ac1f73efe21e6e8beb04d71bdee"
+    },
+    {
+      "path": "src/components/admin/CatalogForm.jsx",
+      "lines": 58,
+      "sha256": "5e2e1c18278a9fb4f593d8293834e4bc173a0abc109e65611dd2c7a086aae1c8"
+    },
+    {
+      "path": "src/components/admin/CatalogPage.jsx",
+      "lines": 34,
+      "sha256": "1f34357f2f1dac151e55bf2acdedc07666f8342c52e04c91d6376773a5eb60e9"
+    },
+    {
+      "path": "src/components/admin/CatalogTable.jsx",
+      "lines": 68,
+      "sha256": "c216235f5c76fa6251aaa4e74da2cc3c30217949739e7b1e8ab7d5be3296e8a4"
+    },
+    {
+      "path": "src/components/admin/UserAccessForm.jsx",
+      "lines": 200,
+      "sha256": "67ba0c5f1bf6c4438cb6d02525f5b38a4e18da5bdf83003818488f171b106305"
+    },
+    {
+      "path": "src/components/app/ActiveUnitProvider.jsx",
+      "lines": 5,
+      "sha256": "abd2d606afeb410ab03da4782ade551e414ff4618d81a8527af31db188fe5dc8"
+    },
+    {
+      "path": "src/components/app/AdminExperienceSwitcher.jsx",
+      "lines": 27,
+      "sha256": "0d15ac519e6783f7523ebdccf82a349cf608f1f5de9607a26cc38b0cf99a180c"
+    },
+    {
+      "path": "src/components/app/AppLayout.jsx",
+      "lines": 70,
+      "sha256": "d51236ae306d8e769140d770711db821dd3501706bffe0b475bdbf3304a9c24c"
+    },
+    {
+      "path": "src/components/app/BrandLockup.jsx",
+      "lines": 59,
+      "sha256": "39aef86171845dd0090b7d644201be05830b38bf2121e3ab84e156856a079247"
+    },
+    {
+      "path": "src/components/app/CriticalAlerts.jsx",
+      "lines": 133,
+      "sha256": "4e43b630a8a9ef4c1f7f5a3fbdc87c31b33dd079274f73c8407eb6e735fd449a"
+    },
+    {
+      "path": "src/components/app/PageFinder.jsx",
+      "lines": 289,
+      "sha256": "849ea85aa348ab544e5419508ea1b56fd127de3478608292d76e88338f59418e"
+    },
+    {
+      "path": "src/components/app/SectorInboxBadge.jsx",
+      "lines": 138,
+      "sha256": "ccf8f86ceea384f0052ddcbe6ca33b2a12edea85b0efc5f900ade3161bccccd5"
+    },
+    {
+      "path": "src/components/app/SectorInboxProvider.jsx",
+      "lines": 183,
+      "sha256": "5138c9758ec49f745ebbc682b4395051c3abcfa667f785df359b17fa96740aca"
+    },
+    {
+      "path": "src/components/app/Sidebar.jsx",
+      "lines": 147,
+      "sha256": "9e1cc3b0bd1d9bd0cbf5a30325e568e963df7ca77679bf28b2c778dce6bda0ec"
+    },
+    {
+      "path": "src/components/app/ThemeToggle.jsx",
+      "lines": 40,
+      "sha256": "3050efcd0914d7c7d4dc137e6361f77dbd893cfee70a8936da869a0e5958b1d7"
+    },
+    {
+      "path": "src/components/app/Topbar.jsx",
+      "lines": 178,
+      "sha256": "7fb77de41c7497691fe43832135c8046451d999f6f4bf1960bbdf5a781a4f085"
+    },
+    {
+      "path": "src/components/common/BackButton.jsx",
+      "lines": 45,
+      "sha256": "284c09d054d2c5b40da5d99f595725780a690a9509bf77e4eea5a93bf4846a25"
+    },
+    {
+      "path": "src/components/common/FloatingTableHorizontalScroll.jsx",
+      "lines": 128,
+      "sha256": "6d5fe25257f90836220d4a7e703ee35f4b6062feaa233159e912ee6ec6fc0922"
+    },
+    {
+      "path": "src/components/common/OperationalFields.jsx",
+      "lines": 108,
+      "sha256": "2f2e6691977560b99b908e3bfcc02b1b4c93ab86e08fa14d00f93378ff43b115"
+    },
+    {
+      "path": "src/components/common/PageHeader.jsx",
+      "lines": 35,
+      "sha256": "d0bb4996c543b850b2d6730454ff2e7c91a02b49f11e1ec1699201934af97985"
+    },
+    {
+      "path": "src/components/common/PageNavigation.jsx",
+      "lines": 48,
+      "sha256": "a3ad58102fe58a7178be8a43665f59da88085e3e296cf298415a7c2bafd11c70"
+    },
+    {
+      "path": "src/components/common/StatusBadge.jsx",
+      "lines": 24,
+      "sha256": "e8925fd51b366b9f4d22eefcb126200eb21afc732412732834aabca6d0cd5565"
+    },
+    {
+      "path": "src/components/common/TaskAction.jsx",
+      "lines": 43,
+      "sha256": "f6719cb0c07ae146b2cc92b86d6ff84d706c9c8b9254f31320d07b1a9fdac0a5"
+    },
+    {
+      "path": "src/components/common/TaskDrawer.jsx",
+      "lines": 113,
+      "sha256": "0f1e54ed195432bf83a08f310064f0d7c0c8930ceca46ba42ffd6af461dcca0c"
+    },
+    {
+      "path": "src/components/common/WorkspaceTabs.jsx",
+      "lines": 76,
+      "sha256": "bbab0c348e92fc50547ed76a79381d62c9ef7d145cf05b59bdf0aea879395bf1"
+    },
+    {
+      "path": "src/components/contracts/ContractProcessFlow.jsx",
+      "lines": 743,
+      "sha256": "36ecce7a7283815bc8474274ae329b314d8ec7c54477de7e642b2d885c913942"
+    },
+    {
+      "path": "src/components/contracts/ContractQuotationManager.jsx",
+      "lines": 404,
+      "sha256": "87aa212c00d54a373e55ede57888e41461f2cfe2918eae442e90e5ba16be3108"
+    },
+    {
+      "path": "src/components/ethra/EthraEmptyState.jsx",
+      "lines": 49,
+      "sha256": "69e2131742f6c0746e496310c06c4dab4ad42ac078852bd052428015eba6d7a1"
+    },
+    {
+      "path": "src/components/ethra/EthraMotion.jsx",
+      "lines": 31,
+      "sha256": "0ed2d261ead771c20941140bf0811284c081541936a01b57187cf8929acf2806"
+    },
+    {
+      "path": "src/components/ethra/EthraNextAction.jsx",
+      "lines": 51,
+      "sha256": "dc362c0674bee169773505150e1ef724a762deb64415124f2d57aaf5f54e0602"
+    },
+    {
+      "path": "src/components/ethra/EthraPageTransition.jsx",
+      "lines": 17,
+      "sha256": "85cd98accaa5b3c0fb10550dd33d732ddcca14c35a8bbc2ed4e056965355b34b"
+    },
+    {
+      "path": "src/components/ethra/EthraPersonaBanner.jsx",
+      "lines": 32,
+      "sha256": "9514ffe624336b49f7e09c5818496d2eed99405276ff259c8435442968b7f291"
+    },
+    {
+      "path": "src/components/ethra/EthraProcessStepper.jsx",
+      "lines": 55,
+      "sha256": "73264775243017e5b6f05b0bdb9d860f7d8481bb878a875cf3ac1f88eb90c95f"
+    },
+    {
+      "path": "src/components/ethra/EthraSectionHeader.jsx",
+      "lines": 30,
+      "sha256": "c76034aa085b0a7b7618d3f792156bd1c0607be5af6bf5ed4b83a47e022f58de"
+    },
+    {
+      "path": "src/components/process/ProcessDocumentManager.jsx",
+      "lines": 267,
+      "sha256": "c72cb9207b334e039fc192010f4219de2f28a607e636e40ba415b763f850ba61"
+    },
+    {
+      "path": "src/components/purchases/PurchaseItemsEditor.jsx",
+      "lines": 421,
+      "sha256": "639b365d886dc44e96e880a99bad3e2e25eddba817e0fbfb5a5d7b4d49f3d438"
+    },
+    {
+      "path": "src/components/purchases/PurchaseQuotationManager.jsx",
+      "lines": 611,
+      "sha256": "97772e902561718b493021785da30e49d51c58a5d8f09648cf1c0f9267973591"
+    },
+    {
+      "path": "src/components/purchases/PurchaseRequestItemsPanel.jsx",
+      "lines": 138,
+      "sha256": "6604fef3b02cf49ef6d1300554c0dc9d6a67cf02823762bc4aa985b4ca47b0f0"
+    },
+    {
+      "path": "src/components/ui/accordion.jsx",
+      "lines": 41,
+      "sha256": "b47533b3783b8149550b8481e4ae93d54bdcbc51d434793c176b0aec5558ee1c"
+    },
+    {
+      "path": "src/components/ui/alert-dialog.jsx",
+      "lines": 97,
+      "sha256": "a20098cdc2eb2b5915575d3f0fb7a3e8e6c1035c7eef77144f3fc389e0fdbda0"
+    },
+    {
+      "path": "src/components/ui/alert.jsx",
+      "lines": 47,
+      "sha256": "c5baf27fb6a4bf130236fa0f336c21084fee192e8215bb6b20c87436c27f3b38"
+    },
+    {
+      "path": "src/components/ui/aspect-ratio.jsx",
+      "lines": 5,
+      "sha256": "08b0aa0b05efc573c7d63363c03e83d4b101bfeb54140764e96ddea30659cfcc"
+    },
+    {
+      "path": "src/components/ui/avatar.jsx",
+      "lines": 35,
+      "sha256": "703fb6852952bd039b68dc494c004eee1d835fa12647b851722ab9b6b3058b32"
+    },
+    {
+      "path": "src/components/ui/badge.jsx",
+      "lines": 34,
+      "sha256": "92e751b89147b0ca7489c8153ba950e13310080063bccf5f137202f914a63b12"
+    },
+    {
+      "path": "src/components/ui/breadcrumb.jsx",
+      "lines": 92,
+      "sha256": "4c0972765dc0212c5101446cb931db44b7db68a21ef9d7bc8a75c46f9bb96e42"
+    },
+    {
+      "path": "src/components/ui/button.jsx",
+      "lines": 46,
+      "sha256": "567a4eb9eabadfcd7c09be3f453dea2bf872fbeae6acc3030d8c0a4d10f53bac"
+    },
+    {
+      "path": "src/components/ui/calendar.jsx",
+      "lines": 71,
+      "sha256": "06e0c81497bda70ac24855b54fddd385557cbc3be8d8066a345bedbec551b3ee"
+    },
+    {
+      "path": "src/components/ui/card.jsx",
+      "lines": 50,
+      "sha256": "8ab6f42e722e9c51752ce2f14aabb2696bddc0b6818041fb8f313f670955c2c4"
+    },
+    {
+      "path": "src/components/ui/carousel.jsx",
+      "lines": 193,
+      "sha256": "55eb9456609f96f5c28c1fa35fe79554fc0ffab12883e3aceb041ff10e347e83"
+    },
+    {
+      "path": "src/components/ui/chart.jsx",
+      "lines": 309,
+      "sha256": "c4684b470cae53b857a08e5fe006d4406450a442a103858beb179ec810aba2b3"
+    },
+    {
+      "path": "src/components/ui/checkbox.jsx",
+      "lines": 22,
+      "sha256": "b0260cb7767493d8273f5def1b7d32e844d068db5f5760258d333ae6ad88f0d8"
+    },
+    {
+      "path": "src/components/ui/collapsible.jsx",
+      "lines": 11,
+      "sha256": "f4cdd104de29928bfcd40b865c7d08eed9157a537fbb8b5e6d0921f02b63cc04"
+    },
+    {
+      "path": "src/components/ui/command.jsx",
+      "lines": 117,
+      "sha256": "858a368ff5364df83cb8e1dbc52951b20a69e148797736f69fb7134ed43df99a"
+    },
+    {
+      "path": "src/components/ui/context-menu.jsx",
+      "lines": 156,
+      "sha256": "5fe320cad9ee1833e9528f86e340f83f419f77790549f4cff083fad329e8dc4c"
+    },
+    {
+      "path": "src/components/ui/dialog.jsx",
+      "lines": 97,
+      "sha256": "60025cd2f46ed7497dbd159fc0ed4534bc68d55ef1afcf64ac8b5a52fa32e170"
+    },
+    {
+      "path": "src/components/ui/drawer.jsx",
+      "lines": 92,
+      "sha256": "3d2dce97d3f6bc5dfa887e87c6688228298526bfdc29a28f2edbd6c1dc2eb47a"
+    },
+    {
+      "path": "src/components/ui/dropdown-menu.jsx",
+      "lines": 156,
+      "sha256": "d36cd67e71781bbb03059b057b6f686445477a4275120359178729574398c465"
+    },
+    {
+      "path": "src/components/ui/form.jsx",
+      "lines": 134,
+      "sha256": "d899b071230c321acdb2996cbe02d84a46dd9825f81af1015f7e54c6b9ee211c"
+    },
+    {
+      "path": "src/components/ui/hover-card.jsx",
+      "lines": 25,
+      "sha256": "3b49e533ad60995767a3419351642037438e8f27b62132115fc71115cf1fd0ad"
+    },
+    {
+      "path": "src/components/ui/image-helpers.js",
+      "lines": 91,
+      "sha256": "e273c4545b9ddfe600d9cb6355dd3e3e03d13d9a3e585acf8076036ebbcddb7d"
+    },
+    {
+      "path": "src/components/ui/image.jsx",
+      "lines": 198,
+      "sha256": "614261a7574437028782aa72d9456be04da6ed828cd058ca30d0dd6ec3dec489"
+    },
+    {
+      "path": "src/components/ui/input-otp.jsx",
+      "lines": 53,
+      "sha256": "78a437a82203c1d9d22d47db830bdc67d49d6473c5c28ad77634eeb8c399a649"
+    },
+    {
+      "path": "src/components/ui/input.jsx",
+      "lines": 20,
+      "sha256": "04a67615922574593bda3faec70517347880ee738ed1bd3ff560f247b33f3686"
+    },
+    {
+      "path": "src/components/ui/label.jsx",
+      "lines": 16,
+      "sha256": "6e48684d7a205eb46578b6dec1780167f52a89683f78e468831977145b4a5784"
+    },
+    {
+      "path": "src/components/ui/menubar.jsx",
+      "lines": 200,
+      "sha256": "5411f1b8221d9a34fc9b58f830642cfa3a33c776d0072014690e2f024515391d"
+    },
+    {
+      "path": "src/components/ui/navigation-menu.jsx",
+      "lines": 104,
+      "sha256": "a1f789747cb750329a33ee04c54209b044239a15ba200fb9d7da1f2ce6b73403"
+    },
+    {
+      "path": "src/components/ui/pagination.jsx",
+      "lines": 100,
+      "sha256": "1d519fc3ba1c8c6cf7f2d30c98739ecba2fa7af35cbc024d6793785e7a6d65c8"
+    },
+    {
+      "path": "src/components/ui/popover.jsx",
+      "lines": 27,
+      "sha256": "3c0c2ce416bdc575585e911a00c3558c4f9bc5fe9da77252b9fd17d262792bb7"
+    },
+    {
+      "path": "src/components/ui/progress.jsx",
+      "lines": 23,
+      "sha256": "1ad2808d51c365f04f23a4e985b03274dcc30735d74db68e1f78332a6533859c"
+    },
+    {
+      "path": "src/components/ui/radio-group.jsx",
+      "lines": 29,
+      "sha256": "10ced1e6932e4fe53d6c18201f50b8bb4b334b4372f01ce5f0993aa2a6bb9110"
+    },
+    {
+      "path": "src/components/ui/resizable.jsx",
+      "lines": 42,
+      "sha256": "4e74fb31b8321012570554dc8c55a58aacf1adcced2fdc43085c67ff96ce9773"
+    },
+    {
+      "path": "src/components/ui/scroll-area.jsx",
+      "lines": 38,
+      "sha256": "3de4bed34be51a940243b0fbf8c6d9324ecb416a91a919d65ca18d15a7ba32a1"
+    },
+    {
+      "path": "src/components/ui/select.jsx",
+      "lines": 121,
+      "sha256": "15c7a0e4c45b655ffa8d3f3be8bdaab727a19fd6baa95b34056bf02c7254243e"
+    },
+    {
+      "path": "src/components/ui/separator.jsx",
+      "lines": 23,
+      "sha256": "2c82247abd573d0f4a93eb259166e3b778365b58c0d18921b4739d5ba4b29e7e"
+    },
+    {
+      "path": "src/components/ui/sheet.jsx",
+      "lines": 109,
+      "sha256": "33f27d1b55925dbc354d0a61b0cbc6f977352da13f4df519f06e5b5bd9ed2d5c"
+    },
+    {
+      "path": "src/components/ui/sidebar.jsx",
+      "lines": 626,
+      "sha256": "828bec5ac1ec715fe50deebae08a7da23f01e9b0dcb221b110e37de63eb22d3c"
+    },
+    {
+      "path": "src/components/ui/skeleton.jsx",
+      "lines": 14,
+      "sha256": "c5f32316d9f8feeba529bac6321766424067185afee5f29a15bb18145adaf1bc"
+    },
+    {
+      "path": "src/components/ui/slider.jsx",
+      "lines": 21,
+      "sha256": "1761bfaa0a06480b76b31511e4a5c24903b407732e027fc11ad615dd3d93a562"
+    },
+    {
+      "path": "src/components/ui/sonner.jsx",
+      "lines": 29,
+      "sha256": "f1309f953467d583202225d08414161fc3183758ac38c997249eb63686a27ba8"
+    },
+    {
+      "path": "src/components/ui/switch.jsx",
+      "lines": 22,
+      "sha256": "880e95637cc1d90ef4476f79114afd2fa7b5f6e5da1f49a70e0efc1f84aa0c8a"
+    },
+    {
+      "path": "src/components/ui/table.jsx",
+      "lines": 86,
+      "sha256": "301509bb8337184f1b299cb15b8d4f8ec8f0d3bbc17a2ffdf33ff58f7eaa444e"
+    },
+    {
+      "path": "src/components/ui/tabs.jsx",
+      "lines": 41,
+      "sha256": "57591bdfb3fa931b06edcf4168b6881a79785c674ad0618003d12cd656072350"
+    },
+    {
+      "path": "src/components/ui/textarea.jsx",
+      "lines": 18,
+      "sha256": "b64a8fabf495dd59dbfd23914334ffbdfa695f506a133370603a49eca1243f62"
+    },
+    {
+      "path": "src/components/ui/toast.jsx",
+      "lines": 113,
+      "sha256": "fba03f437f27ee151434df21ff89355701ac3a523648256a8bfa85d2bb35b36c"
+    },
+    {
+      "path": "src/components/ui/toaster.jsx",
+      "lines": 33,
+      "sha256": "fc1bce32d9a45f5be28c67b486962b90eed76742f3c0995f5fb908ffc6bde3cd"
+    },
+    {
+      "path": "src/components/ui/toggle-group.jsx",
+      "lines": 44,
+      "sha256": "1c7566b9f2aa00f0afdf161527be90588a11386158dca55425ea0d8c0e3883e4"
+    },
+    {
+      "path": "src/components/ui/toggle.jsx",
+      "lines": 38,
+      "sha256": "e8fe6de52ef73d6fa868229ae7a21e681fb3088975847d6ee65a8387731c1c79"
+    },
+    {
+      "path": "src/components/ui/tooltip.jsx",
+      "lines": 28,
+      "sha256": "73e47a5dde6c55aca2e32e429ba95d8746ce2cca02cc718613f337b5bc9f5f19"
+    },
+    {
+      "path": "src/components/ui/use-toast.jsx",
+      "lines": 164,
+      "sha256": "40f2839736597a3f7d54e4359a375c5991ce58eb341d8abb944874ac0dce9bbc"
+    },
+    {
+      "path": "src/config/navigationConfig.js",
+      "lines": 182,
+      "sha256": "a603a2ce91aa4a7e67260bdcb9bba08092a0791dc3d0e14965db14f307d5d1c5"
+    },
+    {
+      "path": "src/config/permissionLanding.js",
+      "lines": 12,
+      "sha256": "37c3671124367a2a7204da84eb9fe21a6404d451f9ad3e6bcb826a91dd544258"
+    },
+    {
+      "path": "src/config/retiredDataScopes.js",
+      "lines": 13,
+      "sha256": "3daacaf46bf2462d2ceeece5763e9afe8c6a8a1d1d30acb05e95b00fcf3234fb"
+    },
+    {
+      "path": "src/config/routes.jsx",
+      "lines": 167,
+      "sha256": "10701eefcf72d896c59c2d416c2c3f58eb8fdc99a302bf3b448a170543732dce"
+    },
+    {
+      "path": "src/core/erp/productKernel.js",
+      "lines": 39,
+      "sha256": "c2444016c7ba80c6ae0633fcd12d5f90f99e8ce64a2c555ea499fe95936d8950"
+    },
+    {
+      "path": "src/core/events/domainEvent.js",
+      "lines": 39,
+      "sha256": "61cd2724ced71c4ec17cc0b8f90ceb2302dbf169cce685ea221954afa1c6e144"
+    },
+    {
+      "path": "src/cortex/assistant/CortexAnswer.jsx",
+      "lines": 310,
+      "sha256": "0d7f8a862b6de78ba7181409dfe7084a490bb8428ed3975f11c0cc02ecd1c5b2"
+    },
+    {
+      "path": "src/cortex/assistant/CortexAssistantDock.jsx",
+      "lines": 233,
+      "sha256": "bd1c6db77adcbdb460841ac4f2e2eb7238c706257e76964b9e58779c7d86f2e1"
+    },
+    {
+      "path": "src/cortex/assistant/CortexAssistantProvider.jsx",
+      "lines": 456,
+      "sha256": "801848270d601d0d9fddb83219e0a15b376fc9950e5d1f49cf2a57d14270c2e5"
+    },
+    {
+      "path": "src/cortex/assistant/CortexConversation.jsx",
+      "lines": 131,
+      "sha256": "3ffed090515e6157cec6aa2b233fda7350a38c837785f7ada4af17f24cec0544"
+    },
+    {
+      "path": "src/cortex/assistant/hostTransport.js",
+      "lines": 75,
+      "sha256": "77c1aa6fd484c57b1421ed8afd7c81d86422216ce9cc4a28bcdbca9124d10931"
+    },
+    {
+      "path": "src/cortex/assistant/index.js",
+      "lines": 10,
+      "sha256": "8cc356735f69ac415fb1078e6fad7d5ab46b27a83f825b68e0aa7cb8dd2d3674"
+    },
+    {
+      "path": "src/cortex/assistant/reportExport.js",
+      "lines": 88,
+      "sha256": "e49020d41bdefbe901de8051b2c57562f9086f1afc83757d3aa6bc2ba61dc1c4"
+    },
+    {
+      "path": "src/cortex/assistant/supportActions.js",
+      "lines": 15,
+      "sha256": "316bfa1f3f4c3cc711d479405c0bc02f4d34f0268dfa18ae3f0d2bd6ab77a0bb"
+    },
+    {
+      "path": "src/cortex/browser.d.ts",
+      "lines": 3,
+      "sha256": "135224f0b2a0beb46037a3504d206370034347e8da92329ca710dec4afc65af8"
+    },
+    {
+      "path": "src/cortex/config/domains.js",
+      "lines": 88,
+      "sha256": "36d4d6df0fb8e15be01d46829c653f6502202dd6f84a211ea102f538d8630391"
+    },
+    {
+      "path": "src/cortex/core/eventBus.js",
+      "lines": 24,
+      "sha256": "d3b4d1ff23ee4a78f69c54998b060040ea069306bd63049093f4bc744a7b3b62"
+    },
+    {
+      "path": "src/cortex/host/CortexHostShell.jsx",
+      "lines": 133,
+      "sha256": "73e61a56ea425a6858f9faa7942d0b43f7d6091fdfdd0a8b02aca78b68203ab1"
+    },
+    {
+      "path": "src/cortex/visual/CortexBrain.jsx",
+      "lines": 303,
+      "sha256": "200226014f931c085cc513091fd9e9632f08588d52bb02f0c9ea74f1d6a09019"
+    },
+    {
+      "path": "src/cortex/visual/createNeuralScene.js",
+      "lines": 575,
+      "sha256": "17b762cd206333a747095c0d5e859443d0be0480c4bc32ed342be7ad3431a97d"
+    },
+    {
+      "path": "src/cortex/visual/neuralGeometry.js",
+      "lines": 371,
+      "sha256": "6afe589c853d7348d5f01e214dcbc6421181195dc92d7dfae367c6092b3ea83a"
+    },
+    {
+      "path": "src/cortex/visual/neuralMaterials.js",
+      "lines": 140,
+      "sha256": "7df59aa4f173f1081ab50d20071b17209a800eee55b580507749c136cd8d3b49"
+    },
+    {
+      "path": "src/hooks/use-mobile.jsx",
+      "lines": 19,
+      "sha256": "e6cb2075801be4e96ea2ee20a78ac40ed6035157f7e952cc28e051bb3ba2561e"
+    },
+    {
+      "path": "src/hooks/use-size.jsx",
+      "lines": 28,
+      "sha256": "7e73dc77d2f126c65a1c9391f30e0e5db24404d940d0615a6e711c4907941306"
+    },
+    {
+      "path": "src/hooks/useAdminCatalog.js",
+      "lines": 29,
+      "sha256": "4cc1d49f93f07000646692a6355adf9b2be7664701176bb1888d354434e899fd"
+    },
+    {
+      "path": "src/hooks/usePagination.js",
+      "lines": 43,
+      "sha256": "e067b6596e0ffc9135a258a63e90603dfe0c856aaee356da86fc109acc568f36"
+    },
+    {
+      "path": "src/lib/AuthContext.jsx",
+      "lines": 226,
+      "sha256": "c5fbc49a01efb0b598537eb099d7a1a6ae3cb800b052fa3e7639e274983d97f9"
+    },
+    {
+      "path": "src/lib/PageNotFound.jsx",
+      "lines": 79,
+      "sha256": "4f9e9414bb099243f76847ed0da7ee3d512a7fd9c1691f3239ba847ec0f31d6e"
+    },
+    {
+      "path": "src/lib/app-params.js",
+      "lines": 5,
+      "sha256": "5facba59fa19ba3dcfd271b90bb4cf0b6fb42dc7e4f8f0cf99a29a48de8a7f55"
+    },
+    {
+      "path": "src/lib/authReturnTo.js",
+      "lines": 51,
+      "sha256": "48a1735111be6f5b093bded7d1a142055e4653a995933077415a0e9c7ac34345"
+    },
+    {
+      "path": "src/lib/brandAssets.js",
+      "lines": 4,
+      "sha256": "c00ca7b8e2dd704f05b9c6c96969bf59f57e4a3e9992e11093590bc71960501e"
+    },
+    {
+      "path": "src/lib/deadlines.js",
+      "lines": 23,
+      "sha256": "2f4aba2d65f1954559b499b0db714573e1fdd7bf6f3e34d87257dd184a7bf34b"
+    },
+    {
+      "path": "src/lib/internalNavigation.js",
+      "lines": 28,
+      "sha256": "6f9525a6417c1cdf663054e3953c53f417e3a6f20c0ae4ac9e718774787a1a75"
+    },
+    {
+      "path": "src/lib/privateFiles.js",
+      "lines": 76,
+      "sha256": "4ea441ad0f4f410f0a28a6a27b00538cd680252ac59b85831c2dbab75bfc84fb"
+    },
+    {
+      "path": "src/lib/processDeletion.js",
+      "lines": 79,
+      "sha256": "fb7f31c4c3555a4f0ae6166162c5b225165ed8d50c713c0bedd721690e883348"
+    },
+    {
+      "path": "src/lib/query-client.js",
+      "lines": 10,
+      "sha256": "7f46d4e542ccaafdcff3e84c7ac0d7d1ec8a155514750a30c7a189920ba51d0b"
+    },
+    {
+      "path": "src/lib/signedActions.js",
+      "lines": 117,
+      "sha256": "4e1f0624db8a10d5ba1ce03f7da2b6062f3e44dabeaad9958a8572468277bf6f"
+    },
+    {
+      "path": "src/lib/tableHorizontalScroll.js",
+      "lines": 16,
+      "sha256": "60f5103954bb3d43ea53ab0377304a1cb5bc2723e297edfa9aff3e3a793f90af"
+    },
+    {
+      "path": "src/lib/theme.js",
+      "lines": 18,
+      "sha256": "367f9733235191ea165b2173f95b3ae73b9c461b8ef63eb8be8fcf0176582158"
+    },
+    {
+      "path": "src/lib/utils.js",
+      "lines": 8,
+      "sha256": "a9d855a5ea3822887b19fcd70b910803ecee902d835af5e15bc3c3067e5f826a"
+    },
+    {
+      "path": "src/lib/workspaceUX.js",
+      "lines": 71,
+      "sha256": "60537a191084c687a053fb58217c67cc731f37c0ab0360d95b9a655f068bda65"
+    },
+    {
+      "path": "src/main.jsx",
+      "lines": 6,
+      "sha256": "28d2ee59d16f4b3e86aefb4c96bb8ce4bea2d7bdb27aafd6fbc726dc0f107f70"
+    },
+    {
+      "path": "src/modules/administration/components/ActiveUnitSummary.jsx",
+      "lines": 10,
+      "sha256": "6fc801248e17cc7d34052f9997004635de9f8a91e7eecead73530354007d5bfa"
+    },
+    {
+      "path": "src/modules/administration/components/PersonaDashboard.jsx",
+      "lines": 352,
+      "sha256": "3650bb8cc20857b1cd680dbf046115b53be40769a7613c3a2e7d6ebf984d7f5e"
+    },
+    {
+      "path": "src/modules/administration/components/PresentationCleanupPanel.jsx",
+      "lines": 179,
+      "sha256": "c8222a8f8fc100b747ce8bf2bb3cfd9795148d7c6dac3fdb0f54981765a80c46"
+    },
+    {
+      "path": "src/modules/administration/components/UserInviteForm.jsx",
+      "lines": 244,
+      "sha256": "11e8ef3e2024fd0f698040a8bd4f99f09d75d4e08ce5d4ce35dd7e0e0d2dd3ef"
+    },
+    {
+      "path": "src/modules/administration/config/permissionCatalog.js",
+      "lines": 376,
+      "sha256": "caa7c31cae41bcdef051023fe2d9bc506ae0abc9bf926fd3f1927255f38c9436"
+    },
+    {
+      "path": "src/modules/administration/config/personaConfig.js",
+      "lines": 214,
+      "sha256": "92c8f91b76be09e7a1f20eaf10430bcc6835b16eb53dc25aae16cf0eb7798dd8"
+    },
+    {
+      "path": "src/modules/administration/context/ActiveUnitContext.jsx",
+      "lines": 116,
+      "sha256": "baf8ac0a512926c47f94b8e90c315a7cb447694425948b29cfbff9a70ce58f09"
+    },
+    {
+      "path": "src/modules/administration/services/personaWorkspaceService.js",
+      "lines": 85,
+      "sha256": "cad0d330b389354674fde6d57e9c5c9d82254834dc4dcc818572f0adeae1ea52"
+    },
+    {
+      "path": "src/modules/administration/services/presentationCleanupService.js",
+      "lines": 19,
+      "sha256": "7bdf3dc6fcbd1eef5967bb07655d52979f487cbae137c15e3e97282ede7f133d"
+    },
+    {
+      "path": "src/modules/administration/services/unitContextService.js",
+      "lines": 27,
+      "sha256": "56725fb96b4d7d684292d1bca4ec14df175b0bce78b98074a1ab4f94ad2cbf81"
+    },
+    {
+      "path": "src/modules/administration/services/unitDirectoryCompatibility.js",
+      "lines": 136,
+      "sha256": "c8cb052f10e5f41c88ce12afe8d318b568de7b0e17fe2025591091b94d34b79b"
+    },
+    {
+      "path": "src/modules/administration/services/userAccessService.js",
+      "lines": 270,
+      "sha256": "15c72ddbdb3c467b0850bad683ba105eb519ca5590cce549ea2cef43c456433f"
+    },
+    {
+      "path": "src/modules/billing/components/BillingCapturePanel.jsx",
+      "lines": 727,
+      "sha256": "c7c4a1336c682916caf82bf178b73c90a24f424a281d6d9973522d26dd266df0"
+    },
+    {
+      "path": "src/modules/billing/components/BillingCompetencePanel.jsx",
+      "lines": 222,
+      "sha256": "7a359eda4d09f6d70ba3406f2ed4f791ce3ae3ba46799cd21b8a06518226acc0"
+    },
+    {
+      "path": "src/modules/billing/components/BillingEventCorrection.jsx",
+      "lines": 86,
+      "sha256": "e2ac00f6461321b9deacdd1e982550e9a9dbc3ef3f06b941900c8129cab17ab4"
+    },
+    {
+      "path": "src/modules/billing/components/BillingExceptionCockpit.jsx",
+      "lines": 96,
+      "sha256": "ffffac38e9bc8e5faa96827acb6e3879f9f81f66c62f1562aaaec4c63e268cdc"
+    },
+    {
+      "path": "src/modules/billing/components/BillingImportCenter.jsx",
+      "lines": 692,
+      "sha256": "7a9fa13ff92b9ae959286ace8d663bf235f571373f0492355169004ffa3ce5bf"
+    },
+    {
+      "path": "src/modules/billing/components/BillingIntegrationMatrix.jsx",
+      "lines": 481,
+      "sha256": "900248577d26160a2e3544cb1f69720262a4bbe141cdc6bd8782e5b94063eb9e"
+    },
+    {
+      "path": "src/modules/billing/components/BillingProductionPanel.jsx",
+      "lines": 414,
+      "sha256": "feb51b70f9565a36959fa6b9e30aeaf891c370869b28d7ec98dbafeadc40ddcc"
+    },
+    {
+      "path": "src/modules/billing/components/BillingProfessionalSelection.jsx",
+      "lines": 177,
+      "sha256": "3f45e36ec0d0d2dd48e32aaf8abe55ad905efe15b69ad21d04dddb1fb8fab8a4"
+    },
+    {
+      "path": "src/modules/billing/components/BillingReadinessPanel.jsx",
+      "lines": 197,
+      "sha256": "59682cb260859221c6ce9728810dd13f049ed6ef6032c258cbc5578d44c9fa44"
+    },
+    {
+      "path": "src/modules/billing/components/CareGuideBindingPanel.jsx",
+      "lines": 152,
+      "sha256": "7df439bf778380b724354ac4005d373c868ac2472bf35847ed27bb747812e0d4"
+    },
+    {
+      "path": "src/modules/billing/components/ClinicalBillingCandidatesPanel.jsx",
+      "lines": 197,
+      "sha256": "ffceb4737fb161fc0c4408469b48a5e534d2231fa6c2297aa62a874482ec669c"
+    },
+    {
+      "path": "src/modules/billing/components/ContractBillingPanel.jsx",
+      "lines": 391,
+      "sha256": "28c7480d9ae4dad1617ff4afe7c9457a12f38bd76528f720ff46e18fefeddbba"
+    },
+    {
+      "path": "src/modules/billing/components/ProfessionalDirectory.jsx",
+      "lines": 789,
+      "sha256": "2203f69aaef1b04cac9a7d3ece1493b228fe263810ec90b9efc4f219c954d514"
+    },
+    {
+      "path": "src/modules/billing/components/SusBillingCockpit.jsx",
+      "lines": 453,
+      "sha256": "253df4bdb9098d5c5399f129466897b9fa7432d37b5b70caf7e7edda11e8f989"
+    },
+    {
+      "path": "src/modules/billing/config/billingWorkflowConfig.js",
+      "lines": 42,
+      "sha256": "141b0ee619be8a753018b269b47c603f14a4479148d873b98c9f538a9fc3668d"
+    },
+    {
+      "path": "src/modules/billing/config/billingWorklist.js",
+      "lines": 65,
+      "sha256": "3fe7496ffc59f4e1aee7523f1eba0c25ca08f2db5a3f709d14d3e1b1dd3065fd"
+    },
+    {
+      "path": "src/modules/billing/config/catalogueTools.js",
+      "lines": 139,
+      "sha256": "467f4bfab9500934039d73c013eef89865c79808cd4824c56a2514f5452e2959"
+    },
+    {
+      "path": "src/modules/billing/config/susBillingConfig.js",
+      "lines": 164,
+      "sha256": "42f71f6cd730fc607a1ce32b380222aef98bd9fce29e7b8c5ec808d4776ca119"
+    },
+    {
+      "path": "src/modules/billing/services/billingService.js",
+      "lines": 170,
+      "sha256": "6349bbf76d8fe3c72b7fd1c319ce9efe08876354f7725fff24532ccebcce2269"
+    },
+    {
+      "path": "src/modules/billing/services/careAuthorizationService.js",
+      "lines": 18,
+      "sha256": "8851cc41552523979c30d9de928a2d1c9c30e80deee5e3898bae5dfb7b4ec361"
+    },
+    {
+      "path": "src/modules/billing/services/procedureCatalogService.js",
+      "lines": 73,
+      "sha256": "37ce2c94f8281c83733c53c39f5d949d67743c03944effc9009127c0221ea84a"
+    },
+    {
+      "path": "src/modules/billing/services/professionalService.js",
+      "lines": 32,
+      "sha256": "82e95dad727b0394e20227352bc74b268e1ab678c2339ad5651ab482f5dd66cf"
+    },
+    {
+      "path": "src/modules/billing/services/susBillingService.js",
+      "lines": 154,
+      "sha256": "a046c4aad6bcd3c42dfa46ac272df17cac11213b48cca2e3b58c0c386777d015"
+    },
+    {
+      "path": "src/modules/clinical/components/CareOperationsPage.jsx",
+      "lines": 553,
+      "sha256": "b504f1162116e7ef59e790c0168f5254e3f87eecda5dcb171f87b119cbddf168"
+    },
+    {
+      "path": "src/modules/clinical/components/CarePatientPicker.jsx",
+      "lines": 98,
+      "sha256": "b9b8d97115ff0b3874c007e68f340773c2d12f9202a4f285e8171edcae1b9f7f"
+    },
+    {
+      "path": "src/modules/clinical/components/ClinicalHomePanel.jsx",
+      "lines": 12,
+      "sha256": "4d294405c8ceabba4f0259c013d33ac2b004dc5be3f39be2cc9b2eef37acdfc3"
+    },
+    {
+      "path": "src/modules/clinical/components/OfficialClinicalReadiness.jsx",
+      "lines": 96,
+      "sha256": "f940b227069bd7e6c989c204c6cb2febef9a52cdb5595fcfcca76782a35068a7"
+    },
+    {
+      "path": "src/modules/clinical/components/PersonalClinicalHome.jsx",
+      "lines": 343,
+      "sha256": "f6a7c28712c4a5dc449419c1157dd8d848d1eed382e4083384a1989239a8527c"
+    },
+    {
+      "path": "src/modules/clinical/components/PhysicianDashboard.jsx",
+      "lines": 46,
+      "sha256": "b0d416a708a875cb86f63c0c2d62ba8257a6a0a0a4a2c3b2427c82d48196d793"
+    },
+    {
+      "path": "src/modules/clinical/config/careOperationsConfig.js",
+      "lines": 392,
+      "sha256": "6fee38c4eaf94df25b4fa23de98bddb064c1742431c31018e974501a4679a4c0"
+    },
+    {
+      "path": "src/modules/clinical/config/clinicalConfig.js",
+      "lines": 54,
+      "sha256": "61cdef83a8ad76555b943e557351086238f30a3b3272a6d4054a4f04be6859b3"
+    },
+    {
+      "path": "src/modules/clinical/config/clinicalGreeting.js",
+      "lines": 29,
+      "sha256": "dc87232160a89653b7abfeeb40ef746a787b5474381ec317aa6c40fffa56d3ad"
+    },
+    {
+      "path": "src/modules/clinical/config/officialClinicalReadiness.js",
+      "lines": 141,
+      "sha256": "46e135f6e829b64b0e2c37c3b088c564d2fdb0c83168779bee273b89c34ea2a3"
+    },
+    {
+      "path": "src/modules/clinical/hooks/useCareOperations.js",
+      "lines": 64,
+      "sha256": "3d78084dedf7c89ba93a5a674bffcf4a4a784d3029b2d4eb6fedac11962c8d33"
+    },
+    {
+      "path": "src/modules/clinical/services/careOperationsService.js",
+      "lines": 51,
+      "sha256": "1c1b7e3643dc726f5b1da17051a63cfe4fb0c64a54b8ac4959ab9cc8ec01b706"
+    },
+    {
+      "path": "src/modules/clinical/services/clinicalAccessService.js",
+      "lines": 76,
+      "sha256": "e844bc21fc4e32ef1f3d7afd19729fd4a42c7edc0e5c844257f1efa232e73d5f"
+    },
+    {
+      "path": "src/modules/clinical/services/clinicalService.js",
+      "lines": 137,
+      "sha256": "5be7d77c08a2250bc9db6411b1758a2d1b3792f77a4e98d36af3fc9143ea408a"
+    },
+    {
+      "path": "src/modules/contracts/config/contractConfig.js",
+      "lines": 160,
+      "sha256": "007a7a3b9d4b0f6a754838224fb72ec94ed6f36221428817bc0bd56d84f3e179"
+    },
+    {
+      "path": "src/modules/contracts/services/contractDetailService.js",
+      "lines": 141,
+      "sha256": "3b99e2eb3620ef7bbc52016346994ac85b32b30adb85b67ce30a22d8a06c9564"
+    },
+    {
+      "path": "src/modules/contracts/services/contractDocumentService.js",
+      "lines": 18,
+      "sha256": "d1c727f6ce3b39842c6dfeb5f3412c771e695c28a628e8958838b86e446e1a42"
+    },
+    {
+      "path": "src/modules/contracts/services/contractFinanceService.js",
+      "lines": 55,
+      "sha256": "cb1fab93673af2780172063a032fc22462b45f67612e31e9431afbdf7f67a954"
+    },
+    {
+      "path": "src/modules/contracts/services/contractFinancials.js",
+      "lines": 34,
+      "sha256": "07a02d84035609d4d4424ab96a6e0ad5c8c43a6938e547e8cea5b781132b8def"
+    },
+    {
+      "path": "src/modules/contracts/services/contractHealth.js",
+      "lines": 145,
+      "sha256": "82746287c1ec4f78cd18103d30fe1c2f49403f772bd83af8fc674d4193e83975"
+    },
+    {
+      "path": "src/modules/contracts/services/contractLifecycleService.js",
+      "lines": 75,
+      "sha256": "d256dcb9f6e1151b51c759ab7dbdb4d518c87693c57b2f27ce2af195f4072cd0"
+    },
+    {
+      "path": "src/modules/contracts/services/contractProcessService.js",
+      "lines": 286,
+      "sha256": "0c79f28cd266729c383b2c3879fbcfafa2b9b32ab591f9505fe88802d5d879d1"
+    },
+    {
+      "path": "src/modules/contracts/services/contractRegistryService.js",
+      "lines": 205,
+      "sha256": "2453b624ecf418c7bf1eb13efd655100b4d6ee1a562f09d168c3f629aa9cdd42"
+    },
+    {
+      "path": "src/modules/contracts/services/contractRequirementService.js",
+      "lines": 59,
+      "sha256": "d24f0b7e7ae0eb8965a05780132d978319faacdf4720b66e283edb0134421e32"
+    },
+    {
+      "path": "src/modules/contracts/services/contractZipImportService.js",
+      "lines": 224,
+      "sha256": "ecbb549b0e80b01b0468a2472869b8d07cdb9dc676bbdde10a1739784f758649"
+    },
+    {
+      "path": "src/modules/cortex/services/cortexService.js",
+      "lines": 7,
+      "sha256": "c52fcfeb54b5c5c0c7deceb62446693e1889b6725519c03cd56424b8a1476427"
+    },
+    {
+      "path": "src/modules/finance/services/financialCoreService.js",
+      "lines": 185,
+      "sha256": "8ccff2f7e65fa8d41303db075b4ee92b2af3ec07bd2372f18f99386a81cfe7f4"
+    },
+    {
+      "path": "src/modules/governance/config/governanceConfig.js",
+      "lines": 1,
+      "sha256": "40d961eef905932d7b2853bd6ef8f3f05640ab592f577b65fe5082ffde490d3f"
+    },
+    {
+      "path": "src/modules/governance/services/amendmentService.js",
+      "lines": 136,
+      "sha256": "800c6465a4c40c61164b9e77496b1b373fd92b29432963abc53d5a831a48731e"
+    },
+    {
+      "path": "src/modules/governance/services/complianceService.js",
+      "lines": 45,
+      "sha256": "e68ca2934e6b3106121020cee447908547c965559fa29565872b107e86ff6180"
+    },
+    {
+      "path": "src/modules/governance/services/governanceService.js",
+      "lines": 382,
+      "sha256": "e84ec48888f0a6c3cd36e9d75972222458df3c5b21f0703bd1de9f6baa0b1473"
+    },
+    {
+      "path": "src/modules/governance/services/oversightService.js",
+      "lines": 162,
+      "sha256": "9d588d6bebb2e3eafc3d3c853fa9bc72f291ce05513c0d30c294e177ccad8ab3"
+    },
+    {
+      "path": "src/modules/integrations/config/healthInteroperability.js",
+      "lines": 150,
+      "sha256": "ff0aaf38eff618bd4bc7923fbd0876d499ffbd63af00e6f268f68a997823d1fa"
+    },
+    {
+      "path": "src/modules/integrations/services/integrationService.js",
+      "lines": 62,
+      "sha256": "e2ad39b81cd557b7519ba9370255a89e53eba96de1f21c8f44a2aa34393eb394"
+    },
+    {
+      "path": "src/modules/inventory/components/AssetOperationsPage.jsx",
+      "lines": 389,
+      "sha256": "efb46ca0a3cb352ba4935ba2a6f59b7b6319e9101f89f4e6e3d8ee2c4239626a"
+    },
+    {
+      "path": "src/modules/inventory/components/InventoryTaxonomyManager.jsx",
+      "lines": 674,
+      "sha256": "ffad6aa9268600a8181987b876b3e6c320614a32557e541d2a7961e022e2bdb5"
+    },
+    {
+      "path": "src/modules/inventory/components/PurchaseReceiptPanel.jsx",
+      "lines": 662,
+      "sha256": "bac5587a81d47954b782f6a148d95b89a0122d551f6d29605fe7a3ba7ddd97de"
+    },
+    {
+      "path": "src/modules/inventory/components/StockQueriesPanel.jsx",
+      "lines": 390,
+      "sha256": "5b8003d83efa239c1680013cd66294617b7656dcce73a521a3833cd944174ec7"
+    },
+    {
+      "path": "src/modules/inventory/components/SupplyIntelligencePanel.jsx",
+      "lines": 303,
+      "sha256": "abee03c02d5eef2be54abd5f7b7fb74a2a271abd8aa86d99c7cc7e02f909a90c"
+    },
+    {
+      "path": "src/modules/inventory/config/assetMaintenanceConfig.js",
+      "lines": 116,
+      "sha256": "405795832210149241b46d04bd0e83c2a5d1ddb1748d6e4c65a36a7a296ad3cc"
+    },
+    {
+      "path": "src/modules/inventory/config/inventoryConfig.js",
+      "lines": 52,
+      "sha256": "f3cb87f0b5ef225783cd1316db76b5dd6688ce3a88494d44b8481d57ae6f8cab"
+    },
+    {
+      "path": "src/modules/inventory/config/inventoryMasterPolicy.js",
+      "lines": 31,
+      "sha256": "6aff98ca812c7f800197d4e162f0a345e14c3842cde370b97e25b889ad3f8516"
+    },
+    {
+      "path": "src/modules/inventory/services/assetMaintenanceService.js",
+      "lines": 34,
+      "sha256": "38c48a2c3fe8ce16d23553aa100729bf3db8bde6815ba76be4f078e4a73dae7d"
+    },
+    {
+      "path": "src/modules/inventory/services/catalogService.js",
+      "lines": 197,
+      "sha256": "3cb83d0ddcf4fd212f4eb666a73b3df0632d4a88b8ad216a4e7eafe6c1e7bde7"
+    },
+    {
+      "path": "src/modules/inventory/services/inventoryCountService.js",
+      "lines": 24,
+      "sha256": "c1a435a1f99c3904300c6fc8122a79c7e38e60bc5e317198cd95153768476f17"
+    },
+    {
+      "path": "src/modules/inventory/services/inventoryGatewayService.js",
+      "lines": 42,
+      "sha256": "43879d561d968174f9fddd1063bf1e95951271f51755b55760218120a4eb117b"
+    },
+    {
+      "path": "src/modules/inventory/services/inventoryQueryService.js",
+      "lines": 51,
+      "sha256": "d3d9d8121b5a008c33e00e2b677fad1da120c9e335059bbbd80df237b17b828f"
+    },
+    {
+      "path": "src/modules/inventory/services/inventoryRequestService.js",
+      "lines": 27,
+      "sha256": "16e4c664b8f38ea49c9fe8c51db90d26596bbdd663eefbd1401f0724448c7b16"
+    },
+    {
+      "path": "src/modules/inventory/services/inventoryService.js",
+      "lines": 341,
+      "sha256": "d6d4f084fcd3740e47118cd4d9d93c1751dd9c891fa06b4423f13961c1d320e7"
+    },
+    {
+      "path": "src/modules/inventory/services/purchaseReceiptService.js",
+      "lines": 465,
+      "sha256": "8d4e318ae76fcd3cb7d77b5d6b06cba089577e59b9e6f29db0d5155e82745f31"
+    },
+    {
+      "path": "src/modules/inventory/services/supplyPlanningService.js",
+      "lines": 14,
+      "sha256": "02ea1c17f36210d7ae325f70df71285a3f99cf067663a39f5647c856ae07e0ab"
+    },
+    {
+      "path": "src/modules/inventory/services/taxonomyService.js",
+      "lines": 312,
+      "sha256": "ea02c2ebd011483e0fee9ad6c90ba20366b76b2af5432ed2888ad5c800e78710"
+    },
+    {
+      "path": "src/modules/privacy/services/privacyService.js",
+      "lines": 58,
+      "sha256": "f9078b7474277390ceb6323aff0534935884cefef4388277a705ecb006e9980f"
+    },
+    {
+      "path": "src/modules/processes/components/SectorInboxPanel.jsx",
+      "lines": 270,
+      "sha256": "0716d1b63d7d0deff05fd1a72db713a1d681172344c72a7d86616fc18d3894af"
+    },
+    {
+      "path": "src/modules/processes/config/processConfig.js",
+      "lines": 90,
+      "sha256": "c00cd053fb098ab25fe578b06ef6e80876c81fe85c4a74e7d138e546c066d5cb"
+    },
+    {
+      "path": "src/modules/processes/config/processRouting.js",
+      "lines": 47,
+      "sha256": "eb31db28f5a93f1aff974acfa686ea9f45faeeb6463d4f3f051286552ec008a5"
+    },
+    {
+      "path": "src/modules/processes/config/protocolList.js",
+      "lines": 66,
+      "sha256": "59e0604c8dc6219bbc19089816bdb9bddf7e1319e62204311e8f9458c8f694a3"
+    },
+    {
+      "path": "src/modules/processes/services/processAccess.js",
+      "lines": 87,
+      "sha256": "46185e5a3b74a39f56f7a4543897c8e42dede32fab9a0bc236fec36371746a3d"
+    },
+    {
+      "path": "src/modules/processes/services/processInboxService.js",
+      "lines": 45,
+      "sha256": "6a7c048b9f85a03ace1eec8b8e6eb820fd8757459b04f0bbd7d3e642591fc0dc"
+    },
+    {
+      "path": "src/modules/processes/services/processService.js",
+      "lines": 147,
+      "sha256": "949346685d428b4e3860b90c1206fdeb0051e56216216ba91083d8fa69148e13"
+    },
+    {
+      "path": "src/modules/purchases/components/PurchasePostAwardFlow.jsx",
+      "lines": 455,
+      "sha256": "8b5eee088f3d9157e57ddc9eeca93a9a16a474b6fc4f37fc3368c5f5f7fbb852"
+    },
+    {
+      "path": "src/modules/purchases/config/purchaseConfig.js",
+      "lines": 19,
+      "sha256": "5accff3107b61cb8a1b63ecdc38841d701f32d338d1900f971b8a30cb812628a"
+    },
+    {
+      "path": "src/modules/purchases/print/purchaseQuotationPrint.js",
+      "lines": 180,
+      "sha256": "c1e60cade840eb018c3a4e0e95b25540a6cb7c94ab745344351e5a07da4884b5"
+    },
+    {
+      "path": "src/modules/purchases/services/purchaseFinanceService.js",
+      "lines": 44,
+      "sha256": "626781af5e99618f60391b815f0ae852c93317ab3fc1822cb8d58f82bbd304a1"
+    },
+    {
+      "path": "src/modules/purchases/services/purchasePostAwardService.js",
+      "lines": 103,
+      "sha256": "92caeb5c269fb38abcc3410cb4a830759365a52bfcc5c2a8c80689140f10a5a4"
+    },
+    {
+      "path": "src/modules/purchases/services/purchaseService.js",
+      "lines": 390,
+      "sha256": "2c70dddacf4e57486d6d8c259e514accba2af21ec2f3434b2804bd4b8c6767b6"
+    },
+    {
+      "path": "src/modules/queues/services/queueService.js",
+      "lines": 120,
+      "sha256": "194066b910aedd0772c6f08fc54806a7198eb4b1665ac9e2da756d6abcbd606c"
+    },
+    {
+      "path": "src/modules/regulation/config/regulationConfig.js",
+      "lines": 57,
+      "sha256": "72c2fbd77f608057cdcdb00c5feeeeb33a98f8da27ffc6860ab5db902255830b"
+    },
+    {
+      "path": "src/modules/regulation/services/regulationService.js",
+      "lines": 74,
+      "sha256": "79e11ee56fb9e62df9c99170ce2afc157a74d95b853dedc1fa2633bb3b738820"
+    },
+    {
+      "path": "src/modules/suppliers/config/supplierConfig.js",
+      "lines": 22,
+      "sha256": "82d91ad7170e560f96a0f53ead367f61b84993c0245a6bf24d2ea3db8f7801d9"
+    },
+    {
+      "path": "src/modules/suppliers/hooks/useQuotationCnpjAutofill.js",
+      "lines": 130,
+      "sha256": "47b1621e2d97b0db5894ab083b9d9b1ed6cee6ad54c19d9e6c0c48f624d47939"
+    },
+    {
+      "path": "src/modules/suppliers/services/supplierComplianceService.js",
+      "lines": 223,
+      "sha256": "305065bf1cb15ca42420bffcb9d379d64511afe729555567b12c16f86bbc9b5a"
+    },
+    {
+      "path": "src/modules/suppliers/services/supplierService.js",
+      "lines": 453,
+      "sha256": "c308cef31bf947e625fc8f771256d0b9bcacf5a4bf2f3e410cc4cef6be57981c"
+    },
+    {
+      "path": "src/pages/Admin.jsx",
+      "lines": 45,
+      "sha256": "702806e8f257c0b597fb49780f16ce74123059f4f9b114264e1d8c78504be811"
+    },
+    {
+      "path": "src/pages/AdminClinicalAccess.jsx",
+      "lines": 262,
+      "sha256": "3cb61c7b11b3906a72eeafa84b4eca5f2a642cc743c90c5ba3f232964657ae29"
+    },
+    {
+      "path": "src/pages/AdminDepartments.jsx",
+      "lines": 106,
+      "sha256": "8f7e1ab650e2fb3384001699c385aecf35b94b324bbf2b6a2d2d9148b1f19e48"
+    },
+    {
+      "path": "src/pages/AdminOrgStructure.jsx",
+      "lines": 200,
+      "sha256": "b20c3959736cd0c0931e0508e8c83a39c7c6889c5566fcb2db5c1037d5c2ee09"
+    },
+    {
+      "path": "src/pages/AdminOrganizations.jsx",
+      "lines": 23,
+      "sha256": "0b82ec6da1d5cc71d3e04eaa64c99c37ced482708d3d177eb9e57c00b777782d"
+    },
+    {
+      "path": "src/pages/AdminProcedureCatalog.jsx",
+      "lines": 698,
+      "sha256": "4a40d8c6c1bccdb5bde7785e989651bd85b87fe325082a0df322d002eb78212e"
+    },
+    {
+      "path": "src/pages/AdminProfessionals.jsx",
+      "lines": 1,
+      "sha256": "c5183179c4378db70ea058fa332cec7566a13addf18edfeac560c693a94b104f"
+    },
+    {
+      "path": "src/pages/AdminProfiles.jsx",
+      "lines": 251,
+      "sha256": "c68f50815eece6e6e58ce43d3ae393776e5a64e37d64f096ce02d51162ce8663"
+    },
+    {
+      "path": "src/pages/AdminUnits.jsx",
+      "lines": 48,
+      "sha256": "0ebcb298ff051c7c945d851fd4bb59284076d4f648e6ed9274d90e6fcd72cb92"
+    },
+    {
+      "path": "src/pages/AdminUsers.jsx",
+      "lines": 331,
+      "sha256": "2ce93f8b33b252974e5531f260883688275395a2922bcecc12613a8d219711eb"
+    },
+    {
+      "path": "src/pages/Amendments.jsx",
+      "lines": 506,
+      "sha256": "6a9d4902ac1a3305fa7861db0f07ec1c907ac587f19e509fb338c7f90b241553"
+    },
+    {
+      "path": "src/pages/Assets.jsx",
+      "lines": 5,
+      "sha256": "ffd26eb911d672e171da60e2b2644203ed6c9f32286ca522c0f684ea5875875e"
+    },
+    {
+      "path": "src/pages/Attendance.jsx",
+      "lines": 5,
+      "sha256": "6c604939df76cd680bb4a7508dc07a00dbeda61b18f6c80c464db27557432955"
+    },
+    {
+      "path": "src/pages/Beds.jsx",
+      "lines": 5,
+      "sha256": "5d567da5eb92b10750fcff0860bd57d2b9ce819184b1890b1cd5e57ddad5846b"
+    },
+    {
+      "path": "src/pages/Billing.jsx",
+      "lines": 440,
+      "sha256": "d0e9e5b822d54529cb5e2efa9d7d243d880c0dcdb339e681fb9a25d45c426341"
+    },
+    {
+      "path": "src/pages/BillingProcedureCatalog.jsx",
+      "lines": 5,
+      "sha256": "b166c1ab2fe0d669f9c7082ec9fd77a6f8c1bff21688fc740ebadc880bae6f35"
+    },
+    {
+      "path": "src/pages/Clinical.jsx",
+      "lines": 2609,
+      "sha256": "3f0a9ecc107598209a1a20d7225892cd049bbe07716691e1500aa21b2fa1a6bd"
+    },
+    {
+      "path": "src/pages/Compliance.jsx",
+      "lines": 470,
+      "sha256": "f07c9376965181f8890afb008bb80572565a08723c1c42719b800945adda2a6f"
+    },
+    {
+      "path": "src/pages/ContractDetail.jsx",
+      "lines": 1821,
+      "sha256": "c2a8702b09e3ca42984302b4c96f77f011b28d79170081223589ae59aaca0fc4"
+    },
+    {
+      "path": "src/pages/ContractFinanceDashboard.jsx",
+      "lines": 823,
+      "sha256": "4d8a9bb9fda26d95ec66279af330196a3b8f25ac2652ba862b39bc180f8d05d9"
+    },
+    {
+      "path": "src/pages/ContractsRegistry.jsx",
+      "lines": 1153,
+      "sha256": "a2afd882b294fcb490ccc1d907913aa98f9e446a3c30d6b0a8b7ac5133c96047"
+    },
+    {
+      "path": "src/pages/Cortex.jsx",
+      "lines": 376,
+      "sha256": "6787e1e02224f56a5735d6f4563e632a72f382cca06c870e79d84c40b72756dd"
+    },
+    {
+      "path": "src/pages/Dashboard.jsx",
+      "lines": 665,
+      "sha256": "69822307b0af2c442cf523eeeff28bb83ceabc4fe813176977e23b937c9fd4b3"
+    },
+    {
+      "path": "src/pages/Expirations.jsx",
+      "lines": 472,
+      "sha256": "a76a07479fd9b0bdd8e1711f98bd81c357cbfe7bc96f92daedd00c94ffa4e529"
+    },
+    {
+      "path": "src/pages/FinanceHub.jsx",
+      "lines": 1522,
+      "sha256": "35a1d5b559fd3c5ff79e215e8901d3add1508ddc88fc780b224a8ece3e9a4a42"
+    },
+    {
+      "path": "src/pages/ForgotPassword.jsx",
+      "lines": 88,
+      "sha256": "dc19596956fe287a3bd4c41deff886646b7aa7324280a7e4372284c00c0e2fa4"
+    },
+    {
+      "path": "src/pages/Governance.jsx",
+      "lines": 770,
+      "sha256": "f43bef4f466c6db855211962636ce8f3aaf983b0a072662429956fe9b23c80b0"
+    },
+    {
+      "path": "src/pages/Guides.jsx",
+      "lines": 5,
+      "sha256": "1183d27f16fbdc7f407e481b2be6a2c02fbe7e604eaf696be89670c31b4fd494"
+    },
+    {
+      "path": "src/pages/Integrations.jsx",
+      "lines": 150,
+      "sha256": "274c07b1f285b2ac312748e5c486e6ebbca77d8bd2e6489029f038c9bc57fa3a"
+    },
+    {
+      "path": "src/pages/Login.jsx",
+      "lines": 124,
+      "sha256": "455172fd5509b2018a04d479a9d7fa30c2a921fd03fa3f9ca5364ac10d0112ff"
+    },
+    {
+      "path": "src/pages/Maintenance.jsx",
+      "lines": 5,
+      "sha256": "be61c4f9b51099b9ddeb69553b88501ca6fad08482f8c985490a606b8badc1ff"
+    },
+    {
+      "path": "src/pages/NewProcess.jsx",
+      "lines": 564,
+      "sha256": "585d6c36a134d561c8e80f2aa75b84fe22c6db23c9cec6694fdfee815349c4bc"
+    },
+    {
+      "path": "src/pages/OAuthConsent.jsx",
+      "lines": 239,
+      "sha256": "010ab0d83bb6b84c371b7895c99b8ae6fa21b06253c4a705bf3edea4d18d030a"
+    },
+    {
+      "path": "src/pages/Privacy.jsx",
+      "lines": 740,
+      "sha256": "54e0c1dafbac95fe144528924a6cc02ca6879edf7eb692f50939418965139640"
+    },
+    {
+      "path": "src/pages/ProcessDetail.jsx",
+      "lines": 896,
+      "sha256": "29ceaa92d2e04dc73e96f551542028b57ba34731152d2a9c2d5c30c7d2a06cf0"
+    },
+    {
+      "path": "src/pages/ProcessModule.jsx",
+      "lines": 44,
+      "sha256": "f88d99d52ef06faccb5f2e562f20e9c3c49b6e24af61788cd91e82a8df0761e0"
+    },
+    {
+      "path": "src/pages/Protocols.jsx",
+      "lines": 377,
+      "sha256": "07bcce67e0b8f6a78578aec364f3ec85a12ad4396a203cf78fb6b7f75c11cb31"
+    },
+    {
+      "path": "src/pages/PurchaseFinanceDashboard.jsx",
+      "lines": 384,
+      "sha256": "dbfa1a490011fd2e3e273adf4f2526fde4c11a4037bc38c308086cb459e796d1"
+    },
+    {
+      "path": "src/pages/QueuePanel.jsx",
+      "lines": 657,
+      "sha256": "2045485748d347bdac06f7b0b40060fdec2417dea2719886bd7be689f547ef01"
+    },
+    {
+      "path": "src/pages/Register.jsx",
+      "lines": 232,
+      "sha256": "72e11054382d8c0432e65f8f964b515436f254852a49163a740cc72db0a1e479"
+    },
+    {
+      "path": "src/pages/Regulation.jsx",
+      "lines": 784,
+      "sha256": "163c887198655c326e3ca1f818e31926f9be7c281aa304497b811f8fd7967194"
+    },
+    {
+      "path": "src/pages/Reports.jsx",
+      "lines": 293,
+      "sha256": "c88e5b6e13e1ccf4f5fb78e6f0c97e45216b2eed9f62a2a28672ffa1acbf5912"
+    },
+    {
+      "path": "src/pages/ResetPassword.jsx",
+      "lines": 120,
+      "sha256": "4023bd0d6d8e99599a8bfc7758ceef128d454f9e1d145277ac4898b45d49945c"
+    },
+    {
+      "path": "src/pages/Scheduling.jsx",
+      "lines": 5,
+      "sha256": "b22f6ebbd750523184767c2ffaed40eb0612f6f28cc90d79a37574371d4aaa77"
+    },
+    {
+      "path": "src/pages/SharedCatalogs.jsx",
+      "lines": 130,
+      "sha256": "a30a3a1b3d88a8cb21840f7599e22c1c37f90679c77fbe913dc3de7105f80a10"
+    },
+    {
+      "path": "src/pages/SupplierDetail.jsx",
+      "lines": 302,
+      "sha256": "3535dbddcb4abd04ea97b7542c76ee52f747353d84899e4d0a97e19dab4268ef"
+    },
+    {
+      "path": "src/pages/SupplierRegularity.jsx",
+      "lines": 564,
+      "sha256": "525e23ece03aa7b1897308c278e0265462ffcbe2a9ddb99d2d9c8b020f4a2a94"
+    },
+    {
+      "path": "src/pages/Suppliers.jsx",
+      "lines": 704,
+      "sha256": "8a94ecb50e40c1c0ff9376335607f3b9061f4cdd2457b1a4c021b0beedc2324a"
+    },
+    {
+      "path": "src/pages/SurgeryCenter.jsx",
+      "lines": 5,
+      "sha256": "25fbb97d1bc6226db4c8121c5e8f1620aa782096c53b84be5dac4da5c1b48473"
+    },
+    {
+      "path": "src/pages/Transparency.jsx",
+      "lines": 341,
+      "sha256": "2de6b315243e29cf6ec67557459d8528d5bc4bbc673813e87ee2ca5bba0b0985"
+    },
+    {
+      "path": "src/pages/Warehouse.jsx",
+      "lines": 2257,
+      "sha256": "ef4e99e3493738051ee8bfcae42156c54326f351425e500a298ce00cffefd88b"
+    },
+    {
+      "path": "src/platform/adapters/base44/params.js",
+      "lines": 24,
+      "sha256": "7b77170cc7635522c7246eb43bfc4bc662f36ae72190e724f1e1bdc064aa7b39"
+    },
+    {
+      "path": "src/platform/adapters/base44/runtime.js",
+      "lines": 33,
+      "sha256": "a2f9fcf1c4fb0f817394804fc61ff9c2aa2ca3d39004c7c97435f2017fda1653"
+    },
+    {
+      "path": "src/platform/contracts/runtimeContract.js",
+      "lines": 20,
+      "sha256": "fd58e6fff56c66f0966ee9ecf388dda8380e4754f362a8b6d656a3d42dc2adb6"
+    },
+    {
+      "path": "src/platform/data/adapters/base44DataPort.js",
+      "lines": 31,
+      "sha256": "157782dfc2cdfa0a1daf747caaadd4889eda47d2571efa2aefbca089977bab2a"
+    },
+    {
+      "path": "src/platform/data/contracts/dataPortContract.js",
+      "lines": 28,
+      "sha256": "5e5a7e3b7a87f09c02b95f1008e5273f0c1ba5cb013a7d58783126100d0a50c9"
+    },
+    {
+      "path": "src/platform/data/index.js",
+      "lines": 18,
+      "sha256": "9220290685cd58c678dfcae1507c8051f0a32f95c8f5dec73038b799c8c8fc02"
+    },
+    {
+      "path": "src/platform/data/readAll.js",
+      "lines": 14,
+      "sha256": "72aa3cef97bad06692e69679ee0e655d2aeacfd07d2461da2511dc8c12d83ce4"
+    },
+    {
+      "path": "src/platform/policies/activeUnitPolicy.js",
+      "lines": 69,
+      "sha256": "b1147b356da87b04bb614cb7bc54304a22e6bce0e1f686d42a2009293246bd0c"
+    },
+    {
+      "path": "src/platform/policies/operationalScope.js",
+      "lines": 87,
+      "sha256": "54a0d1124e5497c47497348d507bef312b1df76dd5586dddb7dfe53cd67099cc"
+    },
+    {
+      "path": "src/platform/runtime.js",
+      "lines": 33,
+      "sha256": "8d67744aba75e57b71dc6c0467b50d96c947e05f6296e1aa732f4c2ab9602679"
+    },
+    {
+      "path": "src/utils/index.ts",
+      "lines": 3,
+      "sha256": "57d5efd65813b229a28b3c210ddecf83dffae13429092746e0570dc8bd0a14a8"
+    },
+    {
+      "path": "base44/functions/assetMaintenanceGateway/command.ts",
+      "lines": 68,
+      "sha256": "b57be689a0dfa1bc2b190496579372fb7a98738917ecf4de1621d5ca5fb27555"
+    },
+    {
+      "path": "base44/functions/assetMaintenanceGateway/common.ts",
+      "lines": 122,
+      "sha256": "05d2cda0e5b1f23b35489bcf5aa8834872176bd27497d9833a6d4585b1897937"
+    },
+    {
+      "path": "base44/functions/assetMaintenanceGateway/entry.ts",
+      "lines": 151,
+      "sha256": "9617a3222962de3d97233d2e5733f3eb659c6b0f427e56d14fee410bef0c6273"
+    },
+    {
+      "path": "base44/functions/assetMaintenanceGateway/operations.ts",
+      "lines": 254,
+      "sha256": "031311557e24fd10f4f2e21cce0b6d484767ca07b808d93c437d5b233faca012"
+    },
+    {
+      "path": "base44/functions/assetMaintenanceGateway/runtime.ts",
+      "lines": 13,
+      "sha256": "40033a5f89707932a480622b63adabe51c436d13e74ca1c055153d5ec120e837"
+    },
+    {
+      "path": "base44/functions/billingGateway/entry.ts",
+      "lines": 183,
+      "sha256": "2a93114bd189b523420b518f56849ae608cb4145cb23bed8bc21ed959aa46616"
+    },
+    {
+      "path": "base44/functions/billingGateway/modules/access.ts",
+      "lines": 118,
+      "sha256": "49995aac65f4cd495525e69c662f919b53cc6397d89f023d48e5bf9759b4a792"
+    },
+    {
+      "path": "base44/functions/billingGateway/modules/batches.ts",
+      "lines": 221,
+      "sha256": "01c2b71fadda266757884559c3865b5b66746962d5e908b633e4de0eeccd172d"
+    },
+    {
+      "path": "base44/functions/billingGateway/modules/careAuthorizations.ts",
+      "lines": 193,
+      "sha256": "d9e5b2862c30e1ed6030cc1c7a29a58b08270295c9e41ae3c0ed5563f55a6bec"
+    },
+    {
+      "path": "base44/functions/billingGateway/modules/clinicalCandidates.ts",
+      "lines": 209,
+      "sha256": "f1f40603ad9206f7ee04e43ab03fd9e973c94d014e805d4e9da2d5578d60832e"
+    },
+    {
+      "path": "base44/functions/billingGateway/modules/contractEntries.ts",
+      "lines": 246,
+      "sha256": "681bac30d029ee329e9250e0161be118385e5cb10eedd90d7fa184450c8bcb7e"
+    },
+    {
+      "path": "base44/functions/billingGateway/modules/contractFlow.ts",
+      "lines": 377,
+      "sha256": "0e3b0cdf73848c195f5f50939a6eb6187f5659d488c93e5cfa39ac7856ad5f27"
+    },
+    {
+      "path": "base44/functions/billingGateway/modules/policy.ts",
+      "lines": 224,
+      "sha256": "4128c8371a51e57ffe9af9a1ed1c97203e6d17ff2c2f0441ebf9037796b74c05"
+    },
+    {
+      "path": "base44/functions/billingGateway/modules/preflight.ts",
+      "lines": 164,
+      "sha256": "f7a89c11096f818a5f32f54b3884fbb7c5d4e85fa962e3c72374cd2001b19134"
+    },
+    {
+      "path": "base44/functions/billingGateway/modules/production.ts",
+      "lines": 563,
+      "sha256": "a6622aeca329d7655fd38737cc6d5627e816aa4dc009c59d8acbb33ee626863b"
+    },
+    {
+      "path": "base44/functions/billingGateway/modules/professionals.ts",
+      "lines": 544,
+      "sha256": "4985812dace56599aa22e2b747c6a83bc57d787164c8d403c05cb8c3f5d92786"
+    },
+    {
+      "path": "base44/functions/billingGateway/modules/workspace.ts",
+      "lines": 51,
+      "sha256": "702d654ae24c445f474d88798c8b9684425ee2c82db5cfdc2803354b5c86602b"
+    },
+    {
+      "path": "base44/functions/billingGateway/runtime.ts",
+      "lines": 13,
+      "sha256": "40033a5f89707932a480622b63adabe51c436d13e74ca1c055153d5ec120e837"
+    },
+    {
+      "path": "base44/functions/careOperationsGateway/common.ts",
+      "lines": 338,
+      "sha256": "bf0a484fc010086885f3e3c7cc59d12fcba0f329344893db6511094b00a7dcb7"
+    },
+    {
+      "path": "base44/functions/careOperationsGateway/entry.ts",
+      "lines": 196,
+      "sha256": "e9ce083500f7db973fb2355ce329ee1e75d218abea791950860c8e8d5c992c81"
+    },
+    {
+      "path": "base44/functions/careOperationsGateway/guides.ts",
+      "lines": 151,
+      "sha256": "da8a00e3cda25931c0766b6252f5b02f820bf570c7f53f1eef0a6334832bfb89"
+    },
+    {
+      "path": "base44/functions/careOperationsGateway/hospital.ts",
+      "lines": 471,
+      "sha256": "b8b4639c6ab3f628d90c6bf4b4b3cf239954cf5866521223442644d7d52d4218"
+    },
+    {
+      "path": "base44/functions/careOperationsGateway/references.ts",
+      "lines": 74,
+      "sha256": "f6c26f0effecdea9f8f9adea0b5fcb42929dac23d9f3b6e61d347a16ec60bf15"
+    },
+    {
+      "path": "base44/functions/careOperationsGateway/regulationLink.ts",
+      "lines": 56,
+      "sha256": "0cc1a98ccbd0625d6926d13cf5f3c8f6e99b248ee1b5182baabdd5c4436adbaa"
+    },
+    {
+      "path": "base44/functions/careOperationsGateway/runtime.ts",
+      "lines": 13,
+      "sha256": "40033a5f89707932a480622b63adabe51c436d13e74ca1c055153d5ec120e837"
+    },
+    {
+      "path": "base44/functions/careOperationsGateway/scheduling.ts",
+      "lines": 524,
+      "sha256": "f5cd1859f75b54a6dfcbdcd3396ed59799af3d289d9d7f02db9a285a79b25f0e"
+    },
+    {
+      "path": "base44/functions/careOperationsGateway/workspace.ts",
+      "lines": 159,
+      "sha256": "181c7bc115cc18707513bb186683853bc3f5e72aff70f9c0fbd3b8bb01822ad1"
+    },
+    {
+      "path": "base44/functions/clinicalGateway/careEpisodeLinks.ts",
+      "lines": 53,
+      "sha256": "c4851ca3c196c56384282bb0f130acd6d8f6d86c02ddece385cf63ffafb0781d"
+    },
+    {
+      "path": "base44/functions/clinicalGateway/clinicalSummary.ts",
+      "lines": 117,
+      "sha256": "226721452bbfec6e60908b348c39a7c3edd297c666a695498d0082a6fd83c137"
+    },
+    {
+      "path": "base44/functions/clinicalGateway/cortexRead.ts",
+      "lines": 86,
+      "sha256": "63d6016f80e498b569ed21645c87bd7421e6c881ca1cc5d59326e73d52e9c2aa"
+    },
+    {
+      "path": "base44/functions/clinicalGateway/entry.ts",
+      "lines": 1763,
+      "sha256": "84a14d4d4b559540a94567843d077abe3cea3d8792153092ea364f832a820bdd"
+    },
+    {
+      "path": "base44/functions/clinicalGateway/physicianHome.ts",
+      "lines": 332,
+      "sha256": "cc6be3e36ec5d8308aaa36148483f094ed38f06c7aac93bc522340b4237097e2"
+    },
+    {
+      "path": "base44/functions/clinicalGateway/professionalContext.ts",
+      "lines": 109,
+      "sha256": "4836d5e38bc2eadbea6538158184c6ba19b2c724a789e541c3a1c95376b72f95"
+    },
+    {
+      "path": "base44/functions/clinicalGateway/runtime.ts",
+      "lines": 13,
+      "sha256": "40033a5f89707932a480622b63adabe51c436d13e74ca1c055153d5ec120e837"
+    },
+    {
+      "path": "base44/functions/clinicalGateway/unitAccess.ts",
+      "lines": 128,
+      "sha256": "5b9cc17e367dd565f5c356118e6ee216195fa9bb3546ff6c37422be140eaae42"
+    },
+    {
+      "path": "base44/functions/cnpjLookup/entry.ts",
+      "lines": 389,
+      "sha256": "3425ab11415083f5dad62288b5d0c6a9bc7d1ebf1eb40fc8bb5e566e5b48bcad"
+    },
+    {
+      "path": "base44/functions/cnpjLookup/runtime.ts",
+      "lines": 13,
+      "sha256": "40033a5f89707932a480622b63adabe51c436d13e74ca1c055153d5ec120e837"
+    },
+    {
+      "path": "base44/functions/contractDocumentGateway/entry.ts",
+      "lines": 201,
+      "sha256": "c320823fca14b16067cdf2c781549a22f4e281d986c0e4b49a9a6957808f24c6"
+    },
+    {
+      "path": "base44/functions/contractDocumentGateway/runtime.ts",
+      "lines": 13,
+      "sha256": "40033a5f89707932a480622b63adabe51c436d13e74ca1c055153d5ec120e837"
+    },
+    {
+      "path": "base44/functions/contractFinanceGateway/entry.ts",
+      "lines": 664,
+      "sha256": "3261a97e2033a63cacec295cda7ce907507d8760ee762b3f7b8b9b6069234108"
+    },
+    {
+      "path": "base44/functions/contractFinanceGateway/runtime.ts",
+      "lines": 13,
+      "sha256": "40033a5f89707932a480622b63adabe51c436d13e74ca1c055153d5ec120e837"
+    },
+    {
+      "path": "base44/functions/contractFormalizationGateway/entry.ts",
+      "lines": 671,
+      "sha256": "f327d54cec1efe3718b5beda8785ca13ef76361fb1509f78f2c10ef6e470c77e"
+    },
+    {
+      "path": "base44/functions/contractFormalizationGateway/policy.ts",
+      "lines": 40,
+      "sha256": "ff94d4572dd7de233db71f4c939f1efa9530ff0af53ba5fcff133738227e77b4"
+    },
+    {
+      "path": "base44/functions/contractFormalizationGateway/runtime.ts",
+      "lines": 13,
+      "sha256": "40033a5f89707932a480622b63adabe51c436d13e74ca1c055153d5ec120e837"
+    },
+    {
+      "path": "base44/functions/contractLifecycleGateway/entry.ts",
+      "lines": 482,
+      "sha256": "cf8aefa2040fa0341a419ff047542a055545822925542e049eafc14982bc24ad"
+    },
+    {
+      "path": "base44/functions/contractLifecycleGateway/runtime.ts",
+      "lines": 13,
+      "sha256": "40033a5f89707932a480622b63adabe51c436d13e74ca1c055153d5ec120e837"
+    },
+    {
+      "path": "base44/functions/cortexGateway/access.ts",
+      "lines": 139,
+      "sha256": "7ac08a1ff388ba1a9f598a0f07ba17398b26fc286085d2bf6970d18254609491"
+    },
+    {
+      "path": "base44/functions/cortexGateway/adapter.ts",
+      "lines": 819,
+      "sha256": "66be070ab402bf77f15567091533a074d227ae98d905de471b99d613cb1f41a6"
+    },
+    {
+      "path": "base44/functions/cortexGateway/aiProvider.ts",
+      "lines": 36,
+      "sha256": "d3e4a1e7ad616dd6ebb0e55aea8cc62fa19fd10414d3e8a956d2e5127f2d6bbb"
+    },
+    {
+      "path": "base44/functions/cortexGateway/analytics.ts",
+      "lines": 263,
+      "sha256": "ca25b15021e7c75917b4df9e14054fced6229e435235c39fec48dcf4decde395"
+    },
+    {
+      "path": "base44/functions/cortexGateway/answer.ts",
+      "lines": 116,
+      "sha256": "687733fd3aea3e41b9cb885aa3421cdd99bc0bbc88d923a12fa13a0a202142b3"
+    },
+    {
+      "path": "base44/functions/cortexGateway/auditMetadata.ts",
+      "lines": 41,
+      "sha256": "18a59e78cecf5410c62d9f2d75fb08ff7eeb8a110d31abca9567846fc1c6574f"
+    },
+    {
+      "path": "base44/functions/cortexGateway/careTools.ts",
+      "lines": 153,
+      "sha256": "18e98e79d58b8efeb4003e495cbcc765c5a0186f1817dae53703e4ded7ba2c51"
+    },
+    {
+      "path": "base44/functions/cortexGateway/catalog.ts",
+      "lines": 366,
+      "sha256": "1c7e8328a5d2e68fa26940a0404dfc2240dcb2e29e22aa3fab38b3eaf463f636"
+    },
+    {
+      "path": "base44/functions/cortexGateway/contractBalance.ts",
+      "lines": 70,
+      "sha256": "2aae7b5373403353440ae188acae73e435723302081d69462834633ed252507e"
+    },
+    {
+      "path": "base44/functions/cortexGateway/conversation.ts",
+      "lines": 109,
+      "sha256": "fc047f906e2cbcbc03e364cc291d5cf892cd74589e1e3a9b4da0c558edd9ca25"
+    },
+    {
+      "path": "base44/functions/cortexGateway/dependencies.ts",
+      "lines": 80,
+      "sha256": "cb0d39e727d3ec1e209727b546d96e60d98fcf3b6e512a659c5014e4ca876b5c"
+    },
+    {
+      "path": "base44/functions/cortexGateway/detailTools.ts",
+      "lines": 557,
+      "sha256": "15bb2776c322930af759098de23265de50bace67dca6cc8dbe74889399983e64"
+    },
+    {
+      "path": "base44/functions/cortexGateway/domainGraph.ts",
+      "lines": 153,
+      "sha256": "d56d566d5cc365ca399e9b17a03e6511c1a8246df86d2f340d9793a86c11ced6"
+    },
+    {
+      "path": "base44/functions/cortexGateway/entry.ts",
+      "lines": 260,
+      "sha256": "e889c937da0bcd77a7d0b609382a4c3306abfb8273588f86384f0e993f7d2cc3"
+    },
+    {
+      "path": "base44/functions/cortexGateway/features.ts",
+      "lines": 34,
+      "sha256": "6fc03a471dcafe42c222db64230a816d6f826f3b8b229630495c8a36b5dc2633"
+    },
+    {
+      "path": "base44/functions/cortexGateway/feedback.ts",
+      "lines": 40,
+      "sha256": "26b36539ab738d39ee065057b95e727a043e45c4882f331379f241fba9fa9678"
+    },
+    {
+      "path": "base44/functions/cortexGateway/generatedKnowledge.ts",
+      "lines": 172,
+      "sha256": "b614feae4693d87a3fc9e72929e4d9e9cac1f18cd568c1114e46744e9333956d"
+    },
+    {
+      "path": "base44/functions/cortexGateway/knowledge.ts",
+      "lines": 82,
+      "sha256": "d3b76c79218b597f877499be2e0b97cbd5dee0e096c298edec3baf35035d876a"
+    },
+    {
+      "path": "base44/functions/cortexGateway/openAIProvider.ts",
+      "lines": 44,
+      "sha256": "a2db3f9e1a9edc06af9476b0f9e21e1618095e88b07a0e58f54e7d88a1f00fd8"
+    },
+    {
+      "path": "base44/functions/cortexGateway/operationalTools.ts",
+      "lines": 257,
+      "sha256": "32798ec768fff353cc302921d39507ef4e76078807a3f03d72b3846718c636f0"
+    },
+    {
+      "path": "base44/functions/cortexGateway/orchestrator.ts",
+      "lines": 288,
+      "sha256": "148acbde519a5f1424ca493635a8ff8149b857ff7fdd97a904c41f3b820c32a2"
+    },
+    {
+      "path": "base44/functions/cortexGateway/overviewTools.ts",
+      "lines": 348,
+      "sha256": "fe5394e7c08b9c048de8de85884853971d387aca50a704eabea40959ed584b2d"
+    },
+    {
+      "path": "base44/functions/cortexGateway/planner.ts",
+      "lines": 387,
+      "sha256": "d1175708d105b80fd153f3e6f5c985231f36b14ace4e7deb6c602d3f3f538fea"
+    },
+    {
+      "path": "base44/functions/cortexGateway/policy.ts",
+      "lines": 114,
+      "sha256": "1cb26e9dbb2b7e103aa15944caa84e0f10ee7ccb5f1d694ceff56af258c363a0"
+    },
+    {
+      "path": "base44/functions/cortexGateway/providerConfig.ts",
+      "lines": 46,
+      "sha256": "49bc8f79b9569e72a646805403f5aff193b224f810e3a1945dbb6d6ff839974c"
+    },
+    {
+      "path": "base44/functions/cortexGateway/providerResilience.ts",
+      "lines": 52,
+      "sha256": "672c9f2bfca20615779dc54604d0c02c21c28e5c3b8c555867210eab3ccc38f0"
+    },
+    {
+      "path": "base44/functions/cortexGateway/recordTools.ts",
+      "lines": 416,
+      "sha256": "4cbaf9dddca7ddbf888491de849c38e2da1b88fe74d4c392246f8fd76c0efa5a"
+    },
+    {
+      "path": "base44/functions/cortexGateway/registry.ts",
+      "lines": 152,
+      "sha256": "48dbe740a58a725196f247538c2076796846c09343a440a53b8bb25a082a4e82"
+    },
+    {
+      "path": "base44/functions/cortexGateway/resolver.ts",
+      "lines": 298,
+      "sha256": "90e9422cf73ffc5148c9db7729536471831c7672776a67f4f1f6f44c589440d5"
+    },
+    {
+      "path": "base44/functions/cortexGateway/runtime.ts",
+      "lines": 13,
+      "sha256": "40033a5f89707932a480622b63adabe51c436d13e74ca1c055153d5ec120e837"
+    },
+    {
+      "path": "base44/functions/cortexGateway/scans.ts",
+      "lines": 127,
+      "sha256": "a96102a789e3c8a04b14044213f5d192850fdd4bf09b406f76e7d89435d01f6a"
+    },
+    {
+      "path": "base44/functions/cortexGateway/semanticProvider.ts",
+      "lines": 92,
+      "sha256": "e4948d220f5d7405aa88cf1e5fdf1468cffebe3f372080b2103bd5a9736e528b"
+    },
+    {
+      "path": "base44/functions/cortexGateway/supplyTools.ts",
+      "lines": 403,
+      "sha256": "ad515446d5a1348b00493696f9ea6de3221109abf92d44094ccb814434486ede"
+    },
+    {
+      "path": "base44/functions/cortexGateway/supportMetrics.ts",
+      "lines": 85,
+      "sha256": "14dd030c14b670b491f7c05556c1a575e0322e45b4754bd3cd94af6e11ea4bd7"
+    },
+    {
+      "path": "base44/functions/cortexGateway/supportPolicy.ts",
+      "lines": 106,
+      "sha256": "baca4d8875fe3613006e14c4c4e4222f8d0110f1108912de3fdd07934e309ea9"
+    },
+    {
+      "path": "base44/functions/cortexGateway/systemGuide.ts",
+      "lines": 56,
+      "sha256": "c138236f0b4ba4217feca96ccfe5c4c25f6d30c4396e85f8946fe4cc88e1d9f9"
+    },
+    {
+      "path": "base44/functions/cortexGateway/unitAccess.ts",
+      "lines": 128,
+      "sha256": "5b9cc17e367dd565f5c356118e6ee216195fa9bb3546ff6c37422be140eaae42"
+    },
+    {
+      "path": "base44/functions/cortexGateway/workspace.ts",
+      "lines": 91,
+      "sha256": "3b938c8d8a266bd2d885b14e79715b0e3f9b85a5cdb6cb171a45a141c640ad78"
+    },
+    {
+      "path": "base44/functions/financialCoreGateway/entry.ts",
+      "lines": 1884,
+      "sha256": "031eafed2e730d32df8013a5b21497f6bb195386632bc09e61c02d32e945817c"
+    },
+    {
+      "path": "base44/functions/financialCoreGateway/reporting.ts",
+      "lines": 138,
+      "sha256": "94a10c379b07a2dec37282cce5e10db169fb5ea5638b8c6845ee55e72b1ba990"
+    },
+    {
+      "path": "base44/functions/financialCoreGateway/runtime.ts",
+      "lines": 13,
+      "sha256": "40033a5f89707932a480622b63adabe51c436d13e74ca1c055153d5ec120e837"
+    },
+    {
+      "path": "base44/functions/financialCoreGateway/unitAccess.ts",
+      "lines": 128,
+      "sha256": "5b9cc17e367dd565f5c356118e6ee216195fa9bb3546ff6c37422be140eaae42"
+    },
+    {
+      "path": "base44/functions/inventoryCountGateway/entry.ts",
+      "lines": 400,
+      "sha256": "21ec5b66394fcb0289561eb02cc6c171048c20fab8b008a2544a0e6e25d58eec"
+    },
+    {
+      "path": "base44/functions/inventoryCountGateway/runtime.ts",
+      "lines": 13,
+      "sha256": "40033a5f89707932a480622b63adabe51c436d13e74ca1c055153d5ec120e837"
+    },
+    {
+      "path": "base44/functions/inventoryGateway/entry.ts",
+      "lines": 695,
+      "sha256": "28bdff46cfc264910a3c0c4d4fe2ca69223734a9b1926103a98d34ada8271d74"
+    },
+    {
+      "path": "base44/functions/inventoryGateway/inventoryCore.ts",
+      "lines": 98,
+      "sha256": "a51d041be7aa9829769d311b25cc82bc5845430ad32a6aab0c5201a600435fcd"
+    },
+    {
+      "path": "base44/functions/inventoryGateway/runtime.ts",
+      "lines": 13,
+      "sha256": "40033a5f89707932a480622b63adabe51c436d13e74ca1c055153d5ec120e837"
+    },
+    {
+      "path": "base44/functions/inventoryPlanningGateway/entry.ts",
+      "lines": 168,
+      "sha256": "b8cf8d10862e261a2130379eeec0b04cac8df3eda624c33cc15e63607603754d"
+    },
+    {
+      "path": "base44/functions/inventoryPlanningGateway/planning.ts",
+      "lines": 530,
+      "sha256": "af18d35012a9637b821f4a7a3e65d01ca731e25d53fcc1b0eeb81d06850dcc39"
+    },
+    {
+      "path": "base44/functions/inventoryPlanningGateway/runtime.ts",
+      "lines": 13,
+      "sha256": "40033a5f89707932a480622b63adabe51c436d13e74ca1c055153d5ec120e837"
+    },
+    {
+      "path": "base44/functions/inventoryRequestGateway/entry.ts",
+      "lines": 438,
+      "sha256": "73b3fb117e5eb01877dc80a042280d89cfe9949984f349b72773c62805d93010"
+    },
+    {
+      "path": "base44/functions/inventoryRequestGateway/runtime.ts",
+      "lines": 13,
+      "sha256": "40033a5f89707932a480622b63adabe51c436d13e74ca1c055153d5ec120e837"
+    },
+    {
+      "path": "base44/functions/inventoryRequestGateway/unitAccess.ts",
+      "lines": 128,
+      "sha256": "5b9cc17e367dd565f5c356118e6ee216195fa9bb3546ff6c37422be140eaae42"
+    },
+    {
+      "path": "base44/functions/inventoryWorkspaceGateway/entry.ts",
+      "lines": 145,
+      "sha256": "dab17b1697bb206fb852b2a62d416f922da88ab2f4a5c1a8a186de77a45646f5"
+    },
+    {
+      "path": "base44/functions/inventoryWorkspaceGateway/runtime.ts",
+      "lines": 13,
+      "sha256": "40033a5f89707932a480622b63adabe51c436d13e74ca1c055153d5ec120e837"
+    },
+    {
+      "path": "base44/functions/inventoryWorkspaceGateway/unitAccess.ts",
+      "lines": 128,
+      "sha256": "5b9cc17e367dd565f5c356118e6ee216195fa9bb3546ff6c37422be140eaae42"
+    },
+    {
+      "path": "base44/functions/presentationCleanupGateway/entry.ts",
+      "lines": 288,
+      "sha256": "b96394a89a405ad9fce7ce7a08a42344599d18303e8472f121273d1b6259ff78"
+    },
+    {
+      "path": "base44/functions/presentationCleanupGateway/retiredScopes.ts",
+      "lines": 342,
+      "sha256": "84e5dcf8adad02a2ae1c87c6cbe0f4e4f0aaa00bb1bf8fac2aff02e01eeaec54"
+    },
+    {
+      "path": "base44/functions/presentationCleanupGateway/retirementPolicy.ts",
+      "lines": 66,
+      "sha256": "71a75f42e2f08ad5bf908e3d8c4528ec9ee9741cbfc62e4c90a865f316742fb6"
+    },
+    {
+      "path": "base44/functions/presentationCleanupGateway/runtime.ts",
+      "lines": 13,
+      "sha256": "40033a5f89707932a480622b63adabe51c436d13e74ca1c055153d5ec120e837"
+    },
+    {
+      "path": "base44/functions/privacyGateway/entry.ts",
+      "lines": 478,
+      "sha256": "0ecad95a3ac4161a072de6dc92732f71dd99ade6c58a08ac92957afb1be89c3a"
+    },
+    {
+      "path": "base44/functions/privacyGateway/runtime.ts",
+      "lines": 13,
+      "sha256": "40033a5f89707932a480622b63adabe51c436d13e74ca1c055153d5ec120e837"
+    },
+    {
+      "path": "base44/functions/processInboxGateway/access.ts",
+      "lines": 33,
+      "sha256": "452c8a2f78f53fdc62800c457558d461c0040508bf63e3970ba20ce9b5bd1cd8"
+    },
+    {
+      "path": "base44/functions/processInboxGateway/entry.ts",
+      "lines": 69,
+      "sha256": "5839c352ff86d515723760bd0220a420114174760e33f3500564872e6db2f029"
+    },
+    {
+      "path": "base44/functions/processInboxGateway/policy.ts",
+      "lines": 211,
+      "sha256": "d76b210b359207e3e997308b7be2e1acd097bb4e3ba8c12a315894f667772520"
+    },
+    {
+      "path": "base44/functions/processInboxGateway/runtime.ts",
+      "lines": 13,
+      "sha256": "40033a5f89707932a480622b63adabe51c436d13e74ca1c055153d5ec120e837"
+    },
+    {
+      "path": "base44/functions/processInboxGateway/unitAccess.ts",
+      "lines": 128,
+      "sha256": "5b9cc17e367dd565f5c356118e6ee216195fa9bb3546ff6c37422be140eaae42"
+    },
+    {
+      "path": "base44/functions/processInboxGateway/workspace.ts",
+      "lines": 193,
+      "sha256": "94c4e41ab8c281803f92ec62104502c98c6dcf12a59558ff16cf616da38cefb9"
+    },
+    {
+      "path": "base44/functions/purchaseFinanceGateway/entry.ts",
+      "lines": 270,
+      "sha256": "1914dc951d58244e25ede5bc8eab4882780b1bd3cb129e724c2d1574219d8453"
+    },
+    {
+      "path": "base44/functions/purchaseFinanceGateway/runtime.ts",
+      "lines": 13,
+      "sha256": "40033a5f89707932a480622b63adabe51c436d13e74ca1c055153d5ec120e837"
+    },
+    {
+      "path": "base44/functions/queueGateway/entry.ts",
+      "lines": 574,
+      "sha256": "d31a05f369243021ee7f5f181ff43abd755d4a88d96bb63dcec0ca64d30244d1"
+    },
+    {
+      "path": "base44/functions/queueGateway/runtime.ts",
+      "lines": 13,
+      "sha256": "40033a5f89707932a480622b63adabe51c436d13e74ca1c055153d5ec120e837"
+    },
+    {
+      "path": "base44/functions/regulationGateway/entry.ts",
+      "lines": 350,
+      "sha256": "3cef130330f3d84fb72288ff51ccb02e9677986d0343b7d615cdc857e0346ce9"
+    },
+    {
+      "path": "base44/functions/regulationGateway/policy.ts",
+      "lines": 31,
+      "sha256": "9d36bc246e30d9f4bba45b41e4959d05238de634978526607a0eb974f5e53ec6"
+    },
+    {
+      "path": "base44/functions/regulationGateway/runtime.ts",
+      "lines": 13,
+      "sha256": "40033a5f89707932a480622b63adabe51c436d13e74ca1c055153d5ec120e837"
+    },
+    {
+      "path": "base44/functions/secureAudit/entry.ts",
+      "lines": 142,
+      "sha256": "3d0b262cf5d89601a7664cdd73ecce1d0c80c7c45f00cb67318ce7c2aec4c03c"
+    },
+    {
+      "path": "base44/functions/secureAudit/runtime.ts",
+      "lines": 13,
+      "sha256": "40033a5f89707932a480622b63adabe51c436d13e74ca1c055153d5ec120e837"
+    },
+    {
+      "path": "base44/functions/secureProcessAction/audit.ts",
+      "lines": 122,
+      "sha256": "1b714645465e7a7ee4bbb6622659d46d146c7429a7f241924cc5d235a8259131"
+    },
+    {
+      "path": "base44/functions/secureProcessAction/entry.ts",
+      "lines": 515,
+      "sha256": "df1d7f5c7dd95fb6dd2454cd13be9bf7fa20904be74108033cff1acc20f3e50e"
+    },
+    {
+      "path": "base44/functions/secureProcessAction/processCreate.ts",
+      "lines": 317,
+      "sha256": "ea4e1a3d0de0010104d74e4a48a224248cab46aad384a65e63eebbaffc25b6d3"
+    },
+    {
+      "path": "base44/functions/secureProcessAction/processRouting.ts",
+      "lines": 47,
+      "sha256": "eb31db28f5a93f1aff974acfa686ea9f45faeeb6463d4f3f051286552ec008a5"
+    },
+    {
+      "path": "base44/functions/secureProcessAction/runtime.ts",
+      "lines": 13,
+      "sha256": "40033a5f89707932a480622b63adabe51c436d13e74ca1c055153d5ec120e837"
+    },
+    {
+      "path": "base44/functions/secureProcessAction/unitAccess.ts",
+      "lines": 128,
+      "sha256": "5b9cc17e367dd565f5c356118e6ee216195fa9bb3546ff6c37422be140eaae42"
+    },
+    {
+      "path": "base44/functions/supplierComplianceGateway/entry.ts",
+      "lines": 778,
+      "sha256": "2892573bd4f96aa4bdf215a67f7ba864393e10183b052e2ea82e46872b7490fb"
+    },
+    {
+      "path": "base44/functions/supplierComplianceGateway/function.jsonc",
+      "lines": 16,
+      "sha256": "789f4e856bd7ac5d32bebf5e35b471a0e23694fa9ce49e7f9d7f0414f40e7862"
+    },
+    {
+      "path": "base44/functions/supplierComplianceGateway/runtime.ts",
+      "lines": 13,
+      "sha256": "40033a5f89707932a480622b63adabe51c436d13e74ca1c055153d5ec120e837"
+    },
+    {
+      "path": "base44/functions/susBillingGateway/entry.ts",
+      "lines": 81,
+      "sha256": "4af89a22e34bb21e130ac97331e135ca3d18eeb6127c07136bdafa204a66f6b2"
+    },
+    {
+      "path": "base44/functions/susBillingGateway/modules/common.ts",
+      "lines": 300,
+      "sha256": "5071a9d0315e0418a934445570a111f884a832e6f365608c368160ebc4fd5959"
+    },
+    {
+      "path": "base44/functions/susBillingGateway/modules/competence.ts",
+      "lines": 105,
+      "sha256": "ba53218df85b4d463193e7853853ef99e55c2841cad830698a2bab7349092d50"
+    },
+    {
+      "path": "base44/functions/susBillingGateway/modules/handlers/cockpitAudit.ts",
+      "lines": 347,
+      "sha256": "2be878bfa7feb2d7e94e113c5c1e7e1e8966c4ec07a9752458604ac089eb8231"
+    },
+    {
+      "path": "base44/functions/susBillingGateway/modules/handlers/competence.ts",
+      "lines": 164,
+      "sha256": "b9cdb3d7ab9a947bbfa66a8dfa9e1972679cbbdf3ad441b625f291935a5f06ec"
+    },
+    {
+      "path": "base44/functions/susBillingGateway/modules/handlers/imports.ts",
+      "lines": 613,
+      "sha256": "5431fde5e21667df4dea6afe49befe7d90e1f6c8d19e34dff4aedff2f8034f03"
+    },
+    {
+      "path": "base44/functions/susBillingGateway/modules/handlers/sources.ts",
+      "lines": 107,
+      "sha256": "c9e8a1d8393037251664776d494ee0534eff474fd0d0197d736efad03d8b55d8"
+    },
+    {
+      "path": "base44/functions/susBillingGateway/modules/handlers/transmissions.ts",
+      "lines": 166,
+      "sha256": "f4db4d875bbbeb1c2c2377eedd3662868a063f3785264232d01991eb012122d9"
+    },
+    {
+      "path": "base44/functions/susBillingGateway/modules/references.ts",
+      "lines": 367,
+      "sha256": "cca066c1a85ca1639cc31b208f34d3c7e81c2c1e3aa7486445035d16e3a1a6fd"
+    },
+    {
+      "path": "base44/functions/susBillingGateway/modules/sigtapParser.ts",
+      "lines": 177,
+      "sha256": "f6bbd8cc9e5e52d1b455b422cf95652cfdbc7db776a8ea844aca5c4dd0f899da"
+    },
+    {
+      "path": "base44/functions/susBillingGateway/runtime.ts",
+      "lines": 13,
+      "sha256": "40033a5f89707932a480622b63adabe51c436d13e74ca1c055153d5ec120e837"
+    },
+    {
+      "path": "base44/entities/AccessProfile.jsonc",
+      "lines": 73,
+      "sha256": "47f60da42f4381acb2153baa68dde41cedcfcb08ee289208f5d3a9f9a6385262"
+    },
+    {
+      "path": "base44/entities/AccountabilityCycle.jsonc",
+      "lines": 113,
+      "sha256": "6949bed6e45f2ee73f14c75f7b8ed6db10bced5913ffc44f6a68f4424415337e"
+    },
+    {
+      "path": "base44/entities/ActionSignature.jsonc",
+      "lines": 237,
+      "sha256": "30bff4cd0c8032e0d2587181ba4a962aa2c6c7e7d78aac97a297ee8771b8450b"
+    },
+    {
+      "path": "base44/entities/ApprovalPolicy.jsonc",
+      "lines": 90,
+      "sha256": "33216ff5130b0e5e47656bc208cbe17272af2ff75c65594816e8178005123001"
+    },
+    {
+      "path": "base44/entities/AuditLedgerEvent.jsonc",
+      "lines": 101,
+      "sha256": "6dbc673b423409f14a0f2d1a632ab6b65f96b2186ee762960e6be3587d0ab169"
+    },
+    {
+      "path": "base44/entities/AuditLog.jsonc",
+      "lines": 62,
+      "sha256": "d7a42a661c2f6e768bd91b1886d1ac6673c78c4842d1517c91332f1f854829a2"
+    },
+    {
+      "path": "base44/entities/BedOccupancy.jsonc",
+      "lines": 97,
+      "sha256": "89ef1b059e3c21bc6d1565e05b90ad647b88ec8184794ae17d28ac4e68841415"
+    },
+    {
+      "path": "base44/entities/BedResource.jsonc",
+      "lines": 107,
+      "sha256": "3b48015d1712f5def43db7e27065c43c7f8bccb2682733b78a5b5ac0ec686c71"
+    },
+    {
+      "path": "base44/entities/BillingBatch.jsonc",
+      "lines": 140,
+      "sha256": "22ec7b50f859314867d946521d15b4bc7873fa1d170f590369cd0946576ba980"
+    },
+    {
+      "path": "base44/entities/BillingCompetence.jsonc",
+      "lines": 161,
+      "sha256": "9be472484925e5bc5569a00298de5aabcf56300d95d23d63ee40919d87834762"
+    },
+    {
+      "path": "base44/entities/BillingCompetenceEvent.jsonc",
+      "lines": 82,
+      "sha256": "a2ac59ee8e7a8d10aa7c6417e39da6ef7284865f69cc425a147e4ec2ca314c6f"
+    },
+    {
+      "path": "base44/entities/BillingEvent.jsonc",
+      "lines": 269,
+      "sha256": "e03d095cf52592b4c5b88c3222e603348ebe6f8ed2ee90bd28e491ae0ea7d706"
+    },
+    {
+      "path": "base44/entities/BillingImportJob.jsonc",
+      "lines": 146,
+      "sha256": "9efc48352939188aad37182d509fe4e88b60eed68db3b1df7f13bc3f4705e8e4"
+    },
+    {
+      "path": "base44/entities/BillingImportProfile.jsonc",
+      "lines": 115,
+      "sha256": "8578bf41c380574f14d49db77114af63854ca30eaab3c42cc94f353746713f19"
+    },
+    {
+      "path": "base44/entities/BillingImportRecordLink.jsonc",
+      "lines": 96,
+      "sha256": "7ff28c17ac0117731ad2975135945ee1d9bcf7525a4b82756bc54b33869aa3af"
+    },
+    {
+      "path": "base44/entities/BillingSourceSystem.jsonc",
+      "lines": 12,
+      "sha256": "aa6d204d625b76c56fe99b7cfc4f1198df5289f60adfd923cef7eb3bf463d297"
+    },
+    {
+      "path": "base44/entities/BillingSpecialty.jsonc",
+      "lines": 87,
+      "sha256": "9e1994ccffdaa128a6278201b1ee51317906d6d7069cad18498b3b174699d4d4"
+    },
+    {
+      "path": "base44/entities/BillingTransmission.jsonc",
+      "lines": 10,
+      "sha256": "dd695a84fa1a44737c09e854993a0f685cfa3f1b20027059369736fe2b3e1348"
+    },
+    {
+      "path": "base44/entities/BillingValidationIssue.jsonc",
+      "lines": 9,
+      "sha256": "0624ca2bb314477601374ebcfbbc6f3df9e50a839546e7a4afa8989efdc528c1"
+    },
+    {
+      "path": "base44/entities/BrandingNote.jsonc",
+      "lines": 10,
+      "sha256": "d66af413b145eb46f86890736d9723ddb7926f38f2812707fad51a7b488f8795"
+    },
+    {
+      "path": "base44/entities/BreakGlassAccess.jsonc",
+      "lines": 103,
+      "sha256": "eb51f65ec059eaf183491d3836bee3b0a503fe58a2de579e766646f3fecf172e"
+    },
+    {
+      "path": "base44/entities/CareAppointment.jsonc",
+      "lines": 157,
+      "sha256": "22320fca0a5d80988dabd6aed5b5b92593ae6e4a75b2667d73c63eee13634ecc"
+    },
+    {
+      "path": "base44/entities/CareAuthorization.jsonc",
+      "lines": 167,
+      "sha256": "ab812fe05bd8bcd4d7d36bae2aa18acf55269a057dd8834aa99e8d12725c4ef2"
+    },
+    {
+      "path": "base44/entities/CareAuthorizationUsage.jsonc",
+      "lines": 83,
+      "sha256": "9c6cb373a80570609308dd2d71d735bc3ca16ec97151d03015684bf96d2d4db9"
+    },
+    {
+      "path": "base44/entities/CareOperationEvent.jsonc",
+      "lines": 77,
+      "sha256": "7f449b9975666747464c0a9b8c9c7ac52be8efae7475517c7da03a506c335824"
+    },
+    {
+      "path": "base44/entities/CareResource.jsonc",
+      "lines": 84,
+      "sha256": "e3d357047c651a4243b2c404409e30f9c5e6462ed1d14488a7fd5d6873235de7"
+    },
+    {
+      "path": "base44/entities/CareScheduleSlot.jsonc",
+      "lines": 83,
+      "sha256": "75f4cb7fa4b64d2c7939080d78a8456626c5fba8065211bcefece93dd3bd9ee3"
+    },
+    {
+      "path": "base44/entities/ClinicalAccessGrant.jsonc",
+      "lines": 107,
+      "sha256": "3492c13f59efb8fae85c9d92cec24183fda718a78df194fa0f62b8392d3f4aa8"
+    },
+    {
+      "path": "base44/entities/ClinicalAccessLog.jsonc",
+      "lines": 97,
+      "sha256": "5cc01821cfd344b9f501d90da8b3f58646779111f111076e216d8871532b5eaa"
+    },
+    {
+      "path": "base44/entities/ClinicalRecord.jsonc",
+      "lines": 207,
+      "sha256": "de958f4836734b2f98ffd0ef77eb2c10f901feffd9c8e05b93bc8b3ed250aed0"
+    },
+    {
+      "path": "base44/entities/ClinicalVisit.jsonc",
+      "lines": 107,
+      "sha256": "2cbb16b485087f94d6952518f2dda6979a5bffae2888a4618a9e224f3b45fb6e"
+    },
+    {
+      "path": "base44/entities/CnesEstablishmentReference.jsonc",
+      "lines": 91,
+      "sha256": "5539ad412f157796832e57a55348fabea25866e817a8ae2f0460a3679baea3b9"
+    },
+    {
+      "path": "base44/entities/CommandExecution.jsonc",
+      "lines": 78,
+      "sha256": "7d8772a2594d026e4ada225e9cf9c821d201e04d5336ed6564abfe84e1ccde1f"
+    },
+    {
+      "path": "base44/entities/ComplianceEvidence.jsonc",
+      "lines": 92,
+      "sha256": "309b15cf30d9eeed2c20b3c637d0b96e2395f4ae52e979bbaabf9058fff1d704"
+    },
+    {
+      "path": "base44/entities/Contract.jsonc",
+      "lines": 236,
+      "sha256": "d831646d4754d3ebfbff6b7d3dd7040193268000dc405633dae6ce132e4a3684"
+    },
+    {
+      "path": "base44/entities/ContractAddendum.jsonc",
+      "lines": 137,
+      "sha256": "b1f5e40655ee5986cdbcdec43f96f30955f6bd7e5c016a5ea47f99315adbaf5a"
+    },
+    {
+      "path": "base44/entities/ContractBillingEntry.jsonc",
+      "lines": 132,
+      "sha256": "d99dc00da0666f5dac5e54ef707b6adbeb7c75df5e0a1b33042eafbc83c7ebe1"
+    },
+    {
+      "path": "base44/entities/ContractDocument.jsonc",
+      "lines": 121,
+      "sha256": "a3f154ce60c7cd4171b1b6e99b60d3865e0dd16d9cddebaad90d70d6a82683a9"
+    },
+    {
+      "path": "base44/entities/ContractFinanceInsight.jsonc",
+      "lines": 111,
+      "sha256": "45b54895f2bc01d089911d05ebdd970cbdbf996ef84a91cec5b5b156b35c2d5a"
+    },
+    {
+      "path": "base44/entities/ContractFundingAllocation.jsonc",
+      "lines": 106,
+      "sha256": "22859174caa19061fde583ec9e26456f30a3f7bc85a666e6ea67f94ad56642fe"
+    },
+    {
+      "path": "base44/entities/ContractImportSource.jsonc",
+      "lines": 72,
+      "sha256": "f6ff3afaca39fb7004d68d8ae3a4e83c4f52c5f437b29360106044c19e210a68"
+    },
+    {
+      "path": "base44/entities/ContractMonthlyLimit.jsonc",
+      "lines": 93,
+      "sha256": "9f6aaaa6e003761183fe7c41294ba07e2b6e96e9a90a1cd3c9dea04b0d76a819"
+    },
+    {
+      "path": "base44/entities/ContractPayment.jsonc",
+      "lines": 230,
+      "sha256": "573a053032110f0deb187ae678d84bdd9b169a76e903e87d8efd602a45c657e0"
+    },
+    {
+      "path": "base44/entities/ContractProductionReconciliation.jsonc",
+      "lines": 189,
+      "sha256": "ddb2f4aa75dbee2d7d3d9ae332749d0faf8a107bc24ff79ff981142d6d13a010"
+    },
+    {
+      "path": "base44/entities/ContractQuotation.jsonc",
+      "lines": 117,
+      "sha256": "15e6310bc44fb1c537c65e6e39a67d5ba0201093a777c772215399b7b2cda93b"
+    },
+    {
+      "path": "base44/entities/ContractQuotationMap.jsonc",
+      "lines": 117,
+      "sha256": "685cca8c7e6bb41179b56a57ba6edb1eee9655d14b0ac49248f3171f3f471fdb"
+    },
+    {
+      "path": "base44/entities/ContractServiceRate.jsonc",
+      "lines": 146,
+      "sha256": "07f733b52adfa1d013335889d545c4d7335b4418f45de5a31d3b97d37c17833f"
+    },
+    {
+      "path": "base44/entities/CortexQueryAudit.jsonc",
+      "lines": 150,
+      "sha256": "5344abdec1e3d2fd94477de7cb412c711e2d480333903a0e69aaede8c38d028b"
+    },
+    {
+      "path": "base44/entities/CurrentRoleHolder.jsonc",
+      "lines": 58,
+      "sha256": "4ee3531b1fab05ba779730590ea300ee3ea340cc6749ff86f149c450f806e1e8"
+    },
+    {
+      "path": "base44/entities/DataProtectionCase.jsonc",
+      "lines": 137,
+      "sha256": "2577a4f48b19dc4864fdc684047439c6129f6f1663326f4b90ca78fa8b3dbeb4"
+    },
+    {
+      "path": "base44/entities/DataRetentionPolicy.jsonc",
+      "lines": 142,
+      "sha256": "92a8c45c888434d9282c9692768b16ab3d224fe5239a3ead5358654073bcf1c0"
+    },
+    {
+      "path": "base44/entities/Department.jsonc",
+      "lines": 102,
+      "sha256": "a1cbdeffb2e1d75ae78ecd96640b427d3c80d0643fb4624ed18a8c0bc3206e94"
+    },
+    {
+      "path": "base44/entities/DepartmentHierarchyNote.jsonc",
+      "lines": 61,
+      "sha256": "26c7d2fc6dc04860dfa583f58b59aceb5fa8dc9416ce38f3d7b6b461b8ff0cf3"
+    },
+    {
+      "path": "base44/entities/DummyShouldNotExist.jsonc",
+      "lines": 10,
+      "sha256": "78d2fb7b662b8b49fa719f790301a5cc1b12773ea0c7283b470e6184c0fd7687"
+    },
+    {
+      "path": "base44/entities/ExpirationAlertAcknowledgement.jsonc",
+      "lines": 85,
+      "sha256": "143dc545d02a3f82026e8c1f94450c1512e2f3f955a0281ccc61540d5ce32ee1"
+    },
+    {
+      "path": "base44/entities/FinancialAccount.jsonc",
+      "lines": 107,
+      "sha256": "ae095402b9b434799ec91a6cff894ffba7352a16ba8ea5665dd1363f4a7ed2de"
+    },
+    {
+      "path": "base44/entities/FinancialSettlement.jsonc",
+      "lines": 125,
+      "sha256": "a90d65595ae99d7f8a8fe5e8af5b35f2e539695b48d5e050d6b0c07f4742fcf4"
+    },
+    {
+      "path": "base44/entities/FinancialTitle.jsonc",
+      "lines": 244,
+      "sha256": "54caeb8091404f9f3ad7a7bdf9111faf459cb7dd741f0e9ffdce08d1606870f3"
+    },
+    {
+      "path": "base44/entities/FundingSource.jsonc",
+      "lines": 106,
+      "sha256": "4f04444f70ab58fd07a92f07abc80bae8005122fe7173f5d6d7770d580795b15"
+    },
+    {
+      "path": "base44/entities/GovernanceAllocation.jsonc",
+      "lines": 105,
+      "sha256": "e7b95beca434ebee0cc20e1c9ac396587709ce2b6b6d1bccb6295ab629b067fd"
+    },
+    {
+      "path": "base44/entities/HealthProfessional.jsonc",
+      "lines": 91,
+      "sha256": "6d2908a377beb12059882f88ea1eebb36d51a63ecbcdbdb81fb370c022e85065"
+    },
+    {
+      "path": "base44/entities/HospitalAsset.jsonc",
+      "lines": 126,
+      "sha256": "f1bd6053d392c3cf264b1dd1d6028c2fb187d28fe797fc24c3167a9971f990bb"
+    },
+    {
+      "path": "base44/entities/HospitalAssetEvent.jsonc",
+      "lines": 83,
+      "sha256": "d0e25b505e11e77ef500192f9e42eb47d78f3e2774c51e77628977d713387858"
+    },
+    {
+      "path": "base44/entities/InstitutionalDocument.jsonc",
+      "lines": 160,
+      "sha256": "c3d214a59ddaa08f680509aa1400e6518ddcc12d0cfaaac3c2b3f02e313531dd"
+    },
+    {
+      "path": "base44/entities/IntegrationJob.jsonc",
+      "lines": 134,
+      "sha256": "66fbe202fd25757fd9332f148da5a0cbdbe98780496df3a6cf4299dcfaa9ae75"
+    },
+    {
+      "path": "base44/entities/InventoryAdjustmentReason.jsonc",
+      "lines": 68,
+      "sha256": "c64abb54e6c1edb9e0d47d4c873eca73880f1f6aceb1488764931d7308c3eab0"
+    },
+    {
+      "path": "base44/entities/InventoryBalance.jsonc",
+      "lines": 80,
+      "sha256": "9b672135986159600b06aa7af5da6442bb73692c479c219875f2e3c90b463912"
+    },
+    {
+      "path": "base44/entities/InventoryBatch.jsonc",
+      "lines": 103,
+      "sha256": "d7f57f8fb1dd8cf1ad999418dd9064a00a83dcdbc44241aa694de2caa2b71de5"
+    },
+    {
+      "path": "base44/entities/InventoryCount.jsonc",
+      "lines": 104,
+      "sha256": "bf8defd96800ad0ab4614d0666a6df17ec1839f893d8d0f80797299becebf32a"
+    },
+    {
+      "path": "base44/entities/InventoryCountItem.jsonc",
+      "lines": 86,
+      "sha256": "f87ff3137b55a474893df7dd8c2e6ab921b6e39af36275ce988944459d9af99c"
+    },
+    {
+      "path": "base44/entities/InventoryLocation.jsonc",
+      "lines": 102,
+      "sha256": "3655efbcf8611249109afeaa70540d9ac3dd0b2b8e99aaed1ab3b0f4d8b5f2f0"
+    },
+    {
+      "path": "base44/entities/InventoryMaterialType.jsonc",
+      "lines": 85,
+      "sha256": "0fd80f16aa3878d184e32ae2b90e268df5cde6376e9d9348bf9a1f1a7a329a95"
+    },
+    {
+      "path": "base44/entities/InventoryMovement.jsonc",
+      "lines": 145,
+      "sha256": "21770bba184930fd9abcf2e2171f1121e65eca0cb804a01974b53224588204d7"
+    },
+    {
+      "path": "base44/entities/InventoryProduct.jsonc",
+      "lines": 132,
+      "sha256": "1773a618fda557e91fa1432eec9472fed95de6ccf82f96dde300818be2be5a0f"
+    },
+    {
+      "path": "base44/entities/InventoryProductAlias.jsonc",
+      "lines": 85,
+      "sha256": "5e854605ef7f96f953ff7f98016169d61ec58d7e5ff6f1ba3db93ea01455914d"
+    },
+    {
+      "path": "base44/entities/InventoryProductClassificationChange.jsonc",
+      "lines": 82,
+      "sha256": "a923832eb4eeb9820c09983eaf65b2601c55c1fa37b2c0cc0c3858a084832698"
+    },
+    {
+      "path": "base44/entities/InventoryProductGroup.jsonc",
+      "lines": 92,
+      "sha256": "8b48eced0505bde2782c46bc380fc762ee7b4c3ccd378b718297e9be002bdb97"
+    },
+    {
+      "path": "base44/entities/InventoryProductNormalizationRule.jsonc",
+      "lines": 58,
+      "sha256": "e3b395714e4e84e0a7732623e205d9feedd81c9af84ae688e0e43a1f03302712"
+    },
+    {
+      "path": "base44/entities/InventoryProductSubgroup.jsonc",
+      "lines": 93,
+      "sha256": "3dcb500930421161eb51bd42099c35967b53fd2c10042610543e72efd63cf134"
+    },
+    {
+      "path": "base44/entities/InventoryProductTag.jsonc",
+      "lines": 72,
+      "sha256": "78f8af535c9292b59634d33fafb68a4de23ced29f3ca7c2c01c3093d21b0aa71"
+    },
+    {
+      "path": "base44/entities/InventoryPurchaseReceipt.jsonc",
+      "lines": 168,
+      "sha256": "52b5f95fa0576d60bd284829e25ec697984c4ba96328d0e2b7796b7d446f1dcb"
+    },
+    {
+      "path": "base44/entities/InventoryPurchaseReceiptLine.jsonc",
+      "lines": 144,
+      "sha256": "735b295fe250f13e309dbcee6601e983263ee39b590de5bcbdbc3b6155c27f26"
+    },
+    {
+      "path": "base44/entities/InventoryRequest.jsonc",
+      "lines": 135,
+      "sha256": "31692734df93891b8ecfb188632137e352dfb51788801bfcefad178aa2863b3d"
+    },
+    {
+      "path": "base44/entities/InventoryRequestItem.jsonc",
+      "lines": 82,
+      "sha256": "86052040d88599a436c0a8b62defb6f18c1ab8a141a141f90d3a42dbf1a3be69"
+    },
+    {
+      "path": "base44/entities/InventoryTaxonomyMigration.jsonc",
+      "lines": 102,
+      "sha256": "38b89c580533a3b7dee4f1cab2291d1b3c4d59ac4614e5b85f27ddfa33a7a921"
+    },
+    {
+      "path": "base44/entities/LabFinding.jsonc",
+      "lines": 102,
+      "sha256": "c8a7c96891052c7c4f637c63191316fb443abbffd829ade21e757386baa426f3"
+    },
+    {
+      "path": "base44/entities/LabGeneratedObject.jsonc",
+      "lines": 72,
+      "sha256": "e138a05332b82edaf10978aab6134b368c07727e780c588ee1eabe3470bf9213"
+    },
+    {
+      "path": "base44/entities/LabSimulationEvent.jsonc",
+      "lines": 95,
+      "sha256": "1b18ada02aa953f4b1b694966ed324094e12ddc899b680a870ee0a6d1c809965"
+    },
+    {
+      "path": "base44/entities/LabSimulationRun.jsonc",
+      "lines": 211,
+      "sha256": "0833438881505d494ff17a3b47dc6d8b40834835f63c765ef3a2bcb61d63d5a3"
+    },
+    {
+      "path": "base44/entities/LegalComplianceRequirement.jsonc",
+      "lines": 129,
+      "sha256": "7e846ae8b6022a5a70d7f4ae164b9454fcf4f91885fb295cd0a4af0db64a05aa"
+    },
+    {
+      "path": "base44/entities/MaintenancePlan.jsonc",
+      "lines": 91,
+      "sha256": "7aa2e24dcf7bb4299f1345565a8fc27830e3471e695c7e25c432d2d076034652"
+    },
+    {
+      "path": "base44/entities/MaintenanceWorkOrder.jsonc",
+      "lines": 154,
+      "sha256": "089724fd9a5b4f98aea235eacbd9be410bfeaa991c9a0727bed498b7f031fa35"
+    },
+    {
+      "path": "base44/entities/Never.jsonc",
+      "lines": 28,
+      "sha256": "1987309dda176c8e9d83114a889888cf631ca3c7866bbd7a5ffd892f41b91546"
+    },
+    {
+      "path": "base44/entities/NoMoreAccidental.jsonc",
+      "lines": 10,
+      "sha256": "08ed6eb736166542fa500146e019b69510d3920b4436fadc16bc5355087665b5"
+    },
+    {
+      "path": "base44/entities/Organization.jsonc",
+      "lines": 59,
+      "sha256": "902f871b56bb294f3cc3db6f114eb12bca67d078dad70618986508161b41dbbc"
+    },
+    {
+      "path": "base44/entities/OrganizationalPosition.jsonc",
+      "lines": 95,
+      "sha256": "a253ca373a7da32739b44562e4b16109e41b502d59aabe2f845400d71a1128a2"
+    },
+    {
+      "path": "base44/entities/ParliamentaryAmendment.jsonc",
+      "lines": 231,
+      "sha256": "4b69721a3ad1ceb5d912207acf10bf9636ebedc7657646f4224f33889e7187bf"
+    },
+    {
+      "path": "base44/entities/Partnership.jsonc",
+      "lines": 135,
+      "sha256": "683e3b5450526e10b30fa07aa6629f3dcb2ee7b26ab605a540d697af3d575536"
+    },
+    {
+      "path": "base44/entities/Patient.jsonc",
+      "lines": 109,
+      "sha256": "c3c02bd1837452d0f2c8c5371caf1cc41ca3c0684ac4f9f81b7b76cc7a4dfb91"
+    },
+    {
+      "path": "base44/entities/PrivacyAuditProbe.jsonc",
+      "lines": 32,
+      "sha256": "d5e804b6fc511715ef3701e674b5f3f9fd88b7fd160d3b83573059439626e3ba"
+    },
+    {
+      "path": "base44/entities/ProcedureCatalog.jsonc",
+      "lines": 92,
+      "sha256": "f3f3ab29547533d8a83c3a0ca867400f73b9eb6d968b5840e68eafc73a0b0003"
+    },
+    {
+      "path": "base44/entities/Process.jsonc",
+      "lines": 272,
+      "sha256": "6e70a30a6dfeec1cd32e72ccec523de4ee46c6e38f94dcfb3de6e2334bf924f8"
+    },
+    {
+      "path": "base44/entities/ProcessDeletionLog.jsonc",
+      "lines": 60,
+      "sha256": "8a571ce44c996d4cfa59307eae01d6bcf129818847a83856130b5d642ec44377"
+    },
+    {
+      "path": "base44/entities/ProcessDocument.jsonc",
+      "lines": 128,
+      "sha256": "44df3e177787c7b0e1b16f9c9e91bb2c627017d45b20cdf3b2bfca02b8320d20"
+    },
+    {
+      "path": "base44/entities/ProcessInboxReceipt.jsonc",
+      "lines": 66,
+      "sha256": "93edb7cb42e7a8906a7fb0396f9ea6745d21e373699377d7fbb551dc48e40ecc"
+    },
+    {
+      "path": "base44/entities/ProcessMovement.jsonc",
+      "lines": 122,
+      "sha256": "86c59721f7084092304fbc8b9f7eb9a6427f878a801de9bfdac8e9d283197168"
+    },
+    {
+      "path": "base44/entities/ProcessingActivity.jsonc",
+      "lines": 153,
+      "sha256": "edc91b659ff968cf714828366c73699deab0997ef64abd47822cf4aa445c7d68"
+    },
+    {
+      "path": "base44/entities/ProfessionalEngagement.jsonc",
+      "lines": 99,
+      "sha256": "b0ecae0cd6dc21ecc54b7b8b6c4ac5f7d093104833ea01a217eee6f89aafdc70"
+    },
+    {
+      "path": "base44/entities/PublicationQueue.jsonc",
+      "lines": 151,
+      "sha256": "2ffc46cd348d75ee7ea5d35f6bde295e779dcdcabb7da75c878185ce1f13b004"
+    },
+    {
+      "path": "base44/entities/PurchaseItem.jsonc",
+      "lines": 98,
+      "sha256": "e3d703a7daeb58142e9600ff50baad88678888c19d6741fde12678e35e31599c"
+    },
+    {
+      "path": "base44/entities/PurchaseItemChange.jsonc",
+      "lines": 88,
+      "sha256": "2c958111b0463c25d47688a7cb362fd06d70fe4d10381b7543bd658f78fc58e6"
+    },
+    {
+      "path": "base44/entities/PurchasePayment.jsonc",
+      "lines": 157,
+      "sha256": "dccb40aef9cef932222cb065b2bce27c8f27a7b3c5bc2ea6089afc3518b9752d"
+    },
+    {
+      "path": "base44/entities/QueueDefinition.jsonc",
+      "lines": 95,
+      "sha256": "6ceab0f3dadfe82e8786377f82085fcf7f825b0f1b01a4795fb6a9cbbfa9418d"
+    },
+    {
+      "path": "base44/entities/QueueEvent.jsonc",
+      "lines": 106,
+      "sha256": "67a541786daabb1ac370c7e7d0fd887bcd8f524b0350108af8b305adc27c33f7"
+    },
+    {
+      "path": "base44/entities/QueuePriority.jsonc",
+      "lines": 88,
+      "sha256": "64edf228ed5a1f7b61df6524217c3c1749804d7d1d71fa3890e2a8b8668b85c3"
+    },
+    {
+      "path": "base44/entities/QueueTicket.jsonc",
+      "lines": 144,
+      "sha256": "998d8296240728463182d2a63ce76509ca2ca444d186dfd072d6d095daf090c3"
+    },
+    {
+      "path": "base44/entities/Quotation.jsonc",
+      "lines": 123,
+      "sha256": "f399ba49fb8296414a4a62759aef57f238782ddb683ff5600bbbec676a592e4b"
+    },
+    {
+      "path": "base44/entities/QuotationItem.jsonc",
+      "lines": 89,
+      "sha256": "7965926c8058187c2f71257cf649b15b417b21643651a62dd3d763c23288353a"
+    },
+    {
+      "path": "base44/entities/QuotationMap.jsonc",
+      "lines": 125,
+      "sha256": "5c4ba5ff0b7b800f58ac83468cd21371b41c4e5c7ffc3a5192f22351e9343866"
+    },
+    {
+      "path": "base44/entities/RegulationEvent.jsonc",
+      "lines": 83,
+      "sha256": "2401815da19393a211a4e2b057ae4e768c5b7ccf638a9704637b7786e629e8d3"
+    },
+    {
+      "path": "base44/entities/RegulationRequest.jsonc",
+      "lines": 157,
+      "sha256": "97f63eedc29828361a9dcee3bbe32bbed4ec90ad42dd9f287f90f28f3a0a8c0e"
+    },
+    {
+      "path": "base44/entities/RequestItemDraft.jsonc",
+      "lines": 93,
+      "sha256": "57bec8bd7b2da926fd54ca3d05626ee446e0674301d33e1c2ea388e77aed400c"
+    },
+    {
+      "path": "base44/entities/SecurityIncident.jsonc",
+      "lines": 164,
+      "sha256": "26fb3c285dbcfacb7df149c72a11546c4a12459be5c3b020d622a0539910c8eb"
+    },
+    {
+      "path": "base44/entities/ShouldNeverUseAgain.jsonc",
+      "lines": 6,
+      "sha256": "cffaa53549d9789f1f64af54dafad36df4cf30ea280de2193a5366bfcc1066cc"
+    },
+    {
+      "path": "base44/entities/Supplier.jsonc",
+      "lines": 228,
+      "sha256": "bc26014b217c1fad475f3c8a306ee7e418fffd88440882e6147102e06c39bb56"
+    },
+    {
+      "path": "base44/entities/SupplierComplianceCertificate.jsonc",
+      "lines": 170,
+      "sha256": "19d7a3a966fff2f90b543ed6f3d23096fdcf47df0dd8a3a9046eb2e754d77d07"
+    },
+    {
+      "path": "base44/entities/SupplierDocument.jsonc",
+      "lines": 157,
+      "sha256": "4d03d1d976b5945a903900d656253b096280cd57d75776d50d7eceeb628c1ddb"
+    },
+    {
+      "path": "base44/entities/SupplierLink.jsonc",
+      "lines": 123,
+      "sha256": "0d7703b81792a4a2b5870eb2c8c519369de9c825a92d9e772e7828aacb0df9f5"
+    },
+    {
+      "path": "base44/entities/SurgicalCase.jsonc",
+      "lines": 154,
+      "sha256": "9d708e3af19c689196592aeed745fcb1c6b58f18d67b09abe4f659e1c218ece1"
+    },
+    {
+      "path": "base44/entities/SusReferenceVersion.jsonc",
+      "lines": 8,
+      "sha256": "5320aa274663027f3b338ca5043f517c0ed1a6e3ae8b5b62c548528b9ddc46eb"
+    },
+    {
+      "path": "base44/entities/TempUnusedNoop.jsonc",
+      "lines": 10,
+      "sha256": "ccde1b093e0aba07bf71e561c8f0bea66f62f90e0bbb18ae9d726b6677c75fd5"
+    },
+    {
+      "path": "base44/entities/Unit.jsonc",
+      "lines": 74,
+      "sha256": "4d5cf936390f21135018db99fc409bb0009ee0446e3c5a1f50574e21b542c608"
+    },
+    {
+      "path": "base44/entities/UnitOfMeasure.jsonc",
+      "lines": 78,
+      "sha256": "879ca9e1485d72f78ff5bade1ae5f4a0c6f08032c8b7efcb33c92e25ff9162ec"
+    },
+    {
+      "path": "base44/entities/User.jsonc",
+      "lines": 37,
+      "sha256": "9c8fd9533ee4f05b3f747078c2bef817c2017a501e23bfd61a82ce72d96ac7de"
+    },
+    {
+      "path": "base44/entities/UserAssignmentChange.jsonc",
+      "lines": 79,
+      "sha256": "7003e9f7f01f9ff3f7f47a8f82d0aaaad7103d0f62a07d928acd13517e767483"
+    },
+    {
+      "path": "base44/entities/UserInvitation.jsonc",
+      "lines": 95,
+      "sha256": "483762086230cb746133d18945c102d4702c27a97d878b2f9c12279207b90cb7"
+    },
+    {
+      "path": "base44/entities/UserUnit.jsonc",
+      "lines": 58,
+      "sha256": "29487a2e12f9809957c4b72cd790dff4b3c6520bec673d49736045c6bd4516b9"
+    },
+    {
+      "path": "base44/entities/WorkPlan.jsonc",
+      "lines": 115,
+      "sha256": "421f7e870f0bc4eed25246fe836b93e3ae96e2ffd9fae448969fdaa3045b429d"
+    },
+    {
+      "path": "base44/entities/WorkPlanGoal.jsonc",
+      "lines": 114,
+      "sha256": "bd8977a0b0debb7eb5cb4663a0182ee92a04da296590e67d9bbf259154f02c45"
+    },
+    {
+      "path": "base44/entities/WorkflowRoutingRule.jsonc",
+      "lines": 79,
+      "sha256": "f9ab478c4decd8e2fb1467607a6f6614658665bfde3314f0084036533d57d15a"
+    },
+    {
+      "path": "base44/entities/X.jsonc",
+      "lines": 28,
+      "sha256": "7c76c77f28a6d9cbb427b60ad2fa63908d77fa6b3e452efa805e31bb6e131123"
+    },
+    {
+      "path": "base44/entities/_NoopTempForTest.jsonc",
+      "lines": 32,
+      "sha256": "fc869cb3ad13f7657ab20659c84c43d80af887e3921ca870584de1813e3747ad"
+    },
+    {
+      "path": "base44/entities/_NoopTempForTest2.jsonc",
+      "lines": 32,
+      "sha256": "76a8c6d5ca14da285e8907711497f7f4888a1868122368e8db26241b9e24c610"
+    },
+    {
+      "path": "base44/entities/_STOP.jsonc",
+      "lines": 10,
+      "sha256": "d79a7051b43cc943be11eb52073934d371a645dd8feb0e3a6dc693d193b0fdc6"
+    },
+    {
+      "path": "base44/entities/_TempPurgeProbe.jsonc",
+      "lines": 10,
+      "sha256": "c95af4c22fc6ef9214883274ca2c0165b0ab848532fb278982ea9f76b0a1d699"
+    },
+    {
+      "path": "base44/entities/__STOP.jsonc",
+      "lines": 10,
+      "sha256": "faed6967a1a9792dcd82712d599aaa880a08194f589e53ebf2e91e48160fcbdb"
+    },
+    {
+      "path": "base44/entities/___unused.jsonc",
+      "lines": 10,
+      "sha256": "b2873b1953a9be3d99ca1a58a0351b61ddf8f09412bb98fbb4793316b8b941f1"
+    },
+    {
+      "path": "base44/entities/__cleanup_marker.jsonc",
+      "lines": 10,
+      "sha256": "c41d33e7e64a1e2a6a02d1fd63229b844b012f91158e91ece882a0e2e844f588"
+    },
+    {
+      "path": "base44/entities/__do_not_use.jsonc",
+      "lines": 10,
+      "sha256": "0b837b573f1ce8e8562571cf933366c4e12a250e4033f7f7f3f65db20441267b"
+    },
+    {
+      "path": "base44/entities/__final_noop.jsonc",
+      "lines": 10,
+      "sha256": "f8cd7581cb02ca6669b6c04b6c2bd661d4167f0dd649cbe95838efae1782a891"
+    },
+    {
+      "path": "base44/entities/__noop.jsonc",
+      "lines": 10,
+      "sha256": "1694e11c05705848d5ad0c360500c0e365cb3eaba940bce89416b6f08302857e"
+    },
+    {
+      "path": "base44/entities/__readblock.jsonc",
+      "lines": 10,
+      "sha256": "ee3a82abea01a74c21f1a6eeea91beab0725795fa1c8a1f1c833aba3439558ed"
+    },
+    {
+      "path": "base44/entities/_billing_migration_guard.jsonc",
+      "lines": 10,
+      "sha256": "22285ecb1f5cc051578b3c0cde584f2b6660bc8298ade8afa8735d20b7f02043"
+    },
+    {
+      "path": "base44/entities/_noop10.jsonc",
+      "lines": 10,
+      "sha256": "7b1b802fa4f6508420b37ff0da2664eafbd6cd98ffcf0daeed15a7747f414848"
+    },
+    {
+      "path": "base44/entities/_noop11.jsonc",
+      "lines": 10,
+      "sha256": "f84afafe3bbfe8355da5911b2a7a4cedcc76accd03d1e935a8beb4f2e98de561"
+    },
+    {
+      "path": "base44/entities/_noop2.jsonc",
+      "lines": 10,
+      "sha256": "2b8232f9186cb70f10641c7a28f57fce0fd868346e07b9d3933219f52af40575"
+    },
+    {
+      "path": "base44/entities/_noop3.jsonc",
+      "lines": 10,
+      "sha256": "a67c9dd51edba93722ff6c7557bd504712b4bc662bfdb7ef743cdc744a61171b"
+    },
+    {
+      "path": "base44/entities/_noop4.jsonc",
+      "lines": 10,
+      "sha256": "d4132781c2f2d9dbc6bdd01344c9700574af600aa9be6c60f7ed1c97adc2ef53"
+    },
+    {
+      "path": "base44/entities/_noop5.jsonc",
+      "lines": 10,
+      "sha256": "471730fd1c1fa65f547e80c92563cd10a5b7cebe45990761e06e70f62b4008b7"
+    },
+    {
+      "path": "base44/entities/_noop6.jsonc",
+      "lines": 10,
+      "sha256": "57cb4e6a901f2b36374ebf05c93882a410c3818e6f6fcc573ba8bc7f3ff4ec99"
+    },
+    {
+      "path": "base44/entities/_noop7.jsonc",
+      "lines": 10,
+      "sha256": "e967175f6204ed6a03778fe9eacc7a035c201ca141d9a0920a695e98b7820b20"
+    },
+    {
+      "path": "base44/entities/_noop8.jsonc",
+      "lines": 10,
+      "sha256": "122bded798de9220b868c18c3c3a7bd60254ba3f10b5fea058d95044a377b322"
+    },
+    {
+      "path": "base44/entities/_noop9.jsonc",
+      "lines": 10,
+      "sha256": "d0c162bdc43228b031532370ce62fa17161d9d999890e621f8bdaf5758d9252e"
+    },
+    {
+      "path": "base44/entities/_noop_arch_review.jsonc",
+      "lines": 10,
+      "sha256": "9e6afd2df516e482204ea7be7cbffed9e5ddc6dc58db2a4231eccd9e5f2cca1e"
+    },
+    {
+      "path": "base44/entities/_noop_billing_phase1.jsonc",
+      "lines": 10,
+      "sha256": "7ecb1dff0e98083fd2e4ab80bfee3bfa0aaf27a702489768bc7d261bb70e3a7b"
+    },
+    {
+      "path": "base44/entities/_noop_cleanup_check.jsonc",
+      "lines": 10,
+      "sha256": "1ea287a95ab0314274ffd247df75d4efac329c62a51393eaa1b8b61b95cc0716"
+    },
+    {
+      "path": "base44/entities/_noop_pre_supplier.jsonc",
+      "lines": 10,
+      "sha256": "a6e9f7535de640f201aa7f72b28244037190987f4249c9898b75b65ee9fc6309"
+    },
+    {
+      "path": "base44/entities/_noop_should_not_use.jsonc",
+      "lines": 10,
+      "sha256": "5e9b3f25a90c144387e8042ebea3866279201b6d12605049e1261fae09613bcb"
+    },
+    {
+      "path": "base44/entities/_noop_supplier_dev.jsonc",
+      "lines": 10,
+      "sha256": "5c97b556f2e4df5af3d0fb4173c439d065aae3787c812b5a4e6acd4948f7c18b"
+    },
+    {
+      "path": "base44/entities/_noop_supplier_dev2.jsonc",
+      "lines": 10,
+      "sha256": "f8a69ab62749571b049ea747969babce85607051ca932005d41a714080e87ebb"
+    },
+    {
+      "path": "base44/entities/_nope.jsonc",
+      "lines": 10,
+      "sha256": "812424e9781cc4054993a58007692510ae57a51ccd2090cfd353604bbf1894f5"
+    },
+    {
+      "path": "base44/entities/_placeholder_cleanup_needed.jsonc",
+      "lines": 10,
+      "sha256": "96d034355f0e92ae266dc902d5c9eec6afd5518e622c604b0366ff7fe7cbb7a7"
+    },
+    {
+      "path": "base44/entities/_temp_never.jsonc",
+      "lines": 10,
+      "sha256": "073c0bfafbdf23dbd69c09d94e642cf5f53abe109ce3ef12de4c091199b04ef1"
+    },
+    {
+      "path": "base44/entities/_tmp_ignore.jsonc",
+      "lines": 10,
+      "sha256": "0501b7053464b7bc8b701c6f43816f5f85dfc2b489db9e095b03f21ec4fe40a2"
+    },
+    {
+      "path": "scripts/check-architecture.mjs",
+      "lines": 293,
+      "sha256": "d232f1d4e08703427cb6b77cc166832b218c3f708a8120e0e9dc32a3295decf8"
+    },
+    {
+      "path": "scripts/check-functions.mjs",
+      "lines": 54,
+      "sha256": "bcfec30191aed51cf2b73e8729d3554e620e3deee608d4a0501d7eaf5da5c0bc"
+    },
+    {
+      "path": "scripts/check-hospital-operations-ui.mjs",
+      "lines": 184,
+      "sha256": "36b7bf26b7ebe2b546d688d925d6a265f77b260d1c0d07f814c38b68289d2904"
+    },
+    {
+      "path": "scripts/check-portability.mjs",
+      "lines": 107,
+      "sha256": "a88e7ed6103a052570f08f1b4668867fdb14f7191a9c99d6e309200c6810f5cd"
+    },
+    {
+      "path": "scripts/check-sector-inbox-ui.mjs",
+      "lines": 266,
+      "sha256": "dbd6c386f4b49de067e3c8a0c0cac5e4ff47dca098bd9e9cc4a9983522626cfb"
+    },
+    {
+      "path": "scripts/check-three-corrections-ui.mjs",
+      "lines": 396,
+      "sha256": "8db92e5586b408143fe4a0e21725a50b0b08a80ab675ea5cde592d2947515b04"
+    },
+    {
+      "path": "scripts/check-ui-offline.mjs",
+      "lines": 94,
+      "sha256": "18204146e57b8a3996a914bdbd0af53767946eb016af10cfd4aa7852c8e8a221"
+    },
+    {
+      "path": "scripts/create-portable-package.mjs",
+      "lines": 166,
+      "sha256": "05c92560650c2561415f4d5eaffba440f575e49a0c9e3a37279134b1665cf5c2"
+    },
+    {
+      "path": "scripts/create-review-package.mjs",
+      "lines": 144,
+      "sha256": "9a7a03ff3376350476447927d6e36d2234a82c0469939d61c863b2518f00f557"
+    },
+    {
+      "path": "scripts/generate-postgres-model.mjs",
+      "lines": 111,
+      "sha256": "eecf668f34293660a39836ac76c97ecb03c63cc08349de65891198e2c1fe319a"
+    },
+    {
+      "path": "scripts/lib/postgres-schema.mjs",
+      "lines": 123,
+      "sha256": "9dc3c3d5d2f632b4220ffe7acb4dc012fa55a255b73bcce2e701ad4815242a9d"
+    },
+    {
+      "path": "scripts/retired-artifacts.json",
+      "lines": 50,
+      "sha256": "13ba8866547d61305c5b647e1cf6439cacbffecb283470f0a6cc8aec316dc447"
+    },
+    {
+      "path": "scripts/sync-cortex-knowledge.mjs",
+      "lines": 73,
+      "sha256": "d937d47fa7f7004a14dc9d6907f80bc165a2e9e61a02f23a552602ab143fd508"
+    },
+    {
+      "path": "scripts/sync-process-routing.mjs",
+      "lines": 7,
+      "sha256": "b48b8994e36fafa00b0bf0492ddb103ff4e62751ab8b87c294c2b34d2280f40f"
+    },
+    {
+      "path": "scripts/sync-unit-access.mjs",
+      "lines": 22,
+      "sha256": "81053876d6defdc04d22c0d4110fe1829a35ae213b66cb276555a56be738ce27"
+    },
+    {
+      "path": "tests/billing-preparation.test.mjs",
+      "lines": 757,
+      "sha256": "6c15fa7c57a83cb78f667177252372b87c53e4fd26ed3c1d8563adcf313e505e"
+    },
+    {
+      "path": "tests/billing-professionals-catalogue.test.mjs",
+      "lines": 691,
+      "sha256": "3a88a69143004894e3612bfde62854d59efb2eb470938b7cc6811936598403d6"
+    },
+    {
+      "path": "tests/billing-worklist.test.mjs",
+      "lines": 85,
+      "sha256": "5206940a02f84015b9f0920d98430e47fca980a259d9b8dddd1396376a4bd643"
+    },
+    {
+      "path": "tests/care-billing-and-asset-links.test.mjs",
+      "lines": 215,
+      "sha256": "3253bf99f80b5eb8a902f96278605a66685483c3079751cd7a687d38c79607a9"
+    },
+    {
+      "path": "tests/care-regulation-episode.test.mjs",
+      "lines": 254,
+      "sha256": "031af2329a6185a94d4c0da7e6f9ab74badc13d5d32f1dd7877f3f525cf277e4"
+    },
+    {
+      "path": "tests/clinical-billing-candidates.test.mjs",
+      "lines": 552,
+      "sha256": "1814f8687be90aee2bbf1b44ca9fef4b05d2d427c1f39eacecbf53a1b39a94c7"
+    },
+    {
+      "path": "tests/clinical-gateway-enterprise.test.mjs",
+      "lines": 744,
+      "sha256": "52651d541ce089864c884e274caa79fb10839d36c2dddc86466c0028d79c9015"
+    },
+    {
+      "path": "tests/clinical-longitudinal.test.mjs",
+      "lines": 155,
+      "sha256": "993b01d3b96132ed934dff6f49ce21c1c65c8d22d03991f185d339928f30615b"
+    },
+    {
+      "path": "tests/clinical-professional-context.test.mjs",
+      "lines": 178,
+      "sha256": "cbcaa245e356eb1c8c8ba766441639ecf245e59d19f765eeea8a70b0602f1612"
+    },
+    {
+      "path": "tests/contract-finance-model.test.mjs",
+      "lines": 99,
+      "sha256": "9cc312df8650e2e38a6cf087890ea0e48e6c99806fd4d63fbc22f3fd6081aef5"
+    },
+    {
+      "path": "tests/contract-formalization.test.mjs",
+      "lines": 328,
+      "sha256": "3d2aa4f9ac00eac81aa9e1dfc616cf09bde6e851df9c0521ee227c3e226653ce"
+    },
+    {
+      "path": "tests/cortex-resolver.test.mjs",
+      "lines": 732,
+      "sha256": "b907bd0c02a97cc1fa49b4e25e4d575519f07ef5f005bb16fb5935bcc8f96726"
+    },
+    {
+      "path": "tests/cortex.test.mjs",
+      "lines": 458,
+      "sha256": "7b2c0363075dba4fb76a6933bfe8ecab1d3497d5d999c2831fe38db30c6d0a72"
+    },
+    {
+      "path": "tests/data-port.test.mjs",
+      "lines": 68,
+      "sha256": "719b2692ba403ac38388a17550d289f126f398a33a7f83ac3da393b69aada05d"
+    },
+    {
+      "path": "tests/design-system-2.test.mjs",
+      "lines": 57,
+      "sha256": "4e7dcef1fb57a999e13e958c3f5e411daf64ed2d4dac0d0df3d3991f9646b352"
+    },
+    {
+      "path": "tests/erp-kernel.test.mjs",
+      "lines": 73,
+      "sha256": "567cb3df7c5f55eada960ea4a251dff743cf5834a85f697858d3688cd75384e2"
+    },
+    {
+      "path": "tests/financial-core.test.mjs",
+      "lines": 1216,
+      "sha256": "895ea99d5e7543056884db015f1fab727b3644ac212f42c92e6809b985b7692e"
+    },
+    {
+      "path": "tests/hospital-operations-fixture.mjs",
+      "lines": 324,
+      "sha256": "710c9e1820aa3e5aa82f70477583ab3dd266989245370e082f9d4dea529a6a64"
+    },
+    {
+      "path": "tests/hospital-operations.test.mjs",
+      "lines": 783,
+      "sha256": "b9d2b6809bd7234821fec4bf92831ccaad367820ce5394a9127925d6828f7309"
+    },
+    {
+      "path": "tests/hospital-ui-scenarios.mjs",
+      "lines": 354,
+      "sha256": "367cd0d9caf06c576f5437fb2542522ec0b79d1d33bb035fe0341f03b145ae98"
+    },
+    {
+      "path": "tests/inventory-master-policy.test.mjs",
+      "lines": 73,
+      "sha256": "18ad23dd397a9f21fa0ff66cde679f897931dadf9a19fd56e9e285a66f828811"
+    },
+    {
+      "path": "tests/origin-integrity.test.mjs",
+      "lines": 36,
+      "sha256": "dca4c9b4df9b2ce0cbed18cbd29ac56241bc1eeab996e835bde11c2f528efe80"
+    },
+    {
+      "path": "tests/persona-access-model.test.mjs",
+      "lines": 123,
+      "sha256": "b1e9a91033d77fdd965199f8e734705603520ad1f67f55bc5379122d10f60e1e"
+    },
+    {
+      "path": "tests/postgres-schema.test.mjs",
+      "lines": 53,
+      "sha256": "c8531db534ab97de9362fedb25205191bf6785eb1a884c012a8caaadf899a9a2"
+    },
+    {
+      "path": "tests/presentation-cleanup.test.mjs",
+      "lines": 176,
+      "sha256": "f77b1f813e7e7bc024c5eadf72f58800a462f2ab1e80d357b2833c45429a391d"
+    },
+    {
+      "path": "tests/process-flow-coverage.test.mjs",
+      "lines": 90,
+      "sha256": "d1f0efa837981ce28c64318f0e6f2915b96930dd21aaa7418efda3af1c0dd6ce"
+    },
+    {
+      "path": "tests/process-inbox-fixture.mjs",
+      "lines": 186,
+      "sha256": "c442003511fe0e041df6ed669c51e135e17c89cd840b7eb2d47f5a94f6b69da2"
+    },
+    {
+      "path": "tests/process-inbox.test.mjs",
+      "lines": 327,
+      "sha256": "8897029275281e969a27cf8eaab6c28fbdbfb9243f4ad62fc96b444a7fabfe3d"
+    },
+    {
+      "path": "tests/professional-documents.test.mjs",
+      "lines": 171,
+      "sha256": "97258ffc3acc0909242db1344a9119748ae63418abce5bdc6d025badc22332e2"
+    },
+    {
+      "path": "tests/purchase-attestation-gate.test.mjs",
+      "lines": 298,
+      "sha256": "9cf64f67307781aaf503df00da754f8c355d9f7aa9cc38398fb2720cec2e729b"
+    },
+    {
+      "path": "tests/purchase-items-editor.test.mjs",
+      "lines": 19,
+      "sha256": "a74f938a698b53683f390fd5ef099b9dea4fc4377384698d9ea693b6944c3779"
+    },
+    {
+      "path": "tests/purchase-quotation-print.test.mjs",
+      "lines": 54,
+      "sha256": "5c0b0f324f5ca8b8179813aed10cc2eb3567046049e4ac28d345692f20873f55"
+    },
+    {
+      "path": "tests/purchase-receipt-fiscal.test.mjs",
+      "lines": 251,
+      "sha256": "a9224a4fe7a51df0d542b5ebb527e0ae08bfda0f7b6344a15ee8873af31fbf7c"
+    },
+    {
+      "path": "tests/queue-gateway.test.mjs",
+      "lines": 461,
+      "sha256": "59bd9c22df79997f89119f85c8223d39eb4102cb24fbd0266ab95e6d6840669f"
+    },
+    {
+      "path": "tests/quotation-cnpj-autofill.test.mjs",
+      "lines": 26,
+      "sha256": "08f289c8679233aaadc75d896666e912d9c2401085b5dfc02387da086eb1f3aa"
+    },
+    {
+      "path": "tests/regulation-enterprise.test.mjs",
+      "lines": 264,
+      "sha256": "67c70d9f3de6a2792d26fb7cd5c338b15dcb98dc19c6706909964defe1351975"
+    },
+    {
+      "path": "tests/regulation-policy.test.mjs",
+      "lines": 54,
+      "sha256": "737ce8e8181247a1f667f30d63a1549a791bc2d2b8c2ffe3f915fcba8f901c5e"
+    },
+    {
+      "path": "tests/runtime-contract.test.mjs",
+      "lines": 43,
+      "sha256": "72903b7ec5b419ce83b7d30cdf61aae183628eeb996c454de5c5a150b6775da4"
+    },
+    {
+      "path": "tests/status-badges.test.mjs",
+      "lines": 106,
+      "sha256": "52b3d2184bd2a4eb33e2c85c885a3966f7331c30670531d93c15ed0d8453547d"
+    },
+    {
+      "path": "tests/structural-functional-review.test.mjs",
+      "lines": 324,
+      "sha256": "ea4564841bf5bfc6fbb8a890e22bb83f629260014496e30785515560afedfcf1"
+    },
+    {
+      "path": "tests/supply-planning.test.mjs",
+      "lines": 179,
+      "sha256": "d635af8795350fdcaa11bd9c09a5eafe424339470d6630bb48e538348729878b"
+    },
+    {
+      "path": "tests/sus-utils.test.mjs",
+      "lines": 43,
+      "sha256": "b81848d8fbcbd87f32271ed706552484624773b3d5425dd7053a63efd88daae9"
+    },
+    {
+      "path": "tests/table-horizontal-scroll.test.mjs",
+      "lines": 44,
+      "sha256": "6b034b8a7158077f50c79422af1ea146800a8f0a3d99be2b7be87cddce8f4ca1"
+    },
+    {
+      "path": "tests/theme.test.mjs",
+      "lines": 30,
+      "sha256": "d5f39be734c0d5e27c941ff3887ce1ffae9d7be4007f4726d7d1f95f76929a52"
+    },
+    {
+      "path": "tests/three-corrections-ui-scenarios.mjs",
+      "lines": 265,
+      "sha256": "c738630a6acf558e79acfafb9dc5680acb726021978de7e7bde3afb50f6ac5ed"
+    },
+    {
+      "path": "tests/ui-offline/StatusBadgeFixture.jsx",
+      "lines": 16,
+      "sha256": "8d674bd54fe2884c9badfd9df009a5f5bccd5a97eaf4a58bd169434cf5786aa3"
+    },
+    {
+      "path": "tests/ui-offline/entry.jsx",
+      "lines": 60,
+      "sha256": "013775917ab9925190d901082307e6b97fd63e5f4fa121418981032be6611f31"
+    },
+    {
+      "path": "tests/ui-offline/mock-api.js",
+      "lines": 383,
+      "sha256": "4e5a541a63d2ac89d68daff96bdb6ab46626e33f5549212767a75f1b8b287e0c"
+    },
+    {
+      "path": "tests/ui-offline/mock-auth.jsx",
+      "lines": 11,
+      "sha256": "797fd7fb85b99259b547ce866ffd6ec5fcdddbd10393b582c14fc886800f772a"
+    },
+    {
+      "path": "tests/unit-directory-compatibility.test.mjs",
+      "lines": 295,
+      "sha256": "ad3b4e485248f4d846a3d26a5975a0d64e4e6bd3544547a9c0d299de252de565"
+    },
+    {
+      "path": "tests/unit-physician-navigation.test.mjs",
+      "lines": 486,
+      "sha256": "4c46f482d95bee92bf029dba45cc9b52b67295f7261dd061469a795021cdb064"
+    },
+    {
+      "path": "tests/unit-preference-compatibility.test.mjs",
+      "lines": 18,
+      "sha256": "db1ecc67c4e1a23992272d56f1f74980845ea337643ab61ba1d442b8c0df0547"
+    },
+    {
+      "path": "tests/wareline-familiarity.test.mjs",
+      "lines": 67,
+      "sha256": "cde33dc29eecaf4b949d7ec72a168affe00cdc74f5132acb34412eeb000ce23d"
+    },
+    {
+      "path": "tests/workspace-ux.test.mjs",
+      "lines": 107,
+      "sha256": "6848bbd72e19511d8e7959b9688d9946968b59b82fc70aab3ba81ffdfe74c8c4"
+    }
+  ]
+}

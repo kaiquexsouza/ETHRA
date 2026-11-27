@@ -1,0 +1,105 @@
+{
+  "date": "2026-09-28",
+  "comparison_scope": "Only the supplied archives; not live Base44",
+  "counts": {
+    "developer": 833,
+    "local": 832,
+    "source": 797
+  },
+  "comparisons": [
+    {
+      "before": "source",
+      "after": "developer",
+      "unchanged_count": 785,
+      "changed": [
+        ".gitignore",
+        "index.html",
+        "package.json",
+        "README.md",
+        "scripts/create-portable-package.mjs",
+        "scripts/create-review-package.mjs",
+        "src/pages/ForgotPassword.jsx",
+        "src/pages/Login.jsx",
+        "src/platform/data/index.js",
+        "src/platform/runtime.js",
+        "vite.config.js"
+      ],
+      "removed": [
+        "MANIFEST.json"
+      ],
+      "added": [
+        ".env.local-server.example",
+        "dist-local/assets/CortexBrain-BQFlY864.js",
+        "dist-local/assets/index-Bw5JvO0B.css",
+        "dist-local/assets/index-DN3KlK-F.js",
+        "dist-local/ethra.png",
+        "dist-local/index.html",
+        "dist-local/manifest.json",
+        "docs/ETHRA_SELF_HOSTED_ROADMAP.md",
+        "docs/LOCAL_DEVELOPMENT.md",
+        "docs/LOCAL_VALIDATION.md",
+        "EXPORT-MANIFEST.json",
+        "INICIAR-ETHRA.cmd",
+        "LEIA-ME-PRIMEIRO.md",
+        "ORIGIN-MANIFEST.json",
+        "public/ethra.png",
+        "public/manifest.json",
+        "scripts/create-local-package.mjs",
+        "scripts/local-cli.mjs",
+        "scripts/local-readiness.mjs",
+        "server/local/auth.mjs",
+        "server/local/bootstrap.mjs",
+        "server/local/data.mjs",
+        "server/local/errors.mjs",
+        "server/local/files.mjs",
+        "server/local/gateway-context.mjs",
+        "server/local/gateway-sdk.mjs",
+        "server/local/gateways.mjs",
+        "server/local/policy.mjs",
+        "server/local/server.mjs",
+        "src/platform/adapters/local/runtime.js",
+        "src/platform/adapters/providerRuntime.js",
+        "src/platform/data/adapters/localDataPort.js",
+        "tests/local-data.test.mjs",
+        "tests/local-readiness.test.mjs",
+        "tests/local-runtime-build.test.mjs",
+        "tests/local-runtime.test.mjs",
+        "tests/local-server.test.mjs"
+      ]
+    },
+    {
+      "before": "local",
+      "after": "developer",
+      "unchanged_count": 829,
+      "changed": [
+        "EXPORT-MANIFEST.json",
+        "README.md",
+        "scripts/create-local-package.mjs"
+      ],
+      "removed": [],
+      "added": [
+        "LEIA-ME-PRIMEIRO.md"
+      ]
+    }
+  ],
+  "verification": [
+    {
+      "package": "developer",
+      "manifest": "EXPORT-MANIFEST.json",
+      "files": 832,
+      "mismatches": []
+    },
+    {
+      "package": "local",
+      "manifest": "EXPORT-MANIFEST.json",
+      "files": 831,
+      "mismatches": []
+    },
+    {
+      "package": "source",
+      "manifest": "MANIFEST.json",
+      "files": 796,
+      "mismatches": []
+    }
+  ]
+}

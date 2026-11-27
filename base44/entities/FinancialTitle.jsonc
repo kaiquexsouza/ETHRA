@@ -1,0 +1,244 @@
+{
+  "name": "FinancialTitle",
+  "type": "object",
+  "properties": {
+    "organization_id": {
+      "type": "string"
+    },
+    "unit_id": {
+      "type": "string"
+    },
+    "title_type": {
+      "type": "string",
+      "enum": [
+        "payable",
+        "receivable"
+      ]
+    },
+    "origin_type": {
+      "type": "string",
+      "enum": [
+        "purchase",
+        "contract",
+        "billing",
+        "other"
+      ]
+    },
+    "origin_entity_id": {
+      "type": "string"
+    },
+    "process_id": {
+      "type": "string"
+    },
+    "protocol_number": {
+      "type": "string"
+    },
+    "contract_id": {
+      "type": "string"
+    },
+    "billing_batch_id": {
+      "type": "string"
+    },
+    "supplier_id": {
+      "type": "string"
+    },
+    "supplier_name": {
+      "type": "string"
+    },
+    "supplier_cnpj": {
+      "type": "string"
+    },
+    "payer_name": {
+      "type": "string"
+    },
+    "title_number": {
+      "type": "string"
+    },
+    "document_type": {
+      "type": "string"
+    },
+    "document_number": {
+      "type": "string"
+    },
+    "competence": {
+      "type": "string"
+    },
+    "issue_date": {
+      "type": "string",
+      "format": "date"
+    },
+    "due_date": {
+      "type": "string",
+      "format": "date"
+    },
+    "gross_value": {
+      "type": "number",
+      "default": 0
+    },
+    "discount_value": {
+      "type": "number",
+      "default": 0
+    },
+    "addition_value": {
+      "type": "number",
+      "default": 0
+    },
+    "withheld_tax_value": {
+      "type": "number",
+      "default": 0
+    },
+    "net_value": {
+      "type": "number",
+      "default": 0
+    },
+    "settled_value": {
+      "type": "number",
+      "default": 0
+    },
+    "open_value": {
+      "type": "number",
+      "default": 0
+    },
+    "status": {
+      "type": "string",
+      "enum": [
+        "provisioned",
+        "pending_documents",
+        "ready",
+        "approved",
+        "partial",
+        "paid",
+        "received",
+        "overdue",
+        "cancelled"
+      ],
+      "default": "ready"
+    },
+    "cost_center_code": {
+      "type": "string"
+    },
+    "cost_center_name": {
+      "type": "string"
+    },
+    "financial_group": {
+      "type": "string"
+    },
+    "funding_source_id": {
+      "type": "string"
+    },
+    "funding_source_name": {
+      "type": "string"
+    },
+    "amendment_id": {
+      "type": "string"
+    },
+    "amendment_code": {
+      "type": "string"
+    },
+    "amendment_purpose": {
+      "type": "string"
+    },
+    "funding_destination_confirmed": {
+      "type": "boolean",
+      "default": false
+    },
+    "funding_destination_note": {
+      "type": "string"
+    },
+    "partnership_id": {
+      "type": "string"
+    },
+    "work_plan_id": {
+      "type": "string"
+    },
+    "goal_id": {
+      "type": "string"
+    },
+    "regularity_status_snapshot": {
+      "type": "string"
+    },
+    "approval_status": {
+      "type": "string",
+      "enum": [
+        "pending",
+        "approved",
+        "rejected"
+      ],
+      "default": "approved"
+    },
+    "approved_by_id": {
+      "type": "string"
+    },
+    "approved_by_name": {
+      "type": "string"
+    },
+    "approved_at": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "source_snapshot": {
+      "type": "object"
+    },
+    "created_by_id": {
+      "type": "string"
+    },
+    "created_by_name": {
+      "type": "string"
+    },
+    "created_at": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "updated_at": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "notes": {
+      "type": "string"
+    }
+  },
+  "required": [
+    "organization_id",
+    "unit_id",
+    "title_type",
+    "origin_type",
+    "origin_entity_id",
+    "title_number",
+    "gross_value",
+    "net_value",
+    "settled_value",
+    "open_value",
+    "status",
+    "created_by_id",
+    "created_at"
+  ],
+  "rls": {
+    "read": {
+      "$or": [
+        {
+          "data.organization_id": "{{user.data.organization_id}}"
+        },
+        {
+          "user_condition": {
+            "role": "admin"
+          }
+        }
+      ]
+    },
+    "create": {
+      "user_condition": {
+        "role": "admin"
+      }
+    },
+    "update": {
+      "user_condition": {
+        "role": "admin"
+      }
+    },
+    "delete": {
+      "user_condition": {
+        "role": "admin"
+      }
+    }
+  }
+}

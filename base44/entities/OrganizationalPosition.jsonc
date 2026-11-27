@@ -1,0 +1,95 @@
+{
+  "name": "OrganizationalPosition",
+  "type": "object",
+  "properties": {
+    "organization_id": {
+      "type": "string"
+    },
+    "title": {
+      "type": "string"
+    },
+    "holder_name": {
+      "type": "string"
+    },
+    "holder_user_id": {
+      "type": "string"
+    },
+    "department_id": {
+      "type": "string"
+    },
+    "parent_position_id": {
+      "type": "string"
+    },
+    "hierarchy_level": {
+      "type": "string",
+      "enum": [
+        "superintendency",
+        "management",
+        "coordination",
+        "supervision",
+        "unit_lead",
+        "support"
+      ]
+    },
+    "can_approve_requests": {
+      "type": "boolean",
+      "default": false
+    },
+    "approval_scope": {
+      "type": "string",
+      "enum": [
+        "own_department",
+        "department_tree",
+        "organization",
+        "none"
+      ],
+      "default": "none"
+    },
+    "status": {
+      "type": "string",
+      "enum": [
+        "active",
+        "inactive"
+      ],
+      "default": "active"
+    },
+    "notes": {
+      "type": "string"
+    }
+  },
+  "required": [
+    "organization_id",
+    "title",
+    "hierarchy_level",
+    "status"
+  ],
+  "rls": {
+    "read": {
+      "$or": [
+        {
+          "data.organization_id": "{{user.data.organization_id}}"
+        },
+        {
+          "user_condition": {
+            "role": "admin"
+          }
+        }
+      ]
+    },
+    "create": {
+      "user_condition": {
+        "role": "admin"
+      }
+    },
+    "update": {
+      "user_condition": {
+        "role": "admin"
+      }
+    },
+    "delete": {
+      "user_condition": {
+        "role": "admin"
+      }
+    }
+  }
+}

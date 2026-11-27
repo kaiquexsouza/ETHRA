@@ -1,0 +1,91 @@
+{
+  "name": "MaintenancePlan",
+  "type": "object",
+  "properties": {
+    "organization_id": {
+      "type": "string"
+    },
+    "unit_id": {
+      "type": "string"
+    },
+    "asset_id": {
+      "type": "string"
+    },
+    "name": {
+      "type": "string"
+    },
+    "maintenance_type": {
+      "type": "string",
+      "enum": [
+        "preventive",
+        "calibration",
+        "inspection"
+      ]
+    },
+    "interval_days": {
+      "type": "integer"
+    },
+    "next_due_on": {
+      "type": "string",
+      "format": "date"
+    },
+    "blocks_use": {
+      "type": "boolean"
+    },
+    "status": {
+      "type": "string",
+      "enum": [
+        "active",
+        "inactive"
+      ]
+    },
+    "reference_note": {
+      "type": "string"
+    },
+    "created_at": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "created_by_id": {
+      "type": "string"
+    },
+    "command_id": {
+      "type": "string"
+    }
+  },
+  "required": [
+    "organization_id",
+    "unit_id",
+    "asset_id",
+    "name",
+    "maintenance_type",
+    "interval_days",
+    "next_due_on",
+    "status",
+    "reference_note",
+    "created_at",
+    "created_by_id"
+  ],
+  "rls": {
+    "read": {
+      "user_condition": {
+        "role": "admin"
+      }
+    },
+    "create": {
+      "user_condition": {
+        "role": "admin"
+      }
+    },
+    "update": {
+      "user_condition": {
+        "role": "admin"
+      }
+    },
+    "delete": {
+      "user_condition": {
+        "role": "admin"
+      }
+    }
+  }
+}

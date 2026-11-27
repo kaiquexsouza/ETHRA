@@ -1,0 +1,85 @@
+{
+  "name": "WorkTaskEvent",
+  "type": "object",
+  "properties": {
+    "organization_id": {
+      "type": "string"
+    },
+    "demand_id": {
+      "type": "string"
+    },
+    "task_id": {
+      "type": "string"
+    },
+    "event_type": {
+      "type": "string",
+      "enum": [
+        "demand_created",
+        "demand_closed",
+        "demand_cancelled",
+        "created",
+        "reassigned",
+        "started",
+        "blocked",
+        "unblocked",
+        "submitted",
+        "approved",
+        "returned",
+        "completed",
+        "cancelled",
+        "comment"
+      ]
+    },
+    "from_status": {
+      "type": "string"
+    },
+    "to_status": {
+      "type": "string"
+    },
+    "note": {
+      "type": "string"
+    },
+    "file_name": {
+      "type": "string"
+    },
+    "actor_id": {
+      "type": "string"
+    },
+    "actor_name": {
+      "type": "string"
+    },
+    "occurred_at": {
+      "type": "string",
+      "format": "date-time"
+    }
+  },
+  "required": [
+    "organization_id",
+    "demand_id",
+    "event_type",
+    "actor_id",
+    "occurred_at"
+  ],
+  "rls": {
+    "read": {
+      "user_condition": {
+        "role": "admin"
+      }
+    },
+    "create": {
+      "user_condition": {
+        "role": "admin"
+      }
+    },
+    "update": {
+      "user_condition": {
+        "role": "admin"
+      }
+    },
+    "delete": {
+      "user_condition": {
+        "role": "admin"
+      }
+    }
+  }
+}

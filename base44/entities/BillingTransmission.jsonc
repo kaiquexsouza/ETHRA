@@ -1,0 +1,10 @@
+{
+  "name":"BillingTransmission","type":"object","properties":{
+    "organization_id":{"type":"string"},"unit_id":{"type":"string"},"billing_batch_id":{"type":"string"},"destination_system_id":{"type":"string"},
+    "transmission_type":{"type":"string","enum":["BPA_C","BPA_I","APAC","AIH","TISS","MIRA","RIRA","other"]},"competence":{"type":"string"},
+    "status":{"type":"string","enum":["draft","validated","generated","submitted","accepted","rejected","partial","closed"],"default":"draft"},
+    "file_name":{"type":"string"},"file_uri":{"type":"string"},"file_hash":{"type":"string"},"external_protocol":{"type":"string"},"submitted_at":{"type":"string","format":"date-time"},
+    "response_file_name":{"type":"string"},"response_file_uri":{"type":"string"},"response_summary":{"type":"string"},"created_by_id":{"type":"string"},"created_at":{"type":"string","format":"date-time"},"updated_at":{"type":"string","format":"date-time"}
+  },"required":["organization_id","transmission_type","status","created_by_id","created_at"],
+  "rls":{"read":{"user_condition":{"role":"admin"}},"create":{"user_condition":{"role":"admin"}},"update":{"user_condition":{"role":"admin"}},"delete":{"user_condition":{"role":"admin"}}}
+}

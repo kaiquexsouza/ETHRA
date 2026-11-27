@@ -1,0 +1,60 @@
+{
+  "name": "ProcessDeletionLog",
+  "type": "object",
+  "properties": {
+    "organization_id": {
+      "type": "string"
+    },
+    "protocol_number": {
+      "type": "string"
+    },
+    "process_id": {
+      "type": "string"
+    },
+    "deleted_by_id": {
+      "type": "string"
+    },
+    "deleted_by_name": {
+      "type": "string"
+    },
+    "deleted_at": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "reason": {
+      "type": "string"
+    },
+    "snapshot": {
+      "type": "object"
+    }
+  },
+  "required": [
+    "protocol_number",
+    "process_id",
+    "deleted_by_id",
+    "deleted_by_name",
+    "deleted_at"
+  ],
+  "rls": {
+    "read": {
+      "user_condition": {
+        "role": "admin"
+      }
+    },
+    "create": {
+      "user_condition": {
+        "role": "admin"
+      }
+    },
+    "update": {
+      "user_condition": {
+        "role": "admin"
+      }
+    },
+    "delete": {
+      "user_condition": {
+        "role": "admin"
+      }
+    }
+  }
+}

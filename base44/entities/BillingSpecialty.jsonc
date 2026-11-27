@@ -1,0 +1,87 @@
+{
+  "name": "BillingSpecialty",
+  "type": "object",
+  "properties": {
+    "organization_id": {
+      "type": "string"
+    },
+    "code": {
+      "type": "string"
+    },
+    "name": {
+      "type": "string"
+    },
+    "coding_system": {
+      "type": "string",
+      "enum": [
+        "SIGTAP",
+        "TUSS",
+        "internal"
+      ],
+      "default": "SIGTAP"
+    },
+    "cbo_codes": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "procedure_codes": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "mapping_notes": {
+      "type": "string"
+    },
+    "status": {
+      "type": "string",
+      "enum": [
+        "active",
+        "inactive"
+      ],
+      "default": "active"
+    },
+    "created_at": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "updated_at": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "updated_by_id": {
+      "type": "string"
+    }
+  },
+  "required": [
+    "organization_id",
+    "code",
+    "name",
+    "coding_system",
+    "status"
+  ],
+  "rls": {
+    "read": {
+      "user_condition": {
+        "role": "admin"
+      }
+    },
+    "create": {
+      "user_condition": {
+        "role": "admin"
+      }
+    },
+    "update": {
+      "user_condition": {
+        "role": "admin"
+      }
+    },
+    "delete": {
+      "user_condition": {
+        "role": "admin"
+      }
+    }
+  }
+}

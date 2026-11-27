@@ -1,0 +1,10 @@
+{
+  "name": "ETHRA Governan\u00e7a",
+  "visibility": "public",
+  "site": {
+    "installCommand": "npm install",
+    "buildCommand": "npm run build",
+    "serveCommand": "npm run dev",
+    "outputDirectory": "./dist"
+  }
+}

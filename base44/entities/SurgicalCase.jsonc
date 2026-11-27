@@ -1,0 +1,154 @@
+{
+  "name": "SurgicalCase",
+  "type": "object",
+  "properties": {
+    "organization_id": {
+      "type": "string"
+    },
+    "unit_id": {
+      "type": "string"
+    },
+    "patient_id": {
+      "type": "string"
+    },
+    "visit_id": {
+      "type": "string"
+    },
+    "appointment_id": {
+      "type": "string"
+    },
+    "authorization_id": {
+      "type": "string"
+    },
+    "case_number": {
+      "type": "string"
+    },
+    "procedure_code": {
+      "type": "string"
+    },
+    "procedure_name": {
+      "type": "string"
+    },
+    "specialty": {
+      "type": "string"
+    },
+    "scheduled_at": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "room_name": {
+      "type": "string"
+    },
+    "surgeon_professional_id": {
+      "type": "string"
+    },
+    "surgeon_engagement_id": {
+      "type": "string"
+    },
+    "bed_occupancy_id": {
+      "type": "string"
+    },
+    "status": {
+      "type": "string",
+      "enum": [
+        "planned",
+        "confirmed",
+        "in_room",
+        "completed",
+        "cancelled",
+        "recovery"
+      ],
+      "default": "planned"
+    },
+    "created_by_id": {
+      "type": "string"
+    },
+    "created_by_name": {
+      "type": "string"
+    },
+    "created_at": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "updated_at": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "notes": {
+      "type": "string"
+    },
+    "command_id": {
+      "type": "string"
+    },
+    "scheduled_end": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "room_resource_id": {
+      "type": "string"
+    },
+    "equipment_asset_ids": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "team_engagement_ids": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "readiness_note": {
+      "type": "string"
+    },
+    "cancellation_reason": {
+      "type": "string"
+    },
+    "recovery_started_at": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "actual_started_at": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "actual_ended_at": {
+      "type": "string",
+      "format": "date-time"
+    }
+  },
+  "required": [
+    "organization_id",
+    "unit_id",
+    "patient_id",
+    "case_number",
+    "procedure_name",
+    "scheduled_at",
+    "status",
+    "created_by_id",
+    "created_at"
+  ],
+  "rls": {
+    "read": {
+      "user_condition": {
+        "role": "admin"
+      }
+    },
+    "create": {
+      "user_condition": {
+        "role": "admin"
+      }
+    },
+    "update": {
+      "user_condition": {
+        "role": "admin"
+      }
+    },
+    "delete": {
+      "user_condition": {
+        "role": "admin"
+      }
+    }
+  }
+}

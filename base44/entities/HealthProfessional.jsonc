@@ -1,0 +1,91 @@
+{
+  "name": "HealthProfessional",
+  "type": "object",
+  "properties": {
+    "organization_id": {
+      "type": "string"
+    },
+    "full_name": {
+      "type": "string"
+    },
+    "cns": {
+      "type": "string"
+    },
+    "council": {
+      "type": "string"
+    },
+    "council_number": {
+      "type": "string"
+    },
+    "council_uf": {
+      "type": "string"
+    },
+    "rqe": {
+      "type": "string"
+    },
+    "user_id": {
+      "type": "string"
+    },
+    "status": {
+      "type": "string",
+      "enum": [
+        "active",
+        "inactive"
+      ],
+      "default": "active"
+    },
+    "created_at": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "updated_at": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "updated_by_id": {
+      "type": "string"
+    },
+    "display_name": {
+      "type": "string"
+    },
+    "salutation": {
+      "type": "string",
+      "enum": [
+        "",
+        "Dr.",
+        "Dra."
+      ]
+    }
+  },
+  "required": [
+    "organization_id",
+    "full_name",
+    "cns",
+    "council",
+    "council_number",
+    "council_uf",
+    "status"
+  ],
+  "rls": {
+    "read": {
+      "user_condition": {
+        "role": "admin"
+      }
+    },
+    "create": {
+      "user_condition": {
+        "role": "admin"
+      }
+    },
+    "update": {
+      "user_condition": {
+        "role": "admin"
+      }
+    },
+    "delete": {
+      "user_condition": {
+        "role": "admin"
+      }
+    }
+  }
+}

@@ -1,0 +1,11 @@
+node_modules/
+dist/
+.output/
+.vite/
+.review/
+review-package/
+base44/entities/
+src/components/ui/
+src/pages/Register.jsx
+src/pages/OAuthConsent.jsx
+package-lock.json

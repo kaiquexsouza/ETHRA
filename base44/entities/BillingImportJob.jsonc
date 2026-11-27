@@ -1,0 +1,146 @@
+{
+  "name": "BillingImportJob",
+  "type": "object",
+  "properties": {
+    "organization_id": {
+      "type": "string"
+    },
+    "unit_id": {
+      "type": "string"
+    },
+    "source_system_id": {
+      "type": "string"
+    },
+    "profile_id": {
+      "type": "string"
+    },
+    "competence": {
+      "type": "string"
+    },
+    "import_type": {
+      "type": "string",
+      "enum": [
+        "regulation",
+        "production",
+        "billing_return",
+        "reference",
+        "authorization",
+        "other"
+      ]
+    },
+    "file_name": {
+      "type": "string"
+    },
+    "file_uri": {
+      "type": "string"
+    },
+    "file_format": {
+      "type": "string",
+      "enum": [
+        "csv",
+        "txt",
+        "xml",
+        "json",
+        "xlsx",
+        "xls",
+        "dbf",
+        "zip",
+        "other"
+      ]
+    },
+    "parser_status": {
+      "type": "string",
+      "enum": [
+        "not_analyzed",
+        "previewed",
+        "mapped",
+        "unsupported",
+        "error"
+      ],
+      "default": "not_analyzed"
+    },
+    "detected_columns": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "preview_rows": {
+      "type": "array",
+      "items": {
+        "type": "object"
+      }
+    },
+    "field_mapping": {
+      "type": "object"
+    },
+    "status": {
+      "type": "string",
+      "enum": [
+        "queued",
+        "processing",
+        "processed",
+        "partial",
+        "failed",
+        "cancelled"
+      ],
+      "default": "queued"
+    },
+    "record_count": {
+      "type": "integer",
+      "default": 0
+    },
+    "accepted_count": {
+      "type": "integer",
+      "default": 0
+    },
+    "rejected_count": {
+      "type": "integer",
+      "default": 0
+    },
+    "summary": {
+      "type": "string"
+    },
+    "created_by_id": {
+      "type": "string"
+    },
+    "created_at": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "completed_at": {
+      "type": "string",
+      "format": "date-time"
+    }
+  },
+  "required": [
+    "organization_id",
+    "source_system_id",
+    "import_type",
+    "status",
+    "created_by_id",
+    "created_at"
+  ],
+  "rls": {
+    "read": {
+      "user_condition": {
+        "role": "admin"
+      }
+    },
+    "create": {
+      "user_condition": {
+        "role": "admin"
+      }
+    },
+    "update": {
+      "user_condition": {
+        "role": "admin"
+      }
+    },
+    "delete": {
+      "user_condition": {
+        "role": "admin"
+      }
+    }
+  }
+}

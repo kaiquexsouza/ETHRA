@@ -1,0 +1,157 @@
+{
+  "name": "CareAppointment",
+  "type": "object",
+  "properties": {
+    "organization_id": {
+      "type": "string"
+    },
+    "unit_id": {
+      "type": "string"
+    },
+    "patient_id": {
+      "type": "string"
+    },
+    "appointment_number": {
+      "type": "string"
+    },
+    "appointment_type": {
+      "type": "string",
+      "enum": [
+        "consultation",
+        "exam",
+        "procedure",
+        "surgery",
+        "other"
+      ]
+    },
+    "specialty": {
+      "type": "string"
+    },
+    "procedure_code": {
+      "type": "string"
+    },
+    "procedure_name": {
+      "type": "string"
+    },
+    "scheduled_start": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "scheduled_end": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "health_professional_id": {
+      "type": "string"
+    },
+    "professional_engagement_id": {
+      "type": "string"
+    },
+    "regulation_request_id": {
+      "type": "string"
+    },
+    "queue_ticket_id": {
+      "type": "string"
+    },
+    "visit_id": {
+      "type": "string"
+    },
+    "source": {
+      "type": "string",
+      "enum": [
+        "manual",
+        "regulation",
+        "internal"
+      ],
+      "default": "manual"
+    },
+    "status": {
+      "type": "string",
+      "enum": [
+        "scheduled",
+        "confirmed",
+        "arrived",
+        "in_service",
+        "completed",
+        "no_show",
+        "cancelled"
+      ],
+      "default": "scheduled"
+    },
+    "created_by_id": {
+      "type": "string"
+    },
+    "created_by_name": {
+      "type": "string"
+    },
+    "created_at": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "updated_at": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "notes": {
+      "type": "string"
+    },
+    "command_id": {
+      "type": "string"
+    },
+    "schedule_slot_id": {
+      "type": "string"
+    },
+    "resource_id": {
+      "type": "string"
+    },
+    "fit_in": {
+      "type": "boolean"
+    },
+    "fit_in_reason": {
+      "type": "string"
+    },
+    "authorization_id": {
+      "type": "string"
+    },
+    "checked_in_at": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "cancellation_reason": {
+      "type": "string"
+    }
+  },
+  "required": [
+    "organization_id",
+    "unit_id",
+    "patient_id",
+    "appointment_number",
+    "appointment_type",
+    "scheduled_start",
+    "status",
+    "created_by_id",
+    "created_at"
+  ],
+  "rls": {
+    "read": {
+      "user_condition": {
+        "role": "admin"
+      }
+    },
+    "create": {
+      "user_condition": {
+        "role": "admin"
+      }
+    },
+    "update": {
+      "user_condition": {
+        "role": "admin"
+      }
+    },
+    "delete": {
+      "user_condition": {
+        "role": "admin"
+      }
+    }
+  }
+}

@@ -1,0 +1,123 @@
+{
+  "name": "SupplierLink",
+  "type": "object",
+  "properties": {
+    "organization_id": {
+      "type": "string"
+    },
+    "unit_id": {
+      "type": "string"
+    },
+    "supplier_id": {
+      "type": "string"
+    },
+    "process_id": {
+      "type": "string"
+    },
+    "process_type": {
+      "type": "string",
+      "enum": [
+        "purchase",
+        "contracting"
+      ]
+    },
+    "relation_type": {
+      "type": "string",
+      "enum": [
+        "winner",
+        "contracted",
+        "manual_link"
+      ]
+    },
+    "quotation_id": {
+      "type": "string"
+    },
+    "quotation_map_id": {
+      "type": "string"
+    },
+    "contract_id": {
+      "type": "string"
+    },
+    "reference_number": {
+      "type": "string"
+    },
+    "reference_subject": {
+      "type": "string"
+    },
+    "reference_value": {
+      "type": "number"
+    },
+    "linked_by_id": {
+      "type": "string"
+    },
+    "linked_by_name": {
+      "type": "string"
+    },
+    "linked_at": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "status": {
+      "type": "string",
+      "enum": [
+        "active",
+        "inactive"
+      ],
+      "default": "active"
+    },
+    "notes": {
+      "type": "string"
+    }
+  },
+  "required": [
+    "organization_id",
+    "supplier_id",
+    "process_type",
+    "relation_type",
+    "linked_at",
+    "status"
+  ],
+  "rls": {
+    "read": {
+      "$or": [
+        {
+          "data.organization_id": "{{user.data.organization_id}}"
+        },
+        {
+          "user_condition": {
+            "role": "admin"
+          }
+        }
+      ]
+    },
+    "create": {
+      "$or": [
+        {
+          "data.organization_id": "{{user.data.organization_id}}"
+        },
+        {
+          "user_condition": {
+            "role": "admin"
+          }
+        }
+      ]
+    },
+    "update": {
+      "$or": [
+        {
+          "data.organization_id": "{{user.data.organization_id}}"
+        },
+        {
+          "user_condition": {
+            "role": "admin"
+          }
+        }
+      ]
+    },
+    "delete": {
+      "user_condition": {
+        "role": "admin"
+      }
+    }
+  }
+}

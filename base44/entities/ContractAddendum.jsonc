@@ -1,0 +1,137 @@
+{
+  "name": "ContractAddendum",
+  "type": "object",
+  "properties": {
+    "organization_id": {
+      "type": "string"
+    },
+    "unit_id": {
+      "type": "string"
+    },
+    "contract_id": {
+      "type": "string"
+    },
+    "process_id": {
+      "type": "string"
+    },
+    "addendum_number": {
+      "type": "string"
+    },
+    "addendum_type": {
+      "type": "string",
+      "enum": [
+        "term",
+        "value",
+        "term_and_value",
+        "object",
+        "other"
+      ]
+    },
+    "signature_date": {
+      "type": "string",
+      "format": "date"
+    },
+    "effective_from": {
+      "type": "string",
+      "format": "date"
+    },
+    "previous_end_date": {
+      "type": "string",
+      "format": "date"
+    },
+    "new_end_date": {
+      "type": "string",
+      "format": "date"
+    },
+    "value_change": {
+      "type": "number"
+    },
+    "new_contract_value": {
+      "type": "number"
+    },
+    "subject_change": {
+      "type": "string"
+    },
+    "justification": {
+      "type": "string"
+    },
+    "file_uri": {
+      "type": "string"
+    },
+    "file_name": {
+      "type": "string"
+    },
+    "uploaded_by_id": {
+      "type": "string"
+    },
+    "uploaded_by_name": {
+      "type": "string"
+    },
+    "uploaded_at": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "status": {
+      "type": "string",
+      "enum": [
+        "active",
+        "cancelled"
+      ],
+      "default": "active"
+    },
+    "notes": {
+      "type": "string"
+    }
+  },
+  "required": [
+    "organization_id",
+    "unit_id",
+    "contract_id",
+    "addendum_number",
+    "addendum_type",
+    "status"
+  ],
+  "rls": {
+    "read": {
+      "$or": [
+        {
+          "data.organization_id": "{{user.data.organization_id}}"
+        },
+        {
+          "user_condition": {
+            "role": "admin"
+          }
+        }
+      ]
+    },
+    "create": {
+      "$or": [
+        {
+          "data.organization_id": "{{user.data.organization_id}}"
+        },
+        {
+          "user_condition": {
+            "role": "admin"
+          }
+        }
+      ]
+    },
+    "update": {
+      "$or": [
+        {
+          "data.organization_id": "{{user.data.organization_id}}"
+        },
+        {
+          "user_condition": {
+            "role": "admin"
+          }
+        }
+      ]
+    },
+    "delete": {
+      "user_condition": {
+        "role": "admin"
+      }
+    }
+  }
+}

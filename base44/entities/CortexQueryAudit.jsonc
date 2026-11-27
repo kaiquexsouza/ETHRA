@@ -1,0 +1,150 @@
+{
+  "name": "CortexQueryAudit",
+  "type": "object",
+  "properties": {
+    "organization_id": {
+      "type": "string"
+    },
+    "unit_id": {
+      "type": "string"
+    },
+    "owner_user_id": {
+      "type": "string"
+    },
+    "request_id": {
+      "type": "string"
+    },
+    "query_fingerprint": {
+      "type": "string"
+    },
+    "mode": {
+      "type": "string",
+      "enum": [
+        "host"
+      ]
+    },
+    "persona_id": {
+      "type": "string"
+    },
+    "planner": {
+      "type": "string"
+    },
+    "tool_ids": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "result_status": {
+      "type": "string"
+    },
+    "evidence_count": {
+      "type": "integer"
+    },
+    "duration_ms": {
+      "type": "number"
+    },
+    "page_module": {
+      "type": "string"
+    },
+    "reference_entity": {
+      "type": "string"
+    },
+    "reference_id": {
+      "type": "string"
+    },
+    "occurred_at": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "evidence_refs": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "resolver_category": {
+      "type": "string"
+    },
+    "resolver_outcome": {
+      "type": "string"
+    },
+    "escalation_reason": {
+      "type": "string"
+    },
+    "provider_id": {
+      "type": "string"
+    },
+    "provider_model": {
+      "type": "string"
+    },
+    "resolution_report": {
+      "type": "string"
+    },
+    "resolution_reported_at": {
+      "type": "string"
+    },
+    "tool_trace": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "tool_id": {
+            "type": "string"
+          },
+          "domain": {
+            "type": "string"
+          },
+          "status": {
+            "type": "string"
+          },
+          "duration_ms": {
+            "type": "number"
+          },
+          "evidence_count": {
+            "type": "integer"
+          }
+        }
+      }
+    }
+  },
+  "required": [
+    "organization_id",
+    "unit_id",
+    "owner_user_id",
+    "request_id",
+    "mode",
+    "persona_id",
+    "result_status",
+    "occurred_at"
+  ],
+  "rls": {
+    "read": {
+      "$or": [
+        {
+          "data.owner_user_id": "{{user.id}}"
+        },
+        {
+          "user_condition": {
+            "role": "admin"
+          }
+        }
+      ]
+    },
+    "create": {
+      "user_condition": {
+        "role": "admin"
+      }
+    },
+    "update": {
+      "user_condition": {
+        "role": "admin"
+      }
+    },
+    "delete": {
+      "user_condition": {
+        "role": "admin"
+      }
+    }
+  }
+}

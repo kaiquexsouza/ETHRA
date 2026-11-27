@@ -1,0 +1,12 @@
+{
+  "name":"BillingSourceSystem","type":"object","properties":{
+    "organization_id":{"type":"string"},"unit_id":{"type":"string"},"code":{"type":"string"},"name":{"type":"string"},
+    "authority_level":{"type":"string","enum":["municipal","state","federal","private","internal"]},"authority_name":{"type":"string"},
+    "system_role":{"type":"string","enum":["regulation","reference","billing","processing","interoperability","mixed"]},
+    "integration_mode":{"type":"string","enum":["api","webservice","file_exchange","manual","hybrid","unknown"]},
+    "supported_flows":{"type":"array","items":{"type":"string"}},"external_url":{"type":"string"},"documentation_url":{"type":"string"},
+    "status":{"type":"string","enum":["mapping","planned","homologation","connected","production","inactive"],"default":"mapping"},
+    "last_sync_at":{"type":"string","format":"date-time"},"notes":{"type":"string"},"created_by_id":{"type":"string"},"created_at":{"type":"string","format":"date-time"}
+  },"required":["organization_id","code","name","authority_level","system_role","integration_mode","status","created_by_id","created_at"],
+  "rls":{"read":{"user_condition":{"role":"admin"}},"create":{"user_condition":{"role":"admin"}},"update":{"user_condition":{"role":"admin"}},"delete":{"user_condition":{"role":"admin"}}}
+}

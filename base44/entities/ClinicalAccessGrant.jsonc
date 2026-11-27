@@ -1,0 +1,107 @@
+{
+  "name": "ClinicalAccessGrant",
+  "type": "object",
+  "properties": {
+    "organization_id": {
+      "type": "string"
+    },
+    "unit_id": {
+      "type": "string"
+    },
+    "user_id": {
+      "type": "string"
+    },
+    "clinical_role": {
+      "type": "string",
+      "enum": [
+        "registration",
+        "physician",
+        "nurse",
+        "allied_health",
+        "pharmacy",
+        "billing",
+        "regulation",
+        "auditor"
+      ]
+    },
+    "access_scope": {
+      "type": "string",
+      "enum": [
+        "registration",
+        "care_team",
+        "unit",
+        "billing",
+        "regulation",
+        "audit"
+      ],
+      "default": "care_team"
+    },
+    "starts_at": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "ends_at": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "status": {
+      "type": "string",
+      "enum": [
+        "active",
+        "suspended",
+        "expired",
+        "revoked"
+      ],
+      "default": "active"
+    },
+    "granted_by_id": {
+      "type": "string"
+    },
+    "granted_at": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "notes": {
+      "type": "string"
+    }
+  },
+  "required": [
+    "organization_id",
+    "unit_id",
+    "user_id",
+    "clinical_role",
+    "access_scope",
+    "status",
+    "granted_by_id",
+    "granted_at"
+  ],
+  "rls": {
+    "read": {
+      "$or": [
+        {
+          "data.user_id": "{{user.id}}"
+        },
+        {
+          "user_condition": {
+            "role": "admin"
+          }
+        }
+      ]
+    },
+    "create": {
+      "user_condition": {
+        "role": "admin"
+      }
+    },
+    "update": {
+      "user_condition": {
+        "role": "admin"
+      }
+    },
+    "delete": {
+      "user_condition": {
+        "role": "admin"
+      }
+    }
+  }
+}

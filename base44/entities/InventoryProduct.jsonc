@@ -1,0 +1,132 @@
+{
+  "name": "InventoryProduct",
+  "type": "object",
+  "properties": {
+    "organization_id": {
+      "type": "string"
+    },
+    "code": {
+      "type": "string"
+    },
+    "description": {
+      "type": "string"
+    },
+    "specification": {
+      "type": "string"
+    },
+    "category": {
+      "type": "string"
+    },
+    "material_type_id": {
+      "type": "string"
+    },
+    "group_id": {
+      "type": "string"
+    },
+    "subgroup_id": {
+      "type": "string"
+    },
+    "classification_status": {
+      "type": "string",
+      "enum": [
+        "pending",
+        "classified",
+        "review"
+      ],
+      "default": "pending"
+    },
+    "unit": {
+      "type": "string"
+    },
+    "barcode": {
+      "type": "string"
+    },
+    "manufacturer": {
+      "type": "string"
+    },
+    "minimum_stock": {
+      "type": "number",
+      "default": 0
+    },
+    "maximum_stock": {
+      "type": "number",
+      "default": 0
+    },
+    "reorder_point": {
+      "type": "number",
+      "default": 0
+    },
+    "lot_control": {
+      "type": "boolean",
+      "default": false
+    },
+    "expiration_control": {
+      "type": "boolean",
+      "default": false
+    },
+    "source_purchase_item_id": {
+      "type": "string"
+    },
+    "notes": {
+      "type": "string"
+    },
+    "status": {
+      "type": "string",
+      "enum": [
+        "active",
+        "inactive"
+      ],
+      "default": "active"
+    }
+  },
+  "required": [
+    "organization_id",
+    "code",
+    "description",
+    "unit",
+    "status"
+  ],
+  "rls": {
+    "read": {
+      "$or": [
+        {
+          "data.organization_id": "{{user.data.organization_id}}"
+        },
+        {
+          "user_condition": {
+            "role": "admin"
+          }
+        }
+      ]
+    },
+    "create": {
+      "$or": [
+        {
+          "data.organization_id": "{{user.data.organization_id}}"
+        },
+        {
+          "user_condition": {
+            "role": "admin"
+          }
+        }
+      ]
+    },
+    "update": {
+      "$or": [
+        {
+          "data.organization_id": "{{user.data.organization_id}}"
+        },
+        {
+          "user_condition": {
+            "role": "admin"
+          }
+        }
+      ]
+    },
+    "delete": {
+      "user_condition": {
+        "role": "admin"
+      }
+    }
+  }
+}

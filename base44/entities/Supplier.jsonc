@@ -1,0 +1,228 @@
+{
+  "name": "Supplier",
+  "type": "object",
+  "properties": {
+    "organization_id": {
+      "type": "string"
+    },
+    "cnpj": {
+      "type": "string"
+    },
+    "legal_name": {
+      "type": "string"
+    },
+    "trade_name": {
+      "type": "string"
+    },
+    "representative_name": {
+      "type": "string"
+    },
+    "email": {
+      "type": "string"
+    },
+    "phone": {
+      "type": "string"
+    },
+    "address": {
+      "type": "string"
+    },
+    "street": {
+      "type": "string"
+    },
+    "number": {
+      "type": "string"
+    },
+    "complement": {
+      "type": "string"
+    },
+    "district": {
+      "type": "string"
+    },
+    "city": {
+      "type": "string"
+    },
+    "state": {
+      "type": "string"
+    },
+    "zip_code": {
+      "type": "string"
+    },
+    "category": {
+      "type": "string"
+    },
+    "service_type": {
+      "type": "string"
+    },
+    "professional_council": {
+      "type": "string"
+    },
+    "business_scopes": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "enum": [
+          "purchase",
+          "contracting"
+        ]
+      }
+    },
+    "registration_status": {
+      "type": "string"
+    },
+    "registration_status_code": {
+      "type": "string"
+    },
+    "registration_status_date": {
+      "type": "string",
+      "format": "date"
+    },
+    "opening_date": {
+      "type": "string",
+      "format": "date"
+    },
+    "legal_nature_code": {
+      "type": "string"
+    },
+    "legal_nature_description": {
+      "type": "string"
+    },
+    "main_cnae_code": {
+      "type": "string"
+    },
+    "main_cnae_description": {
+      "type": "string"
+    },
+    "secondary_cnaes": {
+      "type": "array",
+      "items": {
+        "type": "object"
+      }
+    },
+    "establishment_type": {
+      "type": "string"
+    },
+    "registry_source": {
+      "type": "string",
+      "enum": [
+        "receita_serpro",
+        "cnpj_ws",
+        "brasilapi",
+        "manual",
+        "legacy"
+      ],
+      "default": "manual"
+    },
+    "registry_verified_at": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "registry_lookup_status": {
+      "type": "string",
+      "enum": [
+        "verified",
+        "pending",
+        "failed",
+        "not_configured"
+      ],
+      "default": "pending"
+    },
+    "registry_raw_snapshot": {
+      "type": "object"
+    },
+    "created_from_process_id": {
+      "type": "string"
+    },
+    "created_from_module": {
+      "type": "string",
+      "enum": [
+        "purchase",
+        "contracting",
+        "manual",
+        "legacy"
+      ]
+    },
+    "last_updated_by_id": {
+      "type": "string"
+    },
+    "last_updated_by_name": {
+      "type": "string"
+    },
+    "fiscal_regularity_status": {
+      "type": "string",
+      "enum": [
+        "regular",
+        "irregular",
+        "pending",
+        "expiring"
+      ],
+      "default": "pending"
+    },
+    "fiscal_regularity_checked_at": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "fiscal_regularity_missing": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "status": {
+      "type": "string",
+      "enum": [
+        "active",
+        "inactive"
+      ],
+      "default": "active"
+    }
+  },
+  "required": [
+    "organization_id",
+    "cnpj",
+    "legal_name",
+    "status"
+  ],
+  "rls": {
+    "read": {
+      "$or": [
+        {
+          "data.organization_id": "{{user.data.organization_id}}"
+        },
+        {
+          "user_condition": {
+            "role": "admin"
+          }
+        }
+      ]
+    },
+    "create": {
+      "$or": [
+        {
+          "data.organization_id": "{{user.data.organization_id}}"
+        },
+        {
+          "user_condition": {
+            "role": "admin"
+          }
+        }
+      ]
+    },
+    "update": {
+      "$or": [
+        {
+          "data.organization_id": "{{user.data.organization_id}}"
+        },
+        {
+          "user_condition": {
+            "role": "admin"
+          }
+        }
+      ]
+    },
+    "delete": {
+      "user_condition": {
+        "role": "admin"
+      }
+    }
+  }
+}

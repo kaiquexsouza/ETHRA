@@ -1,0 +1,107 @@
+{
+  "name": "BedResource",
+  "type": "object",
+  "properties": {
+    "organization_id": {
+      "type": "string"
+    },
+    "unit_id": {
+      "type": "string"
+    },
+    "department_id": {
+      "type": "string"
+    },
+    "code": {
+      "type": "string"
+    },
+    "name": {
+      "type": "string"
+    },
+    "bed_type": {
+      "type": "string"
+    },
+    "availability_status": {
+      "type": "string",
+      "enum": [
+        "available",
+        "occupied",
+        "reserved",
+        "blocked",
+        "maintenance",
+        "cleaning"
+      ],
+      "default": "available"
+    },
+    "status": {
+      "type": "string",
+      "enum": [
+        "active",
+        "inactive"
+      ],
+      "default": "active"
+    },
+    "created_by_id": {
+      "type": "string"
+    },
+    "created_at": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "notes": {
+      "type": "string"
+    },
+    "command_id": {
+      "type": "string"
+    },
+    "reserved_visit_id": {
+      "type": "string"
+    },
+    "reserved_until": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "cleaning_started_at": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "last_cleaned_at": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "state_reason": {
+      "type": "string"
+    }
+  },
+  "required": [
+    "organization_id",
+    "unit_id",
+    "code",
+    "name",
+    "availability_status",
+    "status",
+    "created_by_id",
+    "created_at"
+  ],
+  "rls": {
+    "read": {
+      "user_condition": {
+        "role": "admin"
+      }
+    },
+    "create": {
+      "user_condition": {
+        "role": "admin"
+      }
+    },
+    "update": {
+      "user_condition": {
+        "role": "admin"
+      }
+    },
+    "delete": {
+      "user_condition": {
+        "role": "admin"
+      }
+    }
+  }
+}

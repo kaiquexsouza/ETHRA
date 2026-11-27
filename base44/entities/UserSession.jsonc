@@ -1,0 +1,99 @@
+{
+  "name": "UserSession",
+  "type": "object",
+  "properties": {
+    "user_id": {
+      "type": "string"
+    },
+    "organization_id": {
+      "type": "string"
+    },
+    "session_hash": {
+      "type": "string"
+    },
+    "session_ref": {
+      "type": "string"
+    },
+    "status": {
+      "type": "string",
+      "enum": [
+        "active",
+        "replaced",
+        "logged_out",
+        "revoked",
+        "superseded"
+      ],
+      "default": "active"
+    },
+    "claim_source": {
+      "type": "string",
+      "enum": [
+        "login",
+        "bootstrap"
+      ],
+      "default": "login"
+    },
+    "claimed_at": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "last_seen_at": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "ended_at": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "replaced_by_ref": {
+      "type": "string"
+    },
+    "reason": {
+      "type": "string"
+    },
+    "device_summary": {
+      "type": "string"
+    },
+    "ip_hash": {
+      "type": "string"
+    },
+    "credential_issued_at": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "fresh_login_verified": {
+      "type": "boolean",
+      "default": false
+    }
+  },
+  "required": [
+    "user_id",
+    "session_hash",
+    "session_ref",
+    "status",
+    "claim_source",
+    "claimed_at"
+  ],
+  "rls": {
+    "read": {
+      "user_condition": {
+        "role": "admin"
+      }
+    },
+    "create": {
+      "user_condition": {
+        "role": "admin"
+      }
+    },
+    "update": {
+      "user_condition": {
+        "role": "admin"
+      }
+    },
+    "delete": {
+      "user_condition": {
+        "role": "admin"
+      }
+    }
+  }
+}

@@ -1,0 +1,230 @@
+{
+  "name": "ContractPayment",
+  "type": "object",
+  "properties": {
+    "organization_id": {
+      "type": "string"
+    },
+    "unit_id": {
+      "type": "string"
+    },
+    "contract_id": {
+      "type": "string"
+    },
+    "process_id": {
+      "type": "string"
+    },
+    "competence": {
+      "type": "string"
+    },
+    "reference_date": {
+      "type": "string",
+      "format": "date"
+    },
+    "invoice_number": {
+      "type": "string"
+    },
+    "invoice_value": {
+      "type": "number"
+    },
+    "paid_value": {
+      "type": "number"
+    },
+    "payment_date": {
+      "type": "string",
+      "format": "date"
+    },
+    "status": {
+      "type": "string",
+      "enum": [
+        "pending",
+        "liquidated",
+        "partial",
+        "paid",
+        "cancelled"
+      ],
+      "default": "pending"
+    },
+    "production_reconciliation_id": {
+      "type": "string"
+    },
+    "production_quantity": {
+      "type": "number",
+      "default": 0
+    },
+    "production_value": {
+      "type": "number",
+      "default": 0
+    },
+    "ceiling_value": {
+      "type": "number",
+      "default": 0
+    },
+    "overage_value": {
+      "type": "number",
+      "default": 0
+    },
+    "source_type": {
+      "type": "string",
+      "enum": [
+        "manual",
+        "billing_reconciliation",
+        "balance_report",
+        "contract_projection",
+        "contract_schedule"
+      ],
+      "default": "manual"
+    },
+    "worksheet_file_uri": {
+      "type": "string"
+    },
+    "worksheet_file_name": {
+      "type": "string"
+    },
+    "invoice_file_uri": {
+      "type": "string"
+    },
+    "invoice_file_name": {
+      "type": "string"
+    },
+    "proof_file_uri": {
+      "type": "string"
+    },
+    "proof_file_name": {
+      "type": "string"
+    },
+    "created_by_id": {
+      "type": "string"
+    },
+    "created_by_name": {
+      "type": "string"
+    },
+    "created_at": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "notes": {
+      "type": "string"
+    },
+    "source_process_number": {
+      "type": "string"
+    },
+    "source_document_name": {
+      "type": "string"
+    },
+    "source_as_of_date": {
+      "type": "string",
+      "format": "date"
+    },
+    "is_estimated": {
+      "type": "boolean",
+      "default": false
+    },
+    "billing_event_ids": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "contract_billing_entry_ids": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "contract_service_breakdown": {
+      "type": "array",
+      "items": {
+        "type": "object"
+      }
+    },
+    "finance_ready_at": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "finance_ready_by_id": {
+      "type": "string"
+    },
+    "finance_ready_by_name": {
+      "type": "string"
+    },
+    "paid_by_id": {
+      "type": "string"
+    },
+    "paid_by_name": {
+      "type": "string"
+    },
+    "paid_at": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "financial_title_id": {
+      "type": "string"
+    },
+    "funding_source_id": {
+      "type": "string"
+    },
+    "parliamentary_amendment_id": {
+      "type": "string"
+    },
+    "funding_destination_confirmed": {
+      "type": "boolean",
+      "default": false
+    }
+  },
+  "required": [
+    "organization_id",
+    "unit_id",
+    "contract_id",
+    "competence",
+    "invoice_value",
+    "paid_value",
+    "status",
+    "created_by_id",
+    "created_by_name",
+    "created_at"
+  ],
+  "rls": {
+    "read": {
+      "$or": [
+        {
+          "data.organization_id": "{{user.data.organization_id}}"
+        },
+        {
+          "user_condition": {
+            "role": "admin"
+          }
+        }
+      ]
+    },
+    "create": {
+      "$or": [
+        {
+          "data.organization_id": "{{user.data.organization_id}}"
+        },
+        {
+          "user_condition": {
+            "role": "admin"
+          }
+        }
+      ]
+    },
+    "update": {
+      "$or": [
+        {
+          "data.organization_id": "{{user.data.organization_id}}"
+        },
+        {
+          "user_condition": {
+            "role": "admin"
+          }
+        }
+      ]
+    },
+    "delete": {
+      "user_condition": {
+        "role": "admin"
+      }
+    }
+  }
+}

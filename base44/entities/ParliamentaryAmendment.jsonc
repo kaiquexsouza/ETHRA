@@ -1,0 +1,231 @@
+{
+  "name": "ParliamentaryAmendment",
+  "type": "object",
+  "properties": {
+    "organization_id": {
+      "type": "string"
+    },
+    "unit_id": {
+      "type": "string"
+    },
+    "funding_source_id": {
+      "type": "string"
+    },
+    "partnership_id": {
+      "type": "string"
+    },
+    "work_plan_id": {
+      "type": "string"
+    },
+    "code": {
+      "type": "string"
+    },
+    "year": {
+      "type": "integer"
+    },
+    "government_level": {
+      "type": "string",
+      "enum": [
+        "federal",
+        "state",
+        "municipal"
+      ]
+    },
+    "amendment_type": {
+      "type": "string",
+      "enum": [
+        "individual",
+        "bench",
+        "committee",
+        "other"
+      ]
+    },
+    "transfer_modality": {
+      "type": "string",
+      "enum": [
+        "defined_purpose",
+        "special_transfer",
+        "agreement",
+        "other"
+      ]
+    },
+    "author_name": {
+      "type": "string"
+    },
+    "author_reference": {
+      "type": "string"
+    },
+    "granting_body": {
+      "type": "string"
+    },
+    "program": {
+      "type": "string"
+    },
+    "budget_action": {
+      "type": "string"
+    },
+    "transferegov_reference": {
+      "type": "string"
+    },
+    "proposal_reference": {
+      "type": "string"
+    },
+    "beneficiary_name": {
+      "type": "string"
+    },
+    "beneficiary_cnpj": {
+      "type": "string"
+    },
+    "purpose": {
+      "type": "string"
+    },
+    "purpose_details": {
+      "type": "string"
+    },
+    "allowed_expense_categories": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "prohibited_expense_notes": {
+      "type": "string"
+    },
+    "capital_min_percent": {
+      "type": "number",
+      "default": 0
+    },
+    "approved_value": {
+      "type": "number",
+      "default": 0
+    },
+    "transferred_value": {
+      "type": "number",
+      "default": 0
+    },
+    "counterpart_value": {
+      "type": "number",
+      "default": 0
+    },
+    "received_date": {
+      "type": "string",
+      "format": "date"
+    },
+    "start_date": {
+      "type": "string",
+      "format": "date"
+    },
+    "end_date": {
+      "type": "string",
+      "format": "date"
+    },
+    "bank_name": {
+      "type": "string"
+    },
+    "bank_agency": {
+      "type": "string"
+    },
+    "bank_account": {
+      "type": "string"
+    },
+    "specific_bank_account": {
+      "type": "boolean",
+      "default": false
+    },
+    "status": {
+      "type": "string",
+      "enum": [
+        "planning",
+        "approved",
+        "available",
+        "executing",
+        "suspended",
+        "closed",
+        "cancelled"
+      ],
+      "default": "approved"
+    },
+    "legal_basis": {
+      "type": "string"
+    },
+    "document_file_uri": {
+      "type": "string"
+    },
+    "document_file_name": {
+      "type": "string"
+    },
+    "responsible_user_id": {
+      "type": "string"
+    },
+    "responsible_user_name": {
+      "type": "string"
+    },
+    "notes": {
+      "type": "string"
+    },
+    "created_at": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "updated_at": {
+      "type": "string",
+      "format": "date-time"
+    }
+  },
+  "required": [
+    "organization_id",
+    "code",
+    "year",
+    "government_level",
+    "amendment_type",
+    "transfer_modality",
+    "purpose",
+    "approved_value",
+    "status",
+    "responsible_user_id",
+    "created_at"
+  ],
+  "rls": {
+    "read": {
+      "$or": [
+        {
+          "data.organization_id": "{{user.data.organization_id}}"
+        },
+        {
+          "user_condition": {
+            "role": "admin"
+          }
+        }
+      ]
+    },
+    "create": {
+      "$or": [
+        {
+          "data.responsible_user_id": "{{user.id}}"
+        },
+        {
+          "user_condition": {
+            "role": "admin"
+          }
+        }
+      ]
+    },
+    "update": {
+      "$or": [
+        {
+          "data.responsible_user_id": "{{user.id}}"
+        },
+        {
+          "user_condition": {
+            "role": "admin"
+          }
+        }
+      ]
+    },
+    "delete": {
+      "user_condition": {
+        "role": "admin"
+      }
+    }
+  }
+}

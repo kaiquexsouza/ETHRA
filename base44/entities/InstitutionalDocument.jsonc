@@ -1,0 +1,160 @@
+{
+  "name": "InstitutionalDocument",
+  "type": "object",
+  "properties": {
+    "organization_id": {
+      "type": "string"
+    },
+    "unit_id": {
+      "type": "string"
+    },
+    "category": {
+      "type": "string",
+      "enum": [
+        "certificate",
+        "permit",
+        "license",
+        "accreditation",
+        "registration",
+        "other"
+      ]
+    },
+    "document_type": {
+      "type": "string"
+    },
+    "name": {
+      "type": "string"
+    },
+    "number": {
+      "type": "string"
+    },
+    "issuer": {
+      "type": "string"
+    },
+    "issue_date": {
+      "type": "string",
+      "format": "date"
+    },
+    "expiry_date": {
+      "type": "string",
+      "format": "date"
+    },
+    "periodicity": {
+      "type": "string"
+    },
+    "responsible_user_id": {
+      "type": "string"
+    },
+    "renewal_responsible_user_id": {
+      "type": "string"
+    },
+    "file_uri": {
+      "type": "string"
+    },
+    "file_url": {
+      "type": "string"
+    },
+    "file_name": {
+      "type": "string"
+    },
+    "mime_type": {
+      "type": "string"
+    },
+    "status": {
+      "type": "string",
+      "enum": [
+        "regular",
+        "preventive",
+        "attention",
+        "critical",
+        "expired"
+      ],
+      "default": "regular"
+    },
+    "renewal_status": {
+      "type": "string",
+      "enum": [
+        "not_started",
+        "preparation",
+        "filed",
+        "under_review",
+        "agency_pending",
+        "completed"
+      ],
+      "default": "not_started"
+    },
+    "renewal_started_at": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "renewal_protocol": {
+      "type": "string"
+    },
+    "uploaded_by_id": {
+      "type": "string"
+    },
+    "uploaded_by_name": {
+      "type": "string"
+    },
+    "uploaded_at": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "notes": {
+      "type": "string"
+    }
+  },
+  "required": [
+    "organization_id",
+    "unit_id",
+    "category",
+    "document_type",
+    "name",
+    "expiry_date",
+    "status",
+    "renewal_status"
+  ],
+  "rls": {
+    "read": {
+      "$or": [
+        {
+          "data.organization_id": "{{user.data.organization_id}}"
+        },
+        {
+          "user_condition": {
+            "role": "admin"
+          }
+        }
+      ]
+    },
+    "create": {
+      "$or": [
+        {
+          "data.organization_id": "{{user.data.organization_id}}"
+        },
+        {
+          "user_condition": {
+            "role": "admin"
+          }
+        }
+      ]
+    },
+    "update": {
+      "$or": [
+        {
+          "data.organization_id": "{{user.data.organization_id}}"
+        },
+        {
+          "user_condition": {
+            "role": "admin"
+          }
+        }
+      ]
+    },
+    "delete": {
+      "user_condition": {
+        "role": "admin"
+      }
+    }
+  }
+}

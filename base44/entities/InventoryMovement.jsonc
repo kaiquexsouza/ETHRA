@@ -1,0 +1,145 @@
+{
+  "name": "InventoryMovement",
+  "type": "object",
+  "properties": {
+    "organization_id": {
+      "type": "string"
+    },
+    "unit_id": {
+      "type": "string"
+    },
+    "movement_group_id": {
+      "type": "string"
+    },
+    "movement_type": {
+      "type": "string",
+      "enum": [
+        "opening",
+        "receipt",
+        "transfer_out",
+        "transfer_in",
+        "issue",
+        "return",
+        "adjustment_plus",
+        "adjustment_minus"
+      ],
+      "default": "receipt"
+    },
+    "source_location_id": {
+      "type": "string"
+    },
+    "destination_location_id": {
+      "type": "string"
+    },
+    "product_id": {
+      "type": "string"
+    },
+    "batch_id": {
+      "type": "string"
+    },
+    "lot_number": {
+      "type": "string"
+    },
+    "expiration_date": {
+      "type": "string",
+      "format": "date"
+    },
+    "quantity": {
+      "type": "number"
+    },
+    "unit_cost": {
+      "type": "number",
+      "default": 0
+    },
+    "total_value": {
+      "type": "number",
+      "default": 0
+    },
+    "supplier_id": {
+      "type": "string"
+    },
+    "purchase_process_id": {
+      "type": "string"
+    },
+    "request_id": {
+      "type": "string"
+    },
+    "invoice_number": {
+      "type": "string"
+    },
+    "document_reference": {
+      "type": "string"
+    },
+    "occurred_at": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "performed_by_id": {
+      "type": "string"
+    },
+    "performed_by_name": {
+      "type": "string"
+    },
+    "signature_id": {
+      "type": "string"
+    },
+    "notes": {
+      "type": "string"
+    },
+    "status": {
+      "type": "string",
+      "enum": [
+        "posted",
+        "reversed"
+      ],
+      "default": "posted"
+    }
+  },
+  "required": [
+    "organization_id",
+    "unit_id",
+    "movement_type",
+    "product_id",
+    "quantity",
+    "occurred_at",
+    "performed_by_id",
+    "performed_by_name",
+    "status"
+  ],
+  "rls": {
+    "read": {
+      "$or": [
+        {
+          "data.organization_id": "{{user.data.organization_id}}"
+        },
+        {
+          "user_condition": {
+            "role": "admin"
+          }
+        }
+      ]
+    },
+    "create": {
+      "$or": [
+        {
+          "data.organization_id": "{{user.data.organization_id}}"
+        },
+        {
+          "user_condition": {
+            "role": "admin"
+          }
+        }
+      ]
+    },
+    "update": {
+      "user_condition": {
+        "role": "admin"
+      }
+    },
+    "delete": {
+      "user_condition": {
+        "role": "admin"
+      }
+    }
+  }
+}

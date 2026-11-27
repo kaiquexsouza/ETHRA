@@ -1,0 +1,102 @@
+{
+  "name": "Department",
+  "type": "object",
+  "properties": {
+    "organization_id": {
+      "type": "string"
+    },
+    "name": {
+      "type": "string"
+    },
+    "code": {
+      "type": "string"
+    },
+    "parent_department_id": {
+      "type": "string"
+    },
+    "responsible_position_id": {
+      "type": "string"
+    },
+    "responsible_name": {
+      "type": "string"
+    },
+    "coordinator_user_id": {
+      "type": "string"
+    },
+    "coordinator_name": {
+      "type": "string"
+    },
+    "approval_required": {
+      "type": "boolean",
+      "default": true
+    },
+    "approval_mode": {
+      "type": "string",
+      "enum": [
+        "department_head",
+        "parent_head",
+        "specific_user",
+        "none"
+      ],
+      "default": "department_head"
+    },
+    "approval_user_id": {
+      "type": "string"
+    },
+    "approval_name": {
+      "type": "string"
+    },
+    "workflow_scope": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "org_chart_2026": {
+      "type": "boolean",
+      "default": false
+    },
+    "status": {
+      "type": "string",
+      "enum": [
+        "active",
+        "inactive"
+      ],
+      "default": "active"
+    }
+  },
+  "required": [
+    "organization_id",
+    "name",
+    "status"
+  ],
+  "rls": {
+    "read": {
+      "$or": [
+        {
+          "data.organization_id": "{{user.data.organization_id}}"
+        },
+        {
+          "user_condition": {
+            "role": "admin"
+          }
+        }
+      ]
+    },
+    "create": {
+      "user_condition": {
+        "role": "admin"
+      }
+    },
+    "update": {
+      "user_condition": {
+        "role": "admin"
+      }
+    },
+    "delete": {
+      "user_condition": {
+        "role": "admin"
+      }
+    }
+  }
+}

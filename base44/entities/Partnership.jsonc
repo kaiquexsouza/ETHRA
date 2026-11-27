@@ -1,0 +1,135 @@
+{
+  "name": "Partnership",
+  "type": "object",
+  "properties": {
+    "organization_id": {
+      "type": "string"
+    },
+    "unit_id": {
+      "type": "string"
+    },
+    "legal_regime": {
+      "type": "string",
+      "enum": [
+        "OSC",
+        "OSS",
+        "other"
+      ]
+    },
+    "instrument_type": {
+      "type": "string",
+      "enum": [
+        "management_contract",
+        "collaboration_term",
+        "promotion_term",
+        "agreement",
+        "other"
+      ]
+    },
+    "instrument_number": {
+      "type": "string"
+    },
+    "supervising_body": {
+      "type": "string"
+    },
+    "subject": {
+      "type": "string"
+    },
+    "start_date": {
+      "type": "string",
+      "format": "date"
+    },
+    "end_date": {
+      "type": "string",
+      "format": "date"
+    },
+    "total_value": {
+      "type": "number"
+    },
+    "status": {
+      "type": "string",
+      "enum": [
+        "planning",
+        "active",
+        "suspended",
+        "closed"
+      ],
+      "default": "active"
+    },
+    "transparency_required": {
+      "type": "boolean",
+      "default": true
+    },
+    "tcehub_required": {
+      "type": "boolean",
+      "default": true
+    },
+    "sgh_required": {
+      "type": "boolean",
+      "default": false
+    },
+    "retention_until": {
+      "type": "string",
+      "format": "date"
+    },
+    "responsible_user_id": {
+      "type": "string"
+    },
+    "notes": {
+      "type": "string"
+    }
+  },
+  "required": [
+    "organization_id",
+    "legal_regime",
+    "instrument_type",
+    "instrument_number",
+    "subject",
+    "start_date",
+    "end_date",
+    "status"
+  ],
+  "rls": {
+    "read": {
+      "$or": [
+        {
+          "data.organization_id": "{{user.data.organization_id}}"
+        },
+        {
+          "user_condition": {
+            "role": "admin"
+          }
+        }
+      ]
+    },
+    "create": {
+      "$or": [
+        {
+          "data.responsible_user_id": "{{user.id}}"
+        },
+        {
+          "user_condition": {
+            "role": "admin"
+          }
+        }
+      ]
+    },
+    "update": {
+      "$or": [
+        {
+          "data.responsible_user_id": "{{user.id}}"
+        },
+        {
+          "user_condition": {
+            "role": "admin"
+          }
+        }
+      ]
+    },
+    "delete": {
+      "user_condition": {
+        "role": "admin"
+      }
+    }
+  }
+}

@@ -1,0 +1,157 @@
+{
+  "name": "RegulationRequest",
+  "type": "object",
+  "properties": {
+    "organization_id": {
+      "type": "string"
+    },
+    "unit_id": {
+      "type": "string"
+    },
+    "patient_id": {
+      "type": "string"
+    },
+    "request_number": {
+      "type": "string"
+    },
+    "request_type": {
+      "type": "string",
+      "enum": [
+        "consultation",
+        "exam",
+        "procedure",
+        "admission",
+        "transfer",
+        "surgery",
+        "other"
+      ]
+    },
+    "specialty": {
+      "type": "string"
+    },
+    "procedure_code": {
+      "type": "string"
+    },
+    "priority": {
+      "type": "string",
+      "enum": [
+        "elective",
+        "priority",
+        "urgent",
+        "emergency"
+      ],
+      "default": "elective"
+    },
+    "clinical_summary": {
+      "type": "string"
+    },
+    "requested_by_user_id": {
+      "type": "string"
+    },
+    "requested_at": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "origin_unit_id": {
+      "type": "string"
+    },
+    "destination_unit_id": {
+      "type": "string"
+    },
+    "status": {
+      "type": "string",
+      "enum": [
+        "requested",
+        "triage",
+        "waiting",
+        "authorized",
+        "scheduled",
+        "attended",
+        "returned",
+        "cancelled"
+      ],
+      "default": "requested"
+    },
+    "authorization_number": {
+      "type": "string"
+    },
+    "scheduled_at": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "attended_at": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "return_reason": {
+      "type": "string"
+    },
+    "mira_status": {
+      "type": "string",
+      "enum": [
+        "pending",
+        "ready",
+        "sent",
+        "confirmed",
+        "failed"
+      ],
+      "default": "pending"
+    },
+    "rira_reference": {
+      "type": "string"
+    },
+    "external_system": {
+      "type": "string"
+    },
+    "external_id": {
+      "type": "string"
+    },
+    "last_sync_at": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "notes": {
+      "type": "string"
+    },
+    "appointment_id": {
+      "type": "string"
+    },
+    "visit_id": {
+      "type": "string"
+    }
+  },
+  "required": [
+    "organization_id",
+    "unit_id",
+    "patient_id",
+    "request_number",
+    "request_type",
+    "priority",
+    "requested_by_user_id",
+    "requested_at",
+    "status",
+    "mira_status"
+  ],
+  "rls": {
+    "read": {
+      "user_condition": {
+        "role": "admin"
+      }
+    },
+    "create": {
+      "user_condition": {
+        "role": "admin"
+      }
+    },
+    "update": {
+      "user_condition": {
+        "role": "admin"
+      }
+    },
+    "delete": {
+      "user_condition": {
+        "role": "admin"
+      }
+    }
+  }
+}

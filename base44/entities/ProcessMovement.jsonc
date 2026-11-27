@@ -1,0 +1,122 @@
+{
+  "name": "ProcessMovement",
+  "type": "object",
+  "properties": {
+    "organization_id": {
+      "type": "string"
+    },
+    "unit_id": {
+      "type": "string"
+    },
+    "process_id": {
+      "type": "string"
+    },
+    "movement_type": {
+      "type": "string",
+      "enum": [
+        "created",
+        "forwarded",
+        "coordinator_approved",
+        "coordinator_rejected",
+        "coordinator_returned",
+        "approved",
+        "rejected",
+        "returned",
+        "corrected",
+        "stage_changed",
+        "comment",
+        "document_added",
+        "updated"
+      ]
+    },
+    "from_stage": {
+      "type": "string"
+    },
+    "to_stage": {
+      "type": "string"
+    },
+    "from_department_id": {
+      "type": "string"
+    },
+    "to_department_id": {
+      "type": "string"
+    },
+    "user_id": {
+      "type": "string"
+    },
+    "user_name": {
+      "type": "string"
+    },
+    "user_email": {
+      "type": "string"
+    },
+    "department_id": {
+      "type": "string"
+    },
+    "note": {
+      "type": "string"
+    },
+    "occurred_at": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "signature_id": {
+      "type": "string"
+    },
+    "snapshot": {
+      "type": "object"
+    }
+  },
+  "required": [
+    "organization_id",
+    "unit_id",
+    "process_id",
+    "movement_type",
+    "user_id",
+    "user_name",
+    "occurred_at"
+  ],
+  "rls": {
+    "read": {
+      "$or": [
+        {
+          "data.organization_id": "{{user.data.organization_id}}"
+        },
+        {
+          "user_condition": {
+            "role": "admin"
+          }
+        }
+      ]
+    },
+    "create": {
+      "$and": [
+        {
+          "data.user_id": "{{user.id}}"
+        },
+        {
+          "$or": [
+            {
+              "data.organization_id": "{{user.data.organization_id}}"
+            },
+            {
+              "user_condition": {
+                "role": "admin"
+              }
+            }
+          ]
+        }
+      ]
+    },
+    "update": {
+      "user_condition": {
+        "role": "admin"
+      }
+    },
+    "delete": {
+      "user_condition": {
+        "role": "admin"
+      }
+    }
+  }
+}

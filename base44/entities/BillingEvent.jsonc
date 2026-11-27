@@ -1,0 +1,269 @@
+{
+  "name": "BillingEvent",
+  "type": "object",
+  "properties": {
+    "organization_id": {
+      "type": "string"
+    },
+    "unit_id": {
+      "type": "string"
+    },
+    "patient_id": {
+      "type": "string"
+    },
+    "visit_id": {
+      "type": "string"
+    },
+    "clinical_record_id": {
+      "type": "string"
+    },
+    "regulation_request_id": {
+      "type": "string"
+    },
+    "regulation_source_system": {
+      "type": "string"
+    },
+    "regulation_external_id": {
+      "type": "string"
+    },
+    "procedure_catalog_id": {
+      "type": "string"
+    },
+    "coding_system": {
+      "type": "string",
+      "enum": [
+        "SIGTAP",
+        "TUSS",
+        "internal"
+      ]
+    },
+    "procedure_code": {
+      "type": "string"
+    },
+    "procedure_name": {
+      "type": "string"
+    },
+    "performed_at": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "performed_by_user_id": {
+      "type": "string"
+    },
+    "quantity": {
+      "type": "number",
+      "default": 1
+    },
+    "unit_value": {
+      "type": "number"
+    },
+    "total_value": {
+      "type": "number"
+    },
+    "payer_type": {
+      "type": "string",
+      "enum": [
+        "SUS",
+        "private_insurance",
+        "self_pay",
+        "other"
+      ]
+    },
+    "authorization_number": {
+      "type": "string"
+    },
+    "care_authorization_id": {
+      "type": "string"
+    },
+    "cnes": {
+      "type": "string"
+    },
+    "cbo": {
+      "type": "string"
+    },
+    "competence": {
+      "type": "string",
+      "description": "Compet\u00eancia de apresenta\u00e7\u00e3o/processamento; n\u00e3o confundir com m\u00eas de execu\u00e7\u00e3o."
+    },
+    "reference_competence": {
+      "type": "string",
+      "description": "Compet\u00eancia exata do cat\u00e1logo consultado; no piloto BPA corresponde ao m\u00eas de atendimento."
+    },
+    "professional_cns": {
+      "type": "string",
+      "description": "CNS informado do executante; n\u00e3o constitui valida\u00e7\u00e3o de v\u00ednculo profissional no CNES."
+    },
+    "billing_type": {
+      "type": "string",
+      "enum": [
+        "BPA_C",
+        "BPA_I",
+        "APAC",
+        "AIH",
+        "TISS",
+        "other"
+      ]
+    },
+    "status": {
+      "type": "string",
+      "enum": [
+        "captured",
+        "validation",
+        "ready",
+        "submitted",
+        "accepted",
+        "rejected",
+        "glosa",
+        "reprocessed",
+        "closed"
+      ],
+      "default": "captured"
+    },
+    "validation_errors": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "batch_id": {
+      "type": "string"
+    },
+    "created_at": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "created_by_id": {
+      "type": "string"
+    },
+    "professional_id": {
+      "type": "string"
+    },
+    "professional_engagement_id": {
+      "type": "string"
+    },
+    "professional_name": {
+      "type": "string"
+    },
+    "supplier_id": {
+      "type": "string"
+    },
+    "supplier_name": {
+      "type": "string"
+    },
+    "provider_contract_id": {
+      "type": "string"
+    },
+    "specialty_id": {
+      "type": "string"
+    },
+    "specialty_name": {
+      "type": "string"
+    },
+    "requesting_professional_id": {
+      "type": "string"
+    },
+    "requesting_engagement_id": {
+      "type": "string"
+    },
+    "professional_snapshot": {
+      "type": "object",
+      "description": "C\u00f3pia dos dados cadastrais do v\u00ednculo na captura. N\u00e3o \u00e9 assinatura cl\u00ednica nem confirma\u00e7\u00e3o CNES."
+    },
+    "requesting_professional_snapshot": {
+      "type": "object",
+      "description": "C\u00f3pia dos dados cadastrais do v\u00ednculo na captura. N\u00e3o \u00e9 assinatura cl\u00ednica nem confirma\u00e7\u00e3o CNES."
+    },
+    "reference_unit_value": {
+      "type": "number",
+      "description": "Valor unit\u00e1rio da refer\u00eancia do pagador/SUS. Mantido separado do valor contratual da PJ."
+    },
+    "reference_total_value": {
+      "type": "number",
+      "description": "Valor total da refer\u00eancia do pagador/SUS."
+    },
+    "contract_service_rate_id": {
+      "type": "string"
+    },
+    "contract_service_code": {
+      "type": "string"
+    },
+    "contract_service_name": {
+      "type": "string"
+    },
+    "contract_billing_unit": {
+      "type": "string"
+    },
+    "contract_unit_value": {
+      "type": "number"
+    },
+    "contract_total_value": {
+      "type": "number"
+    },
+    "contract_rate_source_instrument": {
+      "type": "string"
+    },
+    "contract_pricing_status": {
+      "type": "string",
+      "enum": [
+        "resolved",
+        "missing_contract",
+        "missing_rate",
+        "not_applicable"
+      ],
+      "default": "missing_rate"
+    },
+    "contract_reconciliation_id": {
+      "type": "string"
+    },
+    "finance_payment_id": {
+      "type": "string"
+    },
+    "contract_finance_status": {
+      "type": "string",
+      "enum": [
+        "pending_billing",
+        "ready_for_finance",
+        "sent_to_finance",
+        "paid",
+        "cancelled"
+      ],
+      "default": "pending_billing"
+    }
+  },
+  "required": [
+    "organization_id",
+    "unit_id",
+    "patient_id",
+    "visit_id",
+    "procedure_code",
+    "procedure_name",
+    "performed_at",
+    "quantity",
+    "payer_type",
+    "status",
+    "created_at",
+    "created_by_id"
+  ],
+  "rls": {
+    "read": {
+      "user_condition": {
+        "role": "admin"
+      }
+    },
+    "create": {
+      "user_condition": {
+        "role": "admin"
+      }
+    },
+    "update": {
+      "user_condition": {
+        "role": "admin"
+      }
+    },
+    "delete": {
+      "user_condition": {
+        "role": "admin"
+      }
+    }
+  }
+}

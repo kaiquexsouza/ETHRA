@@ -1,0 +1,91 @@
+{
+  "name": "CnesEstablishmentReference",
+  "type": "object",
+  "properties": {
+    "organization_id": {
+      "type": "string"
+    },
+    "competence": {
+      "type": "string"
+    },
+    "cnes": {
+      "type": "string"
+    },
+    "establishment_name": {
+      "type": "string"
+    },
+    "municipality": {
+      "type": "string"
+    },
+    "state": {
+      "type": "string"
+    },
+    "municipality_ibge": {
+      "type": "string"
+    },
+    "status": {
+      "type": "string",
+      "enum": [
+        "active",
+        "inactive",
+        "unknown"
+      ],
+      "default": "active"
+    },
+    "service_codes": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "cbo_codes": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "source_system_id": {
+      "type": "string"
+    },
+    "source_version_id": {
+      "type": "string"
+    },
+    "created_at": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "updated_at": {
+      "type": "string",
+      "format": "date-time"
+    }
+  },
+  "required": [
+    "organization_id",
+    "competence",
+    "cnes",
+    "establishment_name",
+    "status"
+  ],
+  "rls": {
+    "read": {
+      "user_condition": {
+        "role": "admin"
+      }
+    },
+    "create": {
+      "user_condition": {
+        "role": "admin"
+      }
+    },
+    "update": {
+      "user_condition": {
+        "role": "admin"
+      }
+    },
+    "delete": {
+      "user_condition": {
+        "role": "admin"
+      }
+    }
+  }
+}

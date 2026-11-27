@@ -1,0 +1,207 @@
+{
+  "name": "ClinicalRecord",
+  "type": "object",
+  "properties": {
+    "organization_id": {
+      "type": "string"
+    },
+    "unit_id": {
+      "type": "string"
+    },
+    "patient_id": {
+      "type": "string"
+    },
+    "visit_id": {
+      "type": "string"
+    },
+    "record_type": {
+      "type": "string",
+      "enum": [
+        "initial_assessment",
+        "triage",
+        "medical_note",
+        "nursing_note",
+        "nursing_assessment",
+        "nursing_diagnosis",
+        "nursing_plan",
+        "nursing_implementation",
+        "nursing_evolution",
+        "nursing_annotation",
+        "allied_health_note",
+        "diagnosis",
+        "allergy",
+        "vital_signs",
+        "procedure",
+        "prescription",
+        "medication_administration",
+        "order",
+        "result",
+        "discharge",
+        "addendum",
+        "other"
+      ]
+    },
+    "content": {
+      "type": "object"
+    },
+    "author_user_id": {
+      "type": "string"
+    },
+    "author_name": {
+      "type": "string"
+    },
+    "professional_id": {
+      "type": "string"
+    },
+    "professional_engagement_id": {
+      "type": "string"
+    },
+    "supplier_id": {
+      "type": "string"
+    },
+    "provider_contract_id": {
+      "type": "string"
+    },
+    "specialty_id": {
+      "type": "string"
+    },
+    "cbo": {
+      "type": "string"
+    },
+    "professional_snapshot": {
+      "type": "object"
+    },
+    "regulation_request_id": {
+      "type": "string"
+    },
+    "authored_at": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "event_occurred_at": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "recorded_at": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "is_retroactive": {
+      "type": "boolean",
+      "default": false
+    },
+    "retroactive_reason": {
+      "type": "string"
+    },
+    "signed_at": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "draft_saved_at": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "updated_at": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "version": {
+      "type": "integer",
+      "default": 1
+    },
+    "signature_id": {
+      "type": "string"
+    },
+    "payload_hash": {
+      "type": "string"
+    },
+    "supersedes_record_id": {
+      "type": "string"
+    },
+    "amends_record_id": {
+      "type": "string"
+    },
+    "status": {
+      "type": "string",
+      "enum": [
+        "draft",
+        "signed",
+        "amended",
+        "entered_in_error",
+        "cancelled"
+      ],
+      "default": "signed"
+    },
+    "entered_in_error_at": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "entered_in_error_reason": {
+      "type": "string"
+    },
+    "inactivation_signature_id": {
+      "type": "string"
+    },
+    "legal_hold": {
+      "type": "boolean",
+      "default": false
+    },
+    "legal_hold_reason": {
+      "type": "string"
+    },
+    "retention_until": {
+      "type": "string",
+      "format": "date"
+    },
+    "fhir_resource_type": {
+      "type": "string"
+    },
+    "fhir_resource_id": {
+      "type": "string"
+    }
+  },
+  "required": [
+    "organization_id",
+    "unit_id",
+    "patient_id",
+    "visit_id",
+    "record_type",
+    "content",
+    "author_user_id",
+    "author_name",
+    "authored_at",
+    "status"
+  ],
+  "rls": {
+    "read": {
+      "user_condition": {
+        "role": "admin"
+      }
+    },
+    "create": {
+      "user_condition": {
+        "role": "admin"
+      }
+    },
+    "update": {
+      "$and": [
+        {
+          "id": "{{user.id}}"
+        },
+        {
+          "data.author_user_id": "{{user.id}}"
+        }
+      ]
+    },
+    "delete": {
+      "$and": [
+        {
+          "id": "{{user.id}}"
+        },
+        {
+          "data.author_user_id": "{{user.id}}"
+        }
+      ]
+    }
+  }
+}

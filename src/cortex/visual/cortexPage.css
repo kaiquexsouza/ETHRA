@@ -1,0 +1,425 @@
+.cortex-command-center {
+  --cortex-line: rgba(114, 188, 207, 0.17);
+  --cortex-muted: #688896;
+  --cortex-mint: #75e2c8;
+  position: relative;
+  min-height: min(820px, calc(100vh - 112px));
+  overflow: hidden;
+  border: 1px solid rgba(93, 157, 181, 0.16);
+  border-radius: 18px;
+  color: #d9edf0;
+  background:
+    radial-gradient(circle at 50% 42%, rgba(22, 102, 117, 0.18), transparent 34%),
+    radial-gradient(circle at 66% 27%, rgba(67, 173, 149, 0.07), transparent 24%),
+    linear-gradient(145deg, #06101a 0%, #071522 50%, #07111c 100%);
+  box-shadow: 0 24px 70px rgba(4, 13, 22, 0.24);
+  isolation: isolate;
+}
+.cortex-command-center::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  opacity: 0.28;
+  background-image:
+    linear-gradient(rgba(104, 178, 197, 0.035) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(104, 178, 197, 0.035) 1px, transparent 1px);
+  background-size: 42px 42px;
+  mask-image: linear-gradient(to bottom, black 0%, transparent 78%);
+}
+.cortex-command-center .neural-stage {
+  position: absolute;
+  z-index: 2;
+  left: 190px;
+  right: 330px;
+  top: 86px;
+  bottom: 218px;
+  min-height: 260px;
+}
+.cortex-command-center .cortex-canvas {
+  position: absolute;
+  inset: 38px 0 68px;
+  overflow: hidden;
+  border-radius: 8px;
+}
+.cortex-command-center .cortex-canvas canvas {
+  width: 100%;
+  height: 100%;
+  display: block;
+  cursor: grab;
+  touch-action: none;
+  outline-offset: -3px;
+}
+.cortex-command-center .cortex-canvas canvas:active {
+  cursor: grabbing;
+}
+
+.cortex-command-center .neural-stage-heading {
+  position: absolute;
+  z-index: 3;
+  top: 0;
+  left: 16px;
+  right: 16px;
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 12px;
+  pointer-events: none;
+}
+.cortex-command-center .neural-kicker {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  color: #6794a4;
+  font:
+    8px ui-monospace,
+    SFMono-Regular,
+    Menlo,
+    monospace;
+  letter-spacing: 0.17em;
+}
+.cortex-command-center .neural-kicker span {
+  display: inline-block;
+  width: 18px;
+  height: 1px;
+  background: linear-gradient(90deg, #69b84d, #189bd2);
+}
+.cortex-command-center .neural-stage-heading h2 {
+  margin: 6px 0 0;
+  color: #b8d5dc;
+  font-size: 14px;
+  font-weight: 400;
+  letter-spacing: -0.02em;
+}
+.cortex-command-center .neural-lab-tag {
+  padding: 6px 8px;
+  border: 1px solid rgba(92, 163, 190, 0.15);
+  border-radius: 4px;
+  color: #6b8d9d;
+  font:
+    8px ui-monospace,
+    SFMono-Regular,
+    Menlo,
+    monospace;
+  letter-spacing: 0.09em;
+}
+.cortex-command-center .neural-stage-grid {
+  position: absolute;
+  inset: 65px 8% 90px;
+  pointer-events: none;
+  opacity: 0.22;
+  background: radial-gradient(ellipse, rgba(67, 154, 182, 0.14), transparent 65%);
+}
+.cortex-command-center .neural-stage-corners {
+  position: absolute;
+  inset: 48px 0 65px;
+  pointer-events: none;
+  opacity: 0.7;
+}
+.cortex-command-center .neural-stage-corners i {
+  position: absolute;
+  width: 17px;
+  height: 17px;
+  border-color: rgba(80, 159, 187, 0.45);
+  border-style: solid;
+}
+.cortex-command-center .neural-stage-corners i:nth-child(1) {
+  top: 0;
+  left: 0;
+  border-width: 1px 0 0 1px;
+}
+.cortex-command-center .neural-stage-corners i:nth-child(2) {
+  top: 0;
+  right: 0;
+  border-width: 1px 1px 0 0;
+}
+.cortex-command-center .neural-stage-corners i:nth-child(3) {
+  bottom: 0;
+  left: 0;
+  border-width: 0 0 1px 1px;
+}
+.cortex-command-center .neural-stage-corners i:nth-child(4) {
+  bottom: 0;
+  right: 0;
+  border-width: 0 1px 1px 0;
+}
+
+.cortex-command-center .neural-tooltip {
+  position: absolute;
+  z-index: 4;
+  transform: translate(-50%, -100%);
+  padding: 7px 10px;
+  border: 1px solid color-mix(in srgb, var(--domain-color) 45%, transparent);
+  border-radius: 5px;
+  color: #e6fffc;
+  background: rgba(4, 16, 25, 0.94);
+  box-shadow: 0 0 22px color-mix(in srgb, var(--domain-color) 9%, transparent);
+  font:
+    10px ui-monospace,
+    SFMono-Regular,
+    Menlo,
+    monospace;
+  letter-spacing: 0.03em;
+  pointer-events: none;
+  white-space: nowrap;
+}
+.cortex-command-center .neural-scene-caption {
+  position: absolute;
+  bottom: 88px;
+  left: 20px;
+  right: 20px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 7px;
+  color: #7fabbc;
+  font:
+    9px ui-monospace,
+    SFMono-Regular,
+    Menlo,
+    monospace;
+  pointer-events: none;
+  text-align: center;
+}
+.cortex-command-center .neural-tools {
+  position: absolute;
+  z-index: 5;
+  bottom: 32px;
+  left: 50%;
+  transform: translateX(-50%);
+  display: flex;
+  align-items: center;
+  gap: 3px;
+  width: max-content;
+  max-width: 96%;
+  padding: 5px;
+  border: 1px solid rgba(103, 177, 193, 0.2);
+  border-radius: 10px;
+  background: rgba(8, 21, 33, 0.91);
+  box-shadow: 0 5px 28px rgba(0, 0, 0, 0.25);
+  backdrop-filter: blur(14px);
+}
+.cortex-command-center .neural-tools button {
+  display: inline-flex;
+  min-width: 30px;
+  height: 32px;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+  padding: 0 7px;
+  border: 1px solid transparent;
+  border-radius: 5px;
+  color: #8eacb9;
+  background: transparent;
+  font-size: 10px;
+}
+.cortex-command-center .neural-tools button:hover {
+  color: #d3f5f6;
+  background: rgba(52, 112, 131, 0.2);
+}
+.cortex-command-center .neural-tools button[aria-pressed='true'] {
+  color: #a6efd9;
+  border-color: rgba(106, 213, 183, 0.11);
+  background: rgba(64, 137, 123, 0.14);
+}
+.cortex-command-center .neural-view-switch {
+  display: flex;
+  gap: 3px;
+}
+.cortex-command-center .neural-tool-divider {
+  width: 1px;
+  height: 18px;
+  margin: 0 4px;
+  background: var(--cortex-line);
+}
+.cortex-command-center .neural-scene-footer {
+  position: absolute;
+  bottom: 0;
+  left: 12px;
+  right: 12px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+  color: #658794;
+  font:
+    8px ui-monospace,
+    SFMono-Regular,
+    Menlo,
+    monospace;
+}
+.cortex-command-center .neural-scene-footer select {
+  max-width: 160px;
+  padding: 4px 5px;
+  border: 1px solid var(--cortex-line);
+  border-radius: 4px;
+  color: #8eb3bd;
+  background: #07131f;
+  font-size: 9px;
+}
+.cortex-command-center .neural-fallback {
+  position: absolute;
+  inset: 65px 12px 100px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-direction: column;
+  gap: 15px;
+  padding: 20px;
+  color: #94c6d5;
+  text-align: center;
+  background: radial-gradient(ellipse, rgba(23, 67, 82, 0.22), transparent 70%);
+}
+.cortex-command-center .neural-fallback strong {
+  max-width: 360px;
+  font-size: 15px;
+  font-weight: 500;
+}
+.cortex-command-center .neural-fallback p {
+  max-width: 340px;
+  margin: 0;
+  color: #688896;
+  font-size: 12px;
+  line-height: 1.65;
+}
+.cortex-command-center .neural-fallback button {
+  padding: 10px 12px;
+  border: 1px solid var(--cortex-line);
+  border-radius: 6px;
+  color: #b3eadc;
+  background: rgba(53, 114, 122, 0.2);
+  font-size: 12px;
+}
+.cortex-command-center .neural-scene-footer small {
+  font: inherit;
+  opacity: 0.8;
+}
+
+.cortex-domain-rail {
+  position: absolute;
+  z-index: 8;
+  top: 98px;
+  left: 20px;
+  bottom: 222px;
+  width: 154px;
+  overflow: auto;
+}
+.cortex-trace-rail {
+  position: absolute;
+  z-index: 8;
+  top: 98px;
+  right: 20px;
+  bottom: 222px;
+  width: 292px;
+  overflow: hidden;
+}
+.cortex-answer-dock {
+  position: absolute;
+  z-index: 9;
+  left: 20px;
+  right: 20px;
+  bottom: 18px;
+  height: 188px;
+}
+.cortex-command-topbar {
+  position: absolute;
+  z-index: 10;
+  top: 18px;
+  left: 20px;
+  right: 20px;
+  height: 58px;
+}
+.cortex-glass {
+  border: 1px solid rgba(102, 173, 192, 0.16);
+  border-radius: 12px;
+  background: linear-gradient(155deg, rgba(13, 31, 45, 0.86), rgba(5, 16, 27, 0.9));
+  box-shadow: 0 16px 50px rgba(0, 0, 0, 0.18);
+  backdrop-filter: blur(18px);
+}
+.cortex-command-center .cxa-answer {
+  --cxa-ink: #d8ebee;
+}
+.cortex-command-center .cxa-answer-card {
+  border-color: rgba(102, 173, 192, 0.16);
+  background: rgba(7, 20, 31, 0.78);
+}
+.cortex-command-center .cxa-answer-title,
+.cortex-command-center .cxa-fact-copy,
+.cortex-command-center .cxa-table td,
+.cortex-command-center .cxa-table th {
+  color: #d8ebee;
+}
+.cortex-command-center .cxa-answer-meta,
+.cortex-command-center .cxa-source,
+.cortex-command-center .cxa-limitation {
+  color: #7897a4;
+}
+.cortex-command-center .cxa-table th,
+.cortex-command-center .cxa-table td {
+  border-color: rgba(102, 173, 192, 0.11);
+}
+.cortex-command-center .cxa-action {
+  border-color: rgba(102, 173, 192, 0.17);
+  color: #a8d8de;
+  background: rgba(40, 89, 104, 0.12);
+}
+
+@media (max-width: 1180px) {
+  .cortex-command-center .neural-stage {
+    left: 20px;
+    right: 320px;
+  }
+  .cortex-domain-rail {
+    display: none;
+  }
+}
+@media (max-width: 900px) {
+  .cortex-command-center {
+    min-height: 940px;
+  }
+  .cortex-command-center .neural-stage {
+    left: 18px;
+    right: 18px;
+    top: 86px;
+    bottom: 454px;
+  }
+  .cortex-trace-rail {
+    left: 18px;
+    right: 18px;
+    top: auto;
+    bottom: 224px;
+    width: auto;
+    height: 205px;
+  }
+  .cortex-answer-dock {
+    height: 192px;
+  }
+}
+@media (max-width: 620px) {
+  .cortex-command-center {
+    min-height: 990px;
+    border-radius: 12px;
+  }
+  .cortex-command-center .neural-stage {
+    bottom: 500px;
+  }
+  .cortex-command-center .neural-tools .neural-view-switch {
+    display: none;
+  }
+  .cortex-command-center .neural-secondary-tool {
+    display: none !important;
+  }
+  .cortex-command-topbar {
+    height: 68px;
+  }
+  .cortex-trace-rail {
+    bottom: 238px;
+    height: 238px;
+  }
+  .cortex-answer-dock {
+    bottom: 12px;
+    left: 12px;
+    right: 12px;
+    height: 212px;
+  }
+}

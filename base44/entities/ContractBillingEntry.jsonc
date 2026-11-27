@@ -1,0 +1,132 @@
+{
+  "name": "ContractBillingEntry",
+  "type": "object",
+  "properties": {
+    "organization_id": {
+      "type": "string"
+    },
+    "unit_id": {
+      "type": "string"
+    },
+    "contract_id": {
+      "type": "string"
+    },
+    "supplier_id": {
+      "type": "string"
+    },
+    "supplier_name": {
+      "type": "string"
+    },
+    "competence": {
+      "type": "string"
+    },
+    "service_rate_id": {
+      "type": "string"
+    },
+    "service_code": {
+      "type": "string"
+    },
+    "service_name": {
+      "type": "string"
+    },
+    "billing_unit": {
+      "type": "string"
+    },
+    "rate_kind": {
+      "type": "string"
+    },
+    "quantity": {
+      "type": "number"
+    },
+    "unit_value": {
+      "type": "number"
+    },
+    "total_value": {
+      "type": "number"
+    },
+    "source_instrument": {
+      "type": "string"
+    },
+    "performed_on": {
+      "type": "string",
+      "format": "date"
+    },
+    "professional_id": {
+      "type": "string"
+    },
+    "professional_name": {
+      "type": "string"
+    },
+    "professional_engagement_id": {
+      "type": "string"
+    },
+    "notes": {
+      "type": "string"
+    },
+    "status": {
+      "type": "string",
+      "enum": [
+        "ready",
+        "sent_to_finance",
+        "paid",
+        "cancelled"
+      ],
+      "default": "ready"
+    },
+    "reconciliation_id": {
+      "type": "string"
+    },
+    "finance_payment_id": {
+      "type": "string"
+    },
+    "created_at": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "created_by_id": {
+      "type": "string"
+    },
+    "created_by_name": {
+      "type": "string"
+    }
+  },
+  "required": [
+    "organization_id",
+    "unit_id",
+    "contract_id",
+    "supplier_id",
+    "supplier_name",
+    "competence",
+    "service_rate_id",
+    "service_name",
+    "billing_unit",
+    "quantity",
+    "unit_value",
+    "total_value",
+    "status",
+    "created_at",
+    "created_by_id"
+  ],
+  "rls": {
+    "read": {
+      "user_condition": {
+        "role": "admin"
+      }
+    },
+    "create": {
+      "user_condition": {
+        "role": "admin"
+      }
+    },
+    "update": {
+      "user_condition": {
+        "role": "admin"
+      }
+    },
+    "delete": {
+      "user_condition": {
+        "role": "admin"
+      }
+    }
+  }
+}

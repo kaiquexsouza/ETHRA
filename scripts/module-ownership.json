@@ -1,0 +1,29 @@
+{
+  "administration": ["sessionGateway", "presentationCleanupGateway"],
+  "processes": ["secureProcessAction", "processInboxGateway", "secureAudit", "workTasksGateway"],
+  "purchases": ["purchaseFinanceGateway"],
+  "suppliers": ["cnpjLookup", "supplierComplianceGateway"],
+  "contracts": [
+    "contractDocumentGateway",
+    "contractFinanceGateway",
+    "contractFormalizationGateway",
+    "contractLifecycleGateway"
+  ],
+  "inventory": [
+    "inventoryGateway",
+    "inventoryCountGateway",
+    "inventoryRequestGateway",
+    "inventoryPlanningGateway",
+    "inventoryWorkspaceGateway",
+    "assetMaintenanceGateway"
+  ],
+  "governance": ["transparencyGateway"],
+  "finance": ["financialCoreGateway"],
+  "privacy": ["privacyGateway"],
+  "integrations": [],
+  "clinical": ["clinicalGateway", "careOperationsGateway"],
+  "regulation": ["regulationGateway"],
+  "billing": ["billingGateway", "susBillingGateway"],
+  "queues": ["queueGateway"],
+  "cortex": ["cortexGateway"]
+}

@@ -1,0 +1,184 @@
+{
+  "name": "SecurityIncident",
+  "type": "object",
+  "properties": {
+    "organization_id": {
+      "type": "string"
+    },
+    "unit_id": {
+      "type": "string"
+    },
+    "incident_number": {
+      "type": "string"
+    },
+    "title": {
+      "type": "string"
+    },
+    "description": {
+      "type": "string"
+    },
+    "detected_at": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "reported_at": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "contains_personal_data": {
+      "type": "boolean",
+      "default": false
+    },
+    "contains_sensitive_data": {
+      "type": "boolean",
+      "default": false
+    },
+    "affected_subjects_estimate": {
+      "type": "integer"
+    },
+    "risk_level": {
+      "type": "string",
+      "enum": [
+        "low",
+        "medium",
+        "high",
+        "critical"
+      ],
+      "default": "medium"
+    },
+    "anpd_notification_required": {
+      "type": "boolean",
+      "default": false
+    },
+    "anpd_due_at": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "anpd_notified_at": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "data_subject_notification_required": {
+      "type": "boolean",
+      "default": false
+    },
+    "data_subjects_notified_at": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "containment_actions": {
+      "type": "string"
+    },
+    "root_cause": {
+      "type": "string"
+    },
+    "corrective_actions": {
+      "type": "string"
+    },
+    "notification_deadline_basis": {
+      "type": "string"
+    },
+    "record_retention_until": {
+      "type": "string",
+      "format": "date"
+    },
+    "responsible_user_id": {
+      "type": "string"
+    },
+    "created_by_id": {
+      "type": "string"
+    },
+    "status": {
+      "type": "string",
+      "enum": [
+        "open",
+        "contained",
+        "investigation",
+        "notification",
+        "remediation",
+        "closed"
+      ],
+      "default": "open"
+    },
+    "closed_at": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "contained_at": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "assessed_at": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "assessment_rationale": {
+      "type": "string"
+    },
+    "anpd_protocol": {
+      "type": "string"
+    },
+    "data_subject_notification_method": {
+      "type": "string"
+    },
+    "notification_late_justification": {
+      "type": "string"
+    }
+  },
+  "required": [
+    "organization_id",
+    "incident_number",
+    "title",
+    "detected_at",
+    "risk_level",
+    "responsible_user_id",
+    "created_by_id",
+    "status"
+  ],
+  "rls": {
+    "read": {
+      "$or": [
+        {
+          "data.responsible_user_id": "{{user.id}}"
+        },
+        {
+          "data.created_by_id": "{{user.id}}"
+        },
+        {
+          "user_condition": {
+            "role": "admin"
+          }
+        }
+      ]
+    },
+    "create": {
+      "$or": [
+        {
+          "data.created_by_id": "{{user.id}}"
+        },
+        {
+          "user_condition": {
+            "role": "admin"
+          }
+        }
+      ]
+    },
+    "update": {
+      "$or": [
+        {
+          "data.responsible_user_id": "{{user.id}}"
+        },
+        {
+          "user_condition": {
+            "role": "admin"
+          }
+        }
+      ]
+    },
+    "delete": {
+      "user_condition": {
+        "role": "admin"
+      }
+    }
+  }
+}

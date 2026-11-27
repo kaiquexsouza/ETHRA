@@ -1,0 +1,272 @@
+{
+  "name": "Process",
+  "type": "object",
+  "properties": {
+    "organization_id": {
+      "type": "string"
+    },
+    "unit_id": {
+      "type": "string"
+    },
+    "process_type": {
+      "type": "string",
+      "enum": [
+        "purchase",
+        "contracting"
+      ]
+    },
+    "year": {
+      "type": "integer"
+    },
+    "sequence": {
+      "type": "integer"
+    },
+    "protocol_number": {
+      "type": "string"
+    },
+    "requester_user_id": {
+      "type": "string"
+    },
+    "requester_name": {
+      "type": "string"
+    },
+    "requester_department_id": {
+      "type": "string"
+    },
+    "target_department_id": {
+      "type": "string"
+    },
+    "target_department_name": {
+      "type": "string"
+    },
+    "coordinator_user_id": {
+      "type": "string"
+    },
+    "coordinator_name": {
+      "type": "string"
+    },
+    "coordinator_approval_status": {
+      "type": "string",
+      "enum": [
+        "pending",
+        "approved",
+        "rejected",
+        "returned"
+      ],
+      "default": "pending"
+    },
+    "coordinator_approved_by_user_id": {
+      "type": "string"
+    },
+    "coordinator_approved_by_name": {
+      "type": "string"
+    },
+    "coordinator_approved_at": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "subject": {
+      "type": "string"
+    },
+    "description": {
+      "type": "string"
+    },
+    "priority": {
+      "type": "string",
+      "enum": [
+        "normal",
+        "urgent"
+      ],
+      "default": "normal"
+    },
+    "status": {
+      "type": "string",
+      "enum": [
+        "pending_coordinator_approval",
+        "requested",
+        "in_review",
+        "approved",
+        "rejected",
+        "returned",
+        "in_progress",
+        "completed",
+        "cancelled"
+      ],
+      "default": "pending_coordinator_approval"
+    },
+    "current_stage": {
+      "type": "string",
+      "enum": [
+        "request",
+        "coordinator_approval",
+        "department_analysis",
+        "pricing",
+        "quotations",
+        "supplier_documents",
+        "purchase_completed",
+        "finance_processing",
+        "awaiting_delivery",
+        "receiving",
+        "awaiting_attestation",
+        "finance_payment",
+        "paid",
+        "market_research",
+        "contract_documents",
+        "draft",
+        "legal_review",
+        "legal_adjustment",
+        "formalization",
+        "signatures",
+        "active_contract",
+        "contract_monitoring",
+        "renewal",
+        "closed"
+      ],
+      "default": "coordinator_approval"
+    },
+    "current_department_id": {
+      "type": "string"
+    },
+    "current_responsible_user_id": {
+      "type": "string"
+    },
+    "participant_user_ids": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "participant_department_ids": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "partnership_id": {
+      "type": "string"
+    },
+    "work_plan_id": {
+      "type": "string"
+    },
+    "goal_id": {
+      "type": "string"
+    },
+    "funding_source_id": {
+      "type": "string"
+    },
+    "parliamentary_amendment_id": {
+      "type": "string"
+    },
+    "funding_destination_confirmed": {
+      "type": "boolean",
+      "default": false
+    },
+    "funding_destination_note": {
+      "type": "string"
+    },
+    "opened_at": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "last_movement_at": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "closed_at": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "returned_reason": {
+      "type": "string"
+    },
+    "rejection_reason": {
+      "type": "string"
+    },
+    "creation_command_id": {
+      "type": "string",
+      "description": "Chave de abertura idempotente; opcional para processos históricos."
+    }
+  },
+  "required": [
+    "organization_id",
+    "unit_id",
+    "process_type",
+    "year",
+    "sequence",
+    "protocol_number",
+    "requester_user_id",
+    "requester_name",
+    "requester_department_id",
+    "subject",
+    "description",
+    "priority",
+    "status",
+    "current_stage",
+    "opened_at",
+    "last_movement_at"
+  ],
+  "rls": {
+    "read": {
+      "$or": [
+        {
+          "data.requester_user_id": "{{user.id}}"
+        },
+        {
+          "data.coordinator_user_id": "{{user.id}}"
+        },
+        {
+          "data.current_responsible_user_id": "{{user.id}}"
+        },
+        {
+          "data.participant_user_ids": "{{user.id}}"
+        },
+        {
+          "data.requester_department_id": "{{user.data.department_id}}"
+        },
+        {
+          "data.target_department_id": "{{user.data.department_id}}"
+        },
+        {
+          "data.current_department_id": "{{user.data.department_id}}"
+        },
+        {
+          "data.participant_department_ids": "{{user.data.department_id}}"
+        },
+        {
+          "user_condition": {
+            "role": "admin"
+          }
+        }
+      ]
+    },
+    "create": {
+      "$and": [
+        {
+          "data.requester_user_id": "{{user.id}}"
+        },
+        {
+          "$or": [
+            {
+              "data.organization_id": "{{user.data.organization_id}}"
+            },
+            {
+              "user_condition": {
+                "role": "admin"
+              }
+            }
+          ]
+        }
+      ]
+    },
+    "update": {
+      "user_condition": {
+        "role": "admin"
+      }
+    },
+    "delete": {
+      "user_condition": {
+        "role": "admin"
+      }
+    }
+  }
+}

@@ -1,0 +1,240 @@
+{
+  "name": "ActionSignature",
+  "type": "object",
+  "properties": {
+    "organization_id": {
+      "type": "string"
+    },
+    "unit_id": {
+      "type": "string"
+    },
+    "entity_type": {
+      "type": "string",
+      "enum": [
+        "process",
+        "purchase",
+        "purchase_item",
+        "contract",
+        "financial",
+        "document",
+        "institutional_document",
+        "supplier",
+        "inventory_movement",
+        "inventory_transfer",
+        "inventory_request",
+        "inventory_count",
+        "inventory_location",
+        "inventory_product",
+        "inventory_product_group",
+        "inventory_product_subgroup",
+        "inventory_purchase_receipt",
+        "governance",
+        "privacy",
+        "clinical",
+        "regulation",
+        "billing",
+        "work_task",
+        "other"
+      ]
+    },
+    "entity_id": {
+      "type": "string"
+    },
+    "process_id": {
+      "type": "string"
+    },
+    "movement_id": {
+      "type": "string"
+    },
+    "action_type": {
+      "type": "string"
+    },
+    "action_label": {
+      "type": "string"
+    },
+    "user_id": {
+      "type": "string"
+    },
+    "user_name": {
+      "type": "string"
+    },
+    "user_email": {
+      "type": "string"
+    },
+    "department_id": {
+      "type": "string"
+    },
+    "access_profile_id": {
+      "type": "string"
+    },
+    "signed_at": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "signature_method": {
+      "type": "string",
+      "enum": [
+        "authenticated_session",
+        "icp_brasil_cades",
+        "icp_brasil_xades",
+        "icp_brasil_pades",
+        "icp_brasil_jades",
+        "simulated_certificate"
+      ],
+      "default": "authenticated_session"
+    },
+    "assurance_level": {
+      "type": "string",
+      "enum": [
+        "session",
+        "ngs1",
+        "ngs2",
+        "simulated"
+      ],
+      "default": "session"
+    },
+    "signature_standard": {
+      "type": "string"
+    },
+    "certificate_subject": {
+      "type": "string"
+    },
+    "certificate_issuer": {
+      "type": "string"
+    },
+    "certificate_serial": {
+      "type": "string"
+    },
+    "certificate_valid_from": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "certificate_valid_to": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "certificate_chain_status": {
+      "type": "string",
+      "enum": [
+        "not_checked",
+        "valid",
+        "invalid",
+        "indeterminate"
+      ],
+      "default": "not_checked"
+    },
+    "revocation_status": {
+      "type": "string",
+      "enum": [
+        "not_checked",
+        "good",
+        "revoked",
+        "unknown"
+      ],
+      "default": "not_checked"
+    },
+    "timestamp_status": {
+      "type": "string",
+      "enum": [
+        "not_checked",
+        "present",
+        "valid",
+        "invalid"
+      ],
+      "default": "not_checked"
+    },
+    "validation_status": {
+      "type": "string",
+      "enum": [
+        "not_applicable",
+        "pending",
+        "valid",
+        "invalid",
+        "indeterminate"
+      ],
+      "default": "not_applicable"
+    },
+    "external_signature_reference": {
+      "type": "string"
+    },
+    "paperless_eligible": {
+      "type": "boolean",
+      "default": false
+    },
+    "statement": {
+      "type": "string"
+    },
+    "payload_hash": {
+      "type": "string"
+    },
+    "snapshot": {
+      "type": "object"
+    }
+  },
+  "required": [
+    "organization_id",
+    "unit_id",
+    "entity_type",
+    "entity_id",
+    "action_type",
+    "action_label",
+    "user_id",
+    "user_name",
+    "signed_at",
+    "signature_method",
+    "statement"
+  ],
+  "rls": {
+    "read": {
+      "$or": [
+        {
+          "data.organization_id": "{{user.data.organization_id}}"
+        },
+        {
+          "user_condition": {
+            "role": "admin"
+          }
+        }
+      ]
+    },
+    "create": {
+      "$and": [
+        {
+          "data.user_id": "{{user.id}}"
+        },
+        {
+          "$or": [
+            {
+              "data.organization_id": "{{user.data.organization_id}}"
+            },
+            {
+              "user_condition": {
+                "role": "admin"
+              }
+            }
+          ]
+        }
+      ]
+    },
+    "update": {
+      "$and": [
+        {
+          "id": "{{user.id}}"
+        },
+        {
+          "data.user_id": "{{user.id}}"
+        }
+      ]
+    },
+    "delete": {
+      "$and": [
+        {
+          "id": "{{user.id}}"
+        },
+        {
+          "data.user_id": "{{user.id}}"
+        }
+      ]
+    }
+  }
+}

@@ -1,0 +1,144 @@
+{
+  "name": "QueueTicket",
+  "type": "object",
+  "properties": {
+    "organization_id": {
+      "type": "string"
+    },
+    "unit_id": {
+      "type": "string"
+    },
+    "queue_id": {
+      "type": "string"
+    },
+    "command_id": {
+      "type": "string"
+    },
+    "priority_id": {
+      "type": "string"
+    },
+    "ticket_code": {
+      "type": "string"
+    },
+    "daily_sequence": {
+      "type": "integer"
+    },
+    "attendance_reference": {
+      "type": "string"
+    },
+    "patient_id": {
+      "type": "string"
+    },
+    "appointment_id": {
+      "type": "string"
+    },
+    "visit_id": {
+      "type": "string"
+    },
+    "status": {
+      "type": "string",
+      "enum": [
+        "waiting",
+        "calling",
+        "in_service",
+        "completed",
+        "no_response",
+        "cancelled"
+      ],
+      "default": "waiting"
+    },
+    "service_point": {
+      "type": "string"
+    },
+    "issued_at": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "entered_queue_at": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "called_at": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "service_started_at": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "completed_at": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "reactivated_count": {
+      "type": "integer",
+      "default": 0
+    },
+    "issued_by_id": {
+      "type": "string"
+    },
+    "issued_by_name": {
+      "type": "string"
+    },
+    "last_action_by_id": {
+      "type": "string"
+    },
+    "last_action_by_name": {
+      "type": "string"
+    },
+    "notes": {
+      "type": "string"
+    }
+  },
+  "required": [
+    "organization_id",
+    "unit_id",
+    "queue_id",
+    "ticket_code",
+    "status",
+    "issued_at"
+  ],
+  "rls": {
+    "read": {
+      "$or": [
+        {
+          "data.organization_id": "{{user.data.organization_id}}"
+        },
+        {
+          "user_condition": {
+            "role": "admin"
+          }
+        }
+      ]
+    },
+    "create": {
+      "$or": [
+        {
+          "data.organization_id": "{{user.data.organization_id}}"
+        },
+        {
+          "user_condition": {
+            "role": "admin"
+          }
+        }
+      ]
+    },
+    "update": {
+      "$or": [
+        {
+          "data.organization_id": "{{user.data.organization_id}}"
+        },
+        {
+          "user_condition": {
+            "role": "admin"
+          }
+        }
+      ]
+    },
+    "delete": {
+      "user_condition": {
+        "role": "admin"
+      }
+    }
+  }
+}

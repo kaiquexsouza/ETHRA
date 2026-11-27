@@ -1,0 +1,125 @@
+{
+  "name": "QuotationMap",
+  "type": "object",
+  "properties": {
+    "organization_id": {
+      "type": "string"
+    },
+    "unit_id": {
+      "type": "string"
+    },
+    "process_id": {
+      "type": "string"
+    },
+    "map_number": {
+      "type": "string"
+    },
+    "criterion": {
+      "type": "string",
+      "enum": [
+        "lowest_global_price"
+      ],
+      "default": "lowest_global_price"
+    },
+    "quotation_ids": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "recommended_quotation_id": {
+      "type": "string"
+    },
+    "selected_quotation_id": {
+      "type": "string"
+    },
+    "selected_supplier_id": {
+      "type": "string"
+    },
+    "selected_supplier_name": {
+      "type": "string"
+    },
+    "selection_justification": {
+      "type": "string"
+    },
+    "generated_by_id": {
+      "type": "string"
+    },
+    "generated_by_name": {
+      "type": "string"
+    },
+    "generated_at": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "snapshot": {
+      "type": "object"
+    },
+    "status": {
+      "type": "string",
+      "enum": [
+        "generated",
+        "approved",
+        "superseded"
+      ],
+      "default": "generated"
+    }
+  },
+  "required": [
+    "organization_id",
+    "unit_id",
+    "process_id",
+    "map_number",
+    "criterion",
+    "quotation_ids",
+    "recommended_quotation_id",
+    "generated_by_id",
+    "generated_by_name",
+    "generated_at",
+    "snapshot",
+    "status"
+  ],
+  "rls": {
+    "read": {
+      "$or": [
+        {
+          "data.organization_id": "{{user.data.organization_id}}"
+        },
+        {
+          "user_condition": {
+            "role": "admin"
+          }
+        }
+      ]
+    },
+    "create": {
+      "$or": [
+        {
+          "data.organization_id": "{{user.data.organization_id}}"
+        },
+        {
+          "user_condition": {
+            "role": "admin"
+          }
+        }
+      ]
+    },
+    "update": {
+      "$or": [
+        {
+          "data.organization_id": "{{user.data.organization_id}}"
+        },
+        {
+          "user_condition": {
+            "role": "admin"
+          }
+        }
+      ]
+    },
+    "delete": {
+      "user_condition": {
+        "role": "admin"
+      }
+    }
+  }
+}

@@ -1,0 +1,437 @@
+.left-rail {
+  overflow-y: auto;
+  scrollbar-width: thin;
+  scrollbar-color: #1d3948 transparent;
+}
+.cortex-notice {
+  position: absolute;
+  z-index: 30;
+  top: 88px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: min(540px, calc(100% - 28px));
+  display: flex;
+  gap: 12px;
+  align-items: center;
+  padding: 12px 14px;
+  border: 1px solid #305e6a;
+  background: #0b2330;
+  border-radius: 8px;
+  color: #b7d8dc;
+  font-size: 12px;
+  line-height: 1.6;
+}
+.cortex-notice button {
+  flex-shrink: 0;
+  padding: 4px;
+  color: inherit;
+  border: 0;
+  background: transparent;
+}
+@media (max-height: 560px) {
+  body {
+    overflow-y: auto;
+  }
+  .cortex-shell {
+    height: 560px;
+    min-height: 560px;
+  }
+}
+@media (max-width: 1250px) {
+  .topbar {
+    padding: 0 20px;
+  }
+  .left-rail {
+    width: 138px;
+    left: 16px;
+    gap: 3px;
+  }
+  .domain-chip {
+    font-size: 10px;
+  }
+  .rail-label {
+    font-size: 8px;
+  }
+  .neural-stage {
+    left: 178px;
+    right: 315px;
+  }
+  .trace-panel,
+  .settings-panel,
+  .domain-inspector {
+    right: 16px;
+    width: 274px;
+  }
+  .neural-scene-footer small,
+  .neural-lab-tag {
+    display: none;
+  }
+  .neural-secondary-tool {
+    display: none !important;
+  }
+}
+@media (max-width: 1050px) {
+  .topbar-center {
+    display: none;
+  }
+  .topbar {
+    grid-template-columns: 1fr auto;
+  }
+  .trace-hidden .neural-stage,
+  .neural-stage {
+    right: 75px;
+  }
+  .trace-panel {
+    z-index: 14;
+  }
+  .domain-inspector {
+    top: 150px;
+    bottom: auto;
+  }
+  .has-response .domain-inspector {
+    bottom: auto;
+  }
+}
+@media (max-width: 760px) {
+  .cortex-shell {
+    min-height: 560px;
+  }
+  .topbar {
+    height: 65px;
+    padding: 0 13px;
+    gap: 8px;
+  }
+  .brand-mark {
+    width: 32px;
+    height: 36px;
+    flex-basis: 32px;
+    border: 0;
+    background: none;
+  }
+  .brand-mark svg {
+    width: 30px;
+  }
+  .brand-title {
+    font-size: 13px;
+    letter-spacing: 0.12em;
+  }
+  .brand-title span {
+    font-size: 11px;
+  }
+  .brand-subtitle {
+    display: none;
+  }
+  .top-actions {
+    gap: 4px;
+  }
+  .icon-btn {
+    height: 34px;
+    width: 34px;
+  }
+  .top-actions .icon-btn:nth-child(2) {
+    display: none;
+  }
+  .left-rail {
+    top: 80px;
+    left: 12px;
+    right: 52px;
+    bottom: auto;
+    width: auto;
+    display: flex;
+    flex-direction: row;
+    overflow-x: auto;
+    scrollbar-width: none;
+    gap: 5px;
+    padding: 0 1px 7px;
+  }
+  .left-rail {
+    overflow-y: hidden;
+  }
+  .left-rail::-webkit-scrollbar {
+    display: none;
+  }
+  .domain-chip {
+    min-width: max-content;
+    min-height: 30px;
+    border: 1px solid rgba(86, 145, 171, 0.12);
+    border-radius: 5px;
+    padding: 6px 11px;
+    font-size: 10px;
+    background: rgba(14, 29, 40, 0.76);
+  }
+  .domain-chip::after,
+  .rail-label,
+  .rail-hint {
+    display: none;
+  }
+  .trace-panel.closed {
+    top: 78px;
+    right: 10px;
+    width: 32px;
+    height: 32px;
+  }
+  .trace-panel.closed .trace-toggle {
+    inset: 2px;
+  }
+  .trace-panel.open {
+    top: 122px;
+    right: 10px;
+    left: 10px;
+    width: auto;
+    height: min(390px, 50vh);
+    z-index: 16;
+    background: rgba(9, 26, 39, 0.98);
+  }
+  .neural-stage,
+  .trace-hidden .neural-stage {
+    top: 128px;
+    left: 10px;
+    right: 10px;
+    bottom: 213px;
+  }
+  .neural-stage-heading {
+    left: 8px;
+    right: 8px;
+  }
+  .neural-stage-heading h2 {
+    font-size: 13px;
+  }
+  .neural-kicker {
+    font-size: 8px;
+  }
+  .cortex-canvas {
+    inset: 36px 0 77px;
+  }
+  .neural-stage-corners {
+    inset: 40px 0 75px;
+  }
+  .neural-scene-caption {
+    bottom: 96px;
+    font-size: 8px;
+    left: 4px;
+    right: 4px;
+  }
+  .neural-tools {
+    bottom: 33px;
+    gap: 1px;
+    padding: 4px;
+  }
+  .neural-tools button {
+    height: 34px;
+    min-width: 34px;
+  }
+  .neural-view-switch button {
+    padding: 0 7px;
+    font-size: 10px;
+  }
+  .neural-secondary-tool {
+    display: none !important;
+  }
+  .neural-scene-footer {
+    left: 3px;
+    right: 3px;
+    font-size: 8px;
+    gap: 6px;
+  }
+  .neural-scene-footer span {
+    max-width: 205px;
+    line-height: 1.6;
+  }
+  .neural-scene-footer select {
+    max-width: 120px;
+    font-size: 8px;
+  }
+  .command-zone,
+  .presentation .command-zone {
+    width: calc(100% - 24px);
+    bottom: 10px;
+  }
+  .hero-copy {
+    margin-bottom: 12px;
+  }
+  .hero-copy .eyebrow {
+    display: none;
+  }
+  .hero-copy h1 {
+    margin-top: 0;
+    font-size: 19px;
+    line-height: 1.35;
+  }
+  .hero-copy p {
+    font-size: 10px;
+    line-height: 1.65;
+    margin: 0 auto;
+    max-width: 340px;
+  }
+  .quick-prompts {
+    justify-content: flex-start;
+    overflow: auto;
+    scrollbar-width: none;
+    padding-bottom: 9px;
+  }
+  .quick-prompts button {
+    padding: 8px;
+    font-size: 9px;
+  }
+  .command-bar {
+    height: 55px;
+    gap: 6px;
+    padding: 7px;
+  }
+  .command-orb {
+    width: 32px;
+    height: 36px;
+  }
+  .command-bar input {
+    font-size: 11px;
+  }
+  .command-send,
+  .command-action {
+    width: 34px;
+    height: 36px;
+  }
+  .system-strip {
+    gap: 10px;
+    margin-top: 7px;
+    justify-content: space-between;
+    font-size: 7px;
+  }
+  .system-strip span:nth-child(2) {
+    display: none;
+  }
+  .system-strip span:nth-child(3) {
+    font-size: 6px;
+  }
+  .system-strip button {
+    font-size: 7px;
+    padding: 5px;
+  }
+  .response-panel {
+    bottom: 135px;
+    width: calc(100% - 24px);
+    padding: 13px;
+    max-height: 167px;
+  }
+  .response-panel > p {
+    font-size: 11px;
+    max-height: 81px;
+  }
+  .response-ai {
+    font-size: 9px;
+  }
+  .metrics-line {
+    font-size: 8px;
+    line-height: 1.5;
+  }
+  .metrics-line span:last-child {
+    white-space: nowrap;
+  }
+  .has-response .neural-stage {
+    bottom: 315px;
+  }
+  .domain-inspector,
+  .has-response .domain-inspector {
+    top: 126px;
+    bottom: auto;
+    right: 11px;
+    left: 11px;
+    width: auto;
+    max-height: 280px;
+    z-index: 17;
+  }
+  .settings-panel {
+    right: 11px;
+    top: 74px;
+    max-width: calc(100% - 22px);
+  }
+  .presentation .neural-stage {
+    top: 92px;
+    left: 10px;
+    right: 10px;
+    bottom: 143px;
+  }
+  .presentation.has-response .neural-stage {
+    bottom: 310px;
+  }
+  .presentation .trace-panel.closed {
+    top: 74px;
+  }
+}
+@media (max-height: 760px) and (min-width: 761px) {
+  .left-rail {
+    top: 99px;
+    gap: 1px;
+  }
+  .domain-chip {
+    min-height: 29px;
+    padding: 6px 9px;
+  }
+  .rail-hint {
+    display: none;
+  }
+  .neural-stage {
+    top: 96px;
+    bottom: 218px;
+  }
+  .has-response .neural-stage {
+    bottom: 310px;
+  }
+  .hero-copy h1 {
+    font-size: 22px;
+  }
+  .trace-panel {
+    height: 42vh;
+  }
+}
+@media (max-height: 700px) and (max-width: 760px) {
+  .cortex-shell {
+    min-height: 560px;
+  }
+  .neural-stage {
+    bottom: 186px;
+  }
+  .hero-copy p {
+    display: none;
+  }
+  .has-response .neural-stage {
+    bottom: 264px;
+  }
+  .response-panel {
+    max-height: 126px;
+    bottom: 126px;
+  }
+  .response-panel > p {
+    max-height: 55px;
+  }
+  .metrics-line {
+    margin-top: 5px;
+    padding-top: 5px;
+  }
+}
+@media (max-width: 359px) {
+  .top-actions .icon-btn:first-child {
+    display: none;
+  }
+  .brand {
+    gap: 6px;
+  }
+  .neural-view-switch button {
+    padding: 0 5px;
+  }
+  .neural-tools button {
+    min-width: 30px;
+  }
+  .system-strip span:nth-child(3) {
+    display: none;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+    scroll-behavior: auto !important;
+  }
+}

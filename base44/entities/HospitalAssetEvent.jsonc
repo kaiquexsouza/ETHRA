@@ -1,0 +1,83 @@
+{
+  "name": "HospitalAssetEvent",
+  "type": "object",
+  "properties": {
+    "organization_id": {
+      "type": "string"
+    },
+    "unit_id": {
+      "type": "string"
+    },
+    "asset_id": {
+      "type": "string"
+    },
+    "event_type": {
+      "type": "string"
+    },
+    "from_location": {
+      "type": "string"
+    },
+    "to_location": {
+      "type": "string"
+    },
+    "from_department_id": {
+      "type": "string"
+    },
+    "to_department_id": {
+      "type": "string"
+    },
+    "from_responsible_user_id": {
+      "type": "string"
+    },
+    "to_responsible_user_id": {
+      "type": "string"
+    },
+    "reason": {
+      "type": "string"
+    },
+    "work_order_id": {
+      "type": "string"
+    },
+    "command_id": {
+      "type": "string"
+    },
+    "actor_user_id": {
+      "type": "string"
+    },
+    "occurred_at": {
+      "type": "string",
+      "format": "date-time"
+    }
+  },
+  "required": [
+    "organization_id",
+    "unit_id",
+    "asset_id",
+    "event_type",
+    "reason",
+    "actor_user_id",
+    "occurred_at"
+  ],
+  "rls": {
+    "read": {
+      "user_condition": {
+        "role": "admin"
+      }
+    },
+    "create": {
+      "user_condition": {
+        "role": "admin"
+      }
+    },
+    "update": {
+      "user_condition": {
+        "role": "admin"
+      }
+    },
+    "delete": {
+      "user_condition": {
+        "role": "admin"
+      }
+    }
+  }
+}

@@ -1,0 +1,189 @@
+{
+  "name": "ContractProductionReconciliation",
+  "type": "object",
+  "properties": {
+    "organization_id": {
+      "type": "string"
+    },
+    "unit_id": {
+      "type": "string"
+    },
+    "contract_id": {
+      "type": "string"
+    },
+    "supplier_id": {
+      "type": "string"
+    },
+    "supplier_name": {
+      "type": "string"
+    },
+    "competence": {
+      "type": "string"
+    },
+    "source": {
+      "type": "string",
+      "enum": [
+        "billing",
+        "manual",
+        "balance_report",
+        "contract_projection"
+      ],
+      "default": "billing"
+    },
+    "billing_event_ids": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "contract_billing_entry_ids": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "procedure_count": {
+      "type": "integer",
+      "default": 0
+    },
+    "production_value": {
+      "type": "number",
+      "default": 0,
+      "description": "Valor contratual devido \u00e0 PJ na compet\u00eancia."
+    },
+    "reference_value": {
+      "type": "number",
+      "default": 0,
+      "description": "Valor de refer\u00eancia SUS/TUSS da mesma produ\u00e7\u00e3o, mantido separado do valor contratual."
+    },
+    "contract_limit_mode": {
+      "type": "string",
+      "enum": [
+        "unlimited_production",
+        "monthly_ceiling"
+      ],
+      "default": "unlimited_production"
+    },
+    "monthly_ceiling": {
+      "type": "number"
+    },
+    "overage_value": {
+      "type": "number",
+      "default": 0
+    },
+    "status": {
+      "type": "string",
+      "enum": [
+        "pending_review",
+        "reconciled",
+        "sent_to_finance",
+        "paid"
+      ],
+      "default": "pending_review"
+    },
+    "reviewed_by_id": {
+      "type": "string"
+    },
+    "reviewed_by_name": {
+      "type": "string"
+    },
+    "reviewed_at": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "finance_payment_id": {
+      "type": "string"
+    },
+    "summary": {
+      "type": "string"
+    },
+    "procedure_breakdown": {
+      "type": "array",
+      "items": {
+        "type": "object"
+      }
+    },
+    "monthly_limit_id": {
+      "type": "string"
+    },
+    "planned_value": {
+      "type": "number",
+      "default": 0
+    },
+    "overage_percent": {
+      "type": "number",
+      "default": 0
+    },
+    "balance_after": {
+      "type": "number"
+    },
+    "source_process_number": {
+      "type": "string"
+    },
+    "invoice_number": {
+      "type": "string"
+    },
+    "source_document_name": {
+      "type": "string"
+    },
+    "source_as_of_date": {
+      "type": "string",
+      "format": "date"
+    },
+    "is_estimated": {
+      "type": "boolean",
+      "default": false
+    }
+  },
+  "required": [
+    "organization_id",
+    "unit_id",
+    "contract_id",
+    "supplier_id",
+    "competence",
+    "status"
+  ],
+  "rls": {
+    "read": {
+      "$or": [
+        {
+          "data.organization_id": "{{user.data.organization_id}}"
+        },
+        {
+          "user_condition": {
+            "role": "admin"
+          }
+        }
+      ]
+    },
+    "create": {
+      "$or": [
+        {
+          "data.organization_id": "{{user.data.organization_id}}"
+        },
+        {
+          "user_condition": {
+            "role": "admin"
+          }
+        }
+      ]
+    },
+    "update": {
+      "$or": [
+        {
+          "data.organization_id": "{{user.data.organization_id}}"
+        },
+        {
+          "user_condition": {
+            "role": "admin"
+          }
+        }
+      ]
+    },
+    "delete": {
+      "user_condition": {
+        "role": "admin"
+      }
+    }
+  }
+}

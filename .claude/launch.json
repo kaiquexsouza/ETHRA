@@ -1,0 +1,18 @@
+{
+  "version": "0.0.1",
+  "configurations": [
+    {
+      "name": "ethra-dev",
+      "runtimeExecutable": "C:\\Program Files\\nodejs\\node.exe",
+      "runtimeArgs": ["scripts/local-cli.mjs", "dev"],
+      "port": 4173
+    },
+    {
+      "name": "ethra-demo",
+      "runtimeExecutable": "C:\\Program Files\\nodejs\\node.exe",
+      "runtimeArgs": ["scripts/local-cli.mjs", "dev"],
+      "env": { "ETHRA_DEMO_MODE": "1", "NODE_USE_SYSTEM_CA": "1" },
+      "port": 4173
+    }
+  ]
+}

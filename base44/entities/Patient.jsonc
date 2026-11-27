@@ -1,0 +1,113 @@
+{
+  "name": "Patient",
+  "type": "object",
+  "properties": {
+    "organization_id": {
+      "type": "string"
+    },
+    "unit_id": {
+      "type": "string"
+    },
+    "medical_record_number": {
+      "type": "string"
+    },
+    "full_name": {
+      "type": "string"
+    },
+    "social_name": {
+      "type": "string"
+    },
+    "birth_date": {
+      "type": "string",
+      "format": "date"
+    },
+    "sex": {
+      "type": "string"
+    },
+    "race_color": {
+      "type": "string",
+      "description": "Raça/cor autodeclarada, códigos do leiaute BPA (DATASUS): 01 Branca, 02 Preta, 03 Parda, 04 Amarela, 05 Indígena. Vazio = não informada."
+    },
+    "cpf": {
+      "type": "string"
+    },
+    "cns": {
+      "type": "string"
+    },
+    "mother_name": {
+      "type": "string"
+    },
+    "phone": {
+      "type": "string"
+    },
+    "email": {
+      "type": "string"
+    },
+    "address": {
+      "type": "string"
+    },
+    "city": {
+      "type": "string"
+    },
+    "state": {
+      "type": "string"
+    },
+    "zip_code": {
+      "type": "string"
+    },
+    "preferred_contact": {
+      "type": "string"
+    },
+    "deceased": {
+      "type": "boolean",
+      "default": false
+    },
+    "status": {
+      "type": "string",
+      "enum": [
+        "active",
+        "inactive",
+        "deceased"
+      ],
+      "default": "active"
+    },
+    "created_at": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "updated_at": {
+      "type": "string",
+      "format": "date-time"
+    }
+  },
+  "required": [
+    "organization_id",
+    "unit_id",
+    "medical_record_number",
+    "full_name",
+    "birth_date",
+    "status"
+  ],
+  "rls": {
+    "read": {
+      "user_condition": {
+        "role": "admin"
+      }
+    },
+    "create": {
+      "user_condition": {
+        "role": "admin"
+      }
+    },
+    "update": {
+      "user_condition": {
+        "role": "admin"
+      }
+    },
+    "delete": {
+      "user_condition": {
+        "role": "admin"
+      }
+    }
+  }
+}

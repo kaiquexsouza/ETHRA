@@ -1,0 +1,335 @@
+[
+  {
+    "name": "Psicologia",
+    "code": "PSI",
+    "parent_name": "Supervisão Assistencial e Multidisciplinar",
+    "approval_mode": "department_head",
+    "approval_required": true,
+    "workflow_scope": "[]",
+    "org_chart_2026": true
+  },
+  {
+    "name": "Centro Cirúrgico / CME",
+    "code": "CC-CME",
+    "parent_name": "Supervisão Assistencial e Multidisciplinar",
+    "approval_mode": "parent_head",
+    "approval_required": true,
+    "workflow_scope": "[]",
+    "org_chart_2026": true
+  },
+  {
+    "name": "USG / Eletrocardiograma",
+    "code": "USG-ECG",
+    "parent_name": "Supervisão Assistencial e Multidisciplinar",
+    "approval_mode": "parent_head",
+    "approval_required": true,
+    "workflow_scope": "[]",
+    "org_chart_2026": true
+  },
+  {
+    "name": "Qualidade",
+    "code": "QUAL",
+    "parent_name": "Qualidade / SCIH / NSP / SHL / Hotelaria",
+    "approval_mode": "parent_head",
+    "approval_required": true,
+    "workflow_scope": "[]",
+    "org_chart_2026": true
+  },
+  {
+    "name": "SCIH",
+    "code": "SCIH",
+    "parent_name": "Qualidade / SCIH / NSP / SHL / Hotelaria",
+    "approval_mode": "parent_head",
+    "approval_required": true,
+    "workflow_scope": "[]",
+    "org_chart_2026": true
+  },
+  {
+    "name": "NSP",
+    "code": "NSP",
+    "parent_name": "Qualidade / SCIH / NSP / SHL / Hotelaria",
+    "approval_mode": "parent_head",
+    "approval_required": true,
+    "workflow_scope": "[]",
+    "org_chart_2026": true
+  },
+  {
+    "name": "SHL",
+    "code": "SHL",
+    "parent_name": "Qualidade / SCIH / NSP / SHL / Hotelaria",
+    "approval_mode": "parent_head",
+    "approval_required": true,
+    "workflow_scope": "[]",
+    "org_chart_2026": true
+  },
+  {
+    "name": "Hotelaria",
+    "code": "HOT",
+    "parent_name": "Qualidade / SCIH / NSP / SHL / Hotelaria",
+    "approval_mode": "parent_head",
+    "approval_required": true,
+    "workflow_scope": "[]",
+    "org_chart_2026": true
+  },
+  {
+    "name": "NIR",
+    "code": "NIR",
+    "parent_name": "NIR / Consultórios / Recepção / Portaria",
+    "approval_mode": "parent_head",
+    "approval_required": true,
+    "workflow_scope": "[]",
+    "org_chart_2026": true
+  },
+  {
+    "name": "Consultórios",
+    "code": "CONS",
+    "parent_name": "NIR / Consultórios / Recepção / Portaria",
+    "approval_mode": "parent_head",
+    "approval_required": true,
+    "workflow_scope": "[]",
+    "org_chart_2026": true
+  },
+  {
+    "name": "Portaria",
+    "code": "PORT",
+    "parent_name": "NIR / Consultórios / Recepção / Portaria",
+    "approval_mode": "parent_head",
+    "approval_required": true,
+    "workflow_scope": "[]",
+    "org_chart_2026": true
+  },
+  {
+    "name": "Gerência Operacional Hospitalar",
+    "code": "GOH",
+    "parent_name": "Superintendência",
+    "approval_mode": "department_head",
+    "approval_required": true,
+    "workflow_scope": "[]",
+    "org_chart_2026": true
+  },
+  {
+    "name": "Gerência Administrativa e Financeira",
+    "code": "GAF",
+    "parent_name": "Superintendência",
+    "approval_mode": "department_head",
+    "approval_required": true,
+    "workflow_scope": "[]",
+    "org_chart_2026": true
+  },
+  {
+    "name": "Faturamento",
+    "code": "FAT",
+    "parent_name": "Gerência Administrativa e Financeira",
+    "approval_mode": "department_head",
+    "approval_required": true,
+    "workflow_scope": "[]",
+    "org_chart_2026": true
+  },
+  {
+    "name": "Patrimônio e Almoxarifado",
+    "code": "PAT-ALM",
+    "parent_name": "Gerência Administrativa e Financeira",
+    "approval_mode": "department_head",
+    "approval_required": true,
+    "workflow_scope": "[]",
+    "org_chart_2026": true
+  },
+  {
+    "name": "Prestação de Contas",
+    "code": "PC",
+    "parent_name": "Gerência Administrativa e Financeira",
+    "approval_mode": "department_head",
+    "approval_required": true,
+    "workflow_scope": "[]",
+    "org_chart_2026": true
+  },
+  {
+    "name": "Supervisão Assistencial e Multidisciplinar",
+    "code": "SAM",
+    "parent_name": "Gerência Operacional Hospitalar",
+    "approval_mode": "department_head",
+    "approval_required": true,
+    "workflow_scope": "[]",
+    "org_chart_2026": true
+  },
+  {
+    "name": "Qualidade / SCIH / NSP / SHL / Hotelaria",
+    "code": "Q-SCIH-NSP-SHL-HOT",
+    "parent_name": "Supervisão Assistencial e Multidisciplinar",
+    "approval_mode": "department_head",
+    "approval_required": true,
+    "workflow_scope": "[]",
+    "org_chart_2026": true
+  },
+  {
+    "name": "Laboratório",
+    "code": "LAB",
+    "parent_name": "Gerência Operacional Hospitalar",
+    "approval_mode": "department_head",
+    "approval_required": true,
+    "workflow_scope": "[]",
+    "org_chart_2026": true
+  },
+  {
+    "name": "Manutenção Predial",
+    "code": "MAN",
+    "parent_name": "Gerência Operacional Hospitalar",
+    "approval_mode": "department_head",
+    "approval_required": true,
+    "workflow_scope": "[]",
+    "org_chart_2026": true
+  },
+  {
+    "name": "Nutrição e Produção",
+    "code": "NUT-PROD",
+    "parent_name": "Gerência Operacional Hospitalar",
+    "approval_mode": "department_head",
+    "approval_required": true,
+    "workflow_scope": "[]",
+    "org_chart_2026": true
+  },
+  {
+    "name": "NIR / Consultórios / Recepção / Portaria",
+    "code": "NIR-CRP",
+    "parent_name": "Gerência Operacional Hospitalar",
+    "approval_mode": "department_head",
+    "approval_required": true,
+    "workflow_scope": "[]",
+    "org_chart_2026": true
+  },
+  {
+    "name": "Ouvidoria",
+    "code": "OUV",
+    "parent_name": "Gerência Operacional Hospitalar",
+    "approval_mode": "department_head",
+    "approval_required": true,
+    "workflow_scope": "[]",
+    "org_chart_2026": true
+  },
+  {
+    "name": "Enfermagem — Posto, Observação e Triagem",
+    "code": "ENF-POT",
+    "parent_name": "Supervisão Assistencial e Multidisciplinar",
+    "approval_mode": "parent_head",
+    "approval_required": true,
+    "workflow_scope": "[]",
+    "org_chart_2026": true
+  },
+  {
+    "name": "Coordenação Administrativa, Compras e Contratos",
+    "code": "CACC",
+    "parent_name": "Gerência Administrativa e Financeira",
+    "approval_mode": "department_head",
+    "approval_required": true,
+    "workflow_scope": "",
+    "org_chart_2026": true
+  },
+  {
+    "name": "Compras",
+    "code": "",
+    "parent_name": "Coordenação Administrativa, Compras e Contratos",
+    "approval_mode": "parent_head",
+    "approval_required": true,
+    "workflow_scope": "",
+    "org_chart_2026": true
+  },
+  {
+    "name": "Contratos",
+    "code": "",
+    "parent_name": "Coordenação Administrativa, Compras e Contratos",
+    "approval_mode": "parent_head",
+    "approval_required": true,
+    "workflow_scope": "",
+    "org_chart_2026": true
+  },
+  {
+    "name": "Financeiro",
+    "code": "FIN",
+    "parent_name": "Gerência Administrativa e Financeira",
+    "approval_mode": "parent_head",
+    "approval_required": true,
+    "workflow_scope": "",
+    "org_chart_2026": false
+  },
+  {
+    "name": "Jurídico",
+    "code": "",
+    "parent_name": null,
+    "approval_mode": "",
+    "approval_required": false,
+    "workflow_scope": "",
+    "org_chart_2026": false
+  },
+  {
+    "name": "Superintendência",
+    "code": "SUP",
+    "parent_name": null,
+    "approval_mode": "none",
+    "approval_required": false,
+    "workflow_scope": "",
+    "org_chart_2026": true
+  },
+  {
+    "name": "Farmácia",
+    "code": "FARM",
+    "parent_name": "Gerência Operacional Hospitalar",
+    "approval_mode": "department_head",
+    "approval_required": true,
+    "workflow_scope": "",
+    "org_chart_2026": true
+  },
+  {
+    "name": "Higienização",
+    "code": "HIG",
+    "parent_name": "SHL",
+    "approval_mode": "parent_head",
+    "approval_required": true,
+    "workflow_scope": "",
+    "org_chart_2026": true
+  },
+  {
+    "name": "Almoxarifado",
+    "code": "ALM",
+    "parent_name": "Patrimônio e Almoxarifado",
+    "approval_mode": "parent_head",
+    "approval_required": true,
+    "workflow_scope": "",
+    "org_chart_2026": true
+  },
+  {
+    "name": "Recepção",
+    "code": "",
+    "parent_name": "NIR / Consultórios / Recepção / Portaria",
+    "approval_mode": "parent_head",
+    "approval_required": true,
+    "workflow_scope": "",
+    "org_chart_2026": true
+  },
+  {
+    "name": "TI",
+    "code": "",
+    "parent_name": null,
+    "approval_mode": "",
+    "approval_required": false,
+    "workflow_scope": "",
+    "org_chart_2026": false
+  },
+  {
+    "name": "Recursos Humanos",
+    "code": "RH",
+    "parent_name": "Superintendência",
+    "approval_mode": "department_head",
+    "approval_required": true,
+    "workflow_scope": "",
+    "org_chart_2026": true
+  },
+  {
+    "name": "Outros",
+    "code": "",
+    "parent_name": null,
+    "approval_mode": "",
+    "approval_required": false,
+    "workflow_scope": "",
+    "org_chart_2026": false
+  }
+]

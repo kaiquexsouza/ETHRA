@@ -1,0 +1,115 @@
+{
+  "name": "AuditLedgerEvent",
+  "type": "object",
+  "properties": {
+    "organization_id": {
+      "type": "string"
+    },
+    "unit_id": {
+      "type": "string"
+    },
+    "sequence": {
+      "type": "integer"
+    },
+    "event_type": {
+      "type": "string"
+    },
+    "entity_type": {
+      "type": "string"
+    },
+    "entity_id": {
+      "type": "string"
+    },
+    "process_id": {
+      "type": "string"
+    },
+    "command_id": {
+      "type": "string"
+    },
+    "actor_user_id": {
+      "type": "string"
+    },
+    "actor_name": {
+      "type": "string"
+    },
+    "actor_email": {
+      "type": "string"
+    },
+    "occurred_at": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "previous_hash": {
+      "type": "string"
+    },
+    "event_hash": {
+      "type": "string"
+    },
+    "chain_status": {
+      "type": "string",
+      "enum": ["pending", "valid", "void"],
+      "description": "Append protocol state (outside event_hash). Only valid events are chain links; absent on events written before the protocol (treated as valid)."
+    },
+    "void_reason": {
+      "type": "string",
+      "description": "Why a pending event was discarded: sequence_collision or slow_append."
+    },
+    "appended_at": {
+      "type": "string",
+      "format": "date-time",
+      "description": "Moment the event was written (outside event_hash); used to expire abandoned pending events."
+    },
+    "payload_hash": {
+      "type": "string"
+    },
+    "summary": {
+      "type": "string"
+    },
+    "snapshot": {
+      "type": "object"
+    }
+  },
+  "required": [
+    "organization_id",
+    "sequence",
+    "event_type",
+    "entity_type",
+    "entity_id",
+    "actor_user_id",
+    "actor_name",
+    "occurred_at",
+    "event_hash"
+  ],
+  "rls": {
+    "read": {
+      "user_condition": {
+        "role": "admin"
+      }
+    },
+    "create": {
+      "user_condition": {
+        "role": "admin"
+      }
+    },
+    "update": {
+      "$and": [
+        {
+          "id": "{{user.id}}"
+        },
+        {
+          "data.actor_user_id": "{{user.id}}"
+        }
+      ]
+    },
+    "delete": {
+      "$and": [
+        {
+          "id": "{{user.id}}"
+        },
+        {
+          "data.actor_user_id": "{{user.id}}"
+        }
+      ]
+    }
+  }
+}

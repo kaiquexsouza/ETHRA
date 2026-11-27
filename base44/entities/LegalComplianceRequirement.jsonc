@@ -1,0 +1,129 @@
+{
+  "name": "LegalComplianceRequirement",
+  "type": "object",
+  "properties": {
+    "organization_id": {
+      "type": "string"
+    },
+    "jurisdiction": {
+      "type": "string",
+      "enum": [
+        "federal",
+        "goias",
+        "municipal",
+        "internal"
+      ]
+    },
+    "domain": {
+      "type": "string",
+      "enum": [
+        "OSC",
+        "OSS",
+        "LGPD",
+        "ANPD",
+        "CFM",
+        "COFEN",
+        "SBIS",
+        "RNDS",
+        "TCE_GO",
+        "SES_GO",
+        "SMS_RIO_VERDE",
+        "clinical",
+        "billing",
+        "regulation",
+        "transparency",
+        "other"
+      ]
+    },
+    "reference": {
+      "type": "string"
+    },
+    "source_url": {
+      "type": "string"
+    },
+    "title": {
+      "type": "string"
+    },
+    "requirement": {
+      "type": "string"
+    },
+    "effective_date": {
+      "type": "string",
+      "format": "date"
+    },
+    "review_date": {
+      "type": "string",
+      "format": "date"
+    },
+    "status": {
+      "type": "string",
+      "enum": [
+        "active",
+        "superseded",
+        "under_review"
+      ],
+      "default": "active"
+    },
+    "evidence_module": {
+      "type": "string"
+    },
+    "evidence_notes": {
+      "type": "string"
+    },
+    "responsible_user_id": {
+      "type": "string"
+    },
+    "responsible_area": {
+      "type": "string"
+    },
+    "created_at": {
+      "type": "string",
+      "format": "date-time"
+    }
+  },
+  "required": [
+    "organization_id",
+    "jurisdiction",
+    "domain",
+    "reference",
+    "title",
+    "requirement",
+    "status"
+  ],
+  "rls": {
+    "read": {
+      "$or": [
+        {
+          "data.organization_id": "{{user.data.organization_id}}"
+        },
+        {
+          "user_condition": {
+            "role": "admin"
+          }
+        }
+      ]
+    },
+    "create": {
+      "user_condition": {
+        "role": "admin"
+      }
+    },
+    "update": {
+      "$or": [
+        {
+          "data.responsible_user_id": "{{user.id}}"
+        },
+        {
+          "user_condition": {
+            "role": "admin"
+          }
+        }
+      ]
+    },
+    "delete": {
+      "user_condition": {
+        "role": "admin"
+      }
+    }
+  }
+}

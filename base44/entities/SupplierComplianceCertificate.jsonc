@@ -1,0 +1,170 @@
+{
+  "name": "SupplierComplianceCertificate",
+  "type": "object",
+  "properties": {
+    "organization_id": {
+      "type": "string"
+    },
+    "supplier_id": {
+      "type": "string"
+    },
+    "supplier_name": {
+      "type": "string"
+    },
+    "cnpj": {
+      "type": "string"
+    },
+    "certificate_type": {
+      "type": "string",
+      "enum": [
+        "municipal_rio_verde",
+        "state_goias",
+        "federal",
+        "labor"
+      ]
+    },
+    "issuer": {
+      "type": "string"
+    },
+    "jurisdiction": {
+      "type": "string"
+    },
+    "certificate_number": {
+      "type": "string"
+    },
+    "control_code": {
+      "type": "string"
+    },
+    "certificate_result": {
+      "type": "string",
+      "enum": [
+        "negative",
+        "positive_with_negative_effect",
+        "issued_regular",
+        "positive",
+        "unavailable",
+        "pending"
+      ],
+      "default": "pending"
+    },
+    "regularity_status": {
+      "type": "string",
+      "enum": [
+        "regular",
+        "irregular",
+        "pending",
+        "expired",
+        "expiring"
+      ],
+      "default": "pending"
+    },
+    "issue_date": {
+      "type": "string",
+      "format": "date"
+    },
+    "expiry_date": {
+      "type": "string",
+      "format": "date"
+    },
+    "file_uri": {
+      "type": "string"
+    },
+    "file_name": {
+      "type": "string"
+    },
+    "source_url": {
+      "type": "string"
+    },
+    "verification_method": {
+      "type": "string",
+      "enum": [
+        "official_api",
+        "third_party_api",
+        "official_portal",
+        "manual_upload"
+      ],
+      "default": "official_portal"
+    },
+    "automatic_issue": {
+      "type": "boolean",
+      "default": false
+    },
+    "last_checked_at": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "next_check_at": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "supersedes_id": {
+      "type": "string"
+    },
+    "status": {
+      "type": "string",
+      "enum": [
+        "active",
+        "superseded",
+        "cancelled"
+      ],
+      "default": "active"
+    },
+    "raw_snapshot": {
+      "type": "object"
+    },
+    "notes": {
+      "type": "string"
+    }
+  },
+  "required": [
+    "organization_id",
+    "supplier_id",
+    "supplier_name",
+    "certificate_type",
+    "regularity_status",
+    "status"
+  ],
+  "rls": {
+    "read": {
+      "$or": [
+        {
+          "data.organization_id": "{{user.data.organization_id}}"
+        },
+        {
+          "user_condition": {
+            "role": "admin"
+          }
+        }
+      ]
+    },
+    "create": {
+      "$or": [
+        {
+          "data.organization_id": "{{user.data.organization_id}}"
+        },
+        {
+          "user_condition": {
+            "role": "admin"
+          }
+        }
+      ]
+    },
+    "update": {
+      "$or": [
+        {
+          "data.organization_id": "{{user.data.organization_id}}"
+        },
+        {
+          "user_condition": {
+            "role": "admin"
+          }
+        }
+      ]
+    },
+    "delete": {
+      "user_condition": {
+        "role": "admin"
+      }
+    }
+  }
+}

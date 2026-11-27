@@ -1,0 +1,37 @@
+{
+  "name": "User",
+  "type": "object",
+  "properties": {
+    "status": {
+      "type": "string",
+      "enum": [
+        "active",
+        "inactive"
+      ],
+      "default": "active"
+    },
+    "organization_id": {
+      "type": "string"
+    },
+    "department_id": {
+      "type": "string"
+    },
+    "position_id": {
+      "type": "string"
+    },
+    "job_title": {
+      "type": "string"
+    },
+    "access_profile_id": {
+      "type": "string"
+    },
+    "phone": {
+      "type": "string"
+    },
+    "last_access_at": {
+      "type": "string",
+      "format": "date-time"
+    }
+  },
+  "required": []
+}

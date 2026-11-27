@@ -1,0 +1,482 @@
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@500;600;700;800&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@keyframes ethra-finance-rise {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+.finance-insight-enter {
+  animation: ethra-finance-rise 420ms ease-out both;
+}
+@media (prefers-reduced-motion: reduce) {
+  .finance-insight-enter {
+    animation: none;
+  }
+}
+
+@layer base {
+  :root {
+    --background: 210 24% 98%;
+    --foreground: 214 28% 12%;
+    --card: 0 0% 100%;
+    --card-foreground: 214 28% 12%;
+    --popover: 0 0% 100%;
+    --popover-foreground: 214 28% 12%;
+    --primary: 214 28% 12%;
+    --primary-foreground: 0 0% 100%;
+    --secondary: 210 20% 96%;
+    --secondary-foreground: 214 24% 16%;
+    --muted: 210 20% 96%;
+    --muted-foreground: 214 11% 44%;
+    --accent: 172 30% 95%;
+    --accent-foreground: 171 50% 25%;
+    --destructive: 2 67% 49%;
+    --destructive-foreground: 0 0% 100%;
+    --border: 212 17% 89%;
+    --input: 212 17% 85%;
+    --ring: 198 77% 47%;
+    --surface: 210 24% 98%;
+    --surface-elevated: 0 0% 100%;
+    --success: 151 51% 36%;
+    --success-foreground: 152 56% 24%;
+    --success-surface: 145 56% 96%;
+    --warning: 36 92% 45%;
+    --warning-foreground: 31 79% 28%;
+    --warning-surface: 47 100% 96%;
+    --info: 198 77% 47%;
+    --info-foreground: 199 72% 28%;
+    --info-surface: 198 100% 96%;
+    --danger: 2 67% 49%;
+    --danger-foreground: 2 61% 31%;
+    --danger-surface: 0 86% 97%;
+    --chart-1: 198 77% 47%;
+    --chart-2: 108 43% 52%;
+    --chart-3: 166 44% 45%;
+    --chart-4: 214 28% 18%;
+    --chart-5: 35 82% 53%;
+    --radius: 0.72rem;
+    --font-heading: 'Manrope', sans-serif;
+    --font-body: 'DM Sans', sans-serif;
+    --font-display: 'Manrope', sans-serif;
+    --font-mono: ui-monospace, SFMono-Regular, Menlo, monospace;
+    --sidebar-background: 216 26% 8%;
+    --sidebar-foreground: 210 20% 94%;
+    --sidebar-primary: 0 0% 100%;
+    --sidebar-primary-foreground: 216 26% 8%;
+    --sidebar-accent: 214 24% 13%;
+    --sidebar-accent-foreground: 0 0% 100%;
+    --sidebar-border: 214 20% 15%;
+    --sidebar-ring: 198 77% 47%;
+  }
+
+  .dark {
+    --background: 216 26% 7%;
+    --foreground: 210 20% 97%;
+    --card: 216 24% 10%;
+    --card-foreground: 210 20% 97%;
+    --popover: 216 24% 10%;
+    --popover-foreground: 210 20% 97%;
+    /* Brand blue instead of near-white: primary buttons no longer glare on dark
+       surfaces. Dark text on it keeps WCAG AA contrast (~6:1). */
+    --primary: 198 72% 56%;
+    --primary-foreground: 216 30% 8%;
+    --secondary: 214 20% 14%;
+    --secondary-foreground: 210 20% 96%;
+    --muted: 214 20% 14%;
+    --muted-foreground: 210 10% 65%;
+    --accent: 167 30% 15%;
+    --accent-foreground: 154 45% 82%;
+    --destructive: 2 61% 43%;
+    --destructive-foreground: 0 0% 100%;
+    --border: 214 18% 17%;
+    --input: 214 18% 18%;
+    --ring: 198 77% 52%;
+    --surface: 216 24% 9%;
+    --surface-elevated: 216 22% 12%;
+    --success: 151 48% 58%;
+    --success-foreground: 145 58% 84%;
+    --success-surface: 151 38% 13%;
+    --warning: 39 91% 62%;
+    --warning-foreground: 42 91% 82%;
+    --warning-surface: 36 39% 14%;
+    --info: 198 80% 61%;
+    --info-foreground: 197 78% 84%;
+    --info-surface: 201 40% 15%;
+    --danger: 2 72% 63%;
+    --danger-foreground: 2 80% 87%;
+    --danger-surface: 2 38% 15%;
+    --sidebar-background: 216 30% 5%;
+    --sidebar-foreground: 210 20% 96%;
+    --sidebar-primary: 0 0% 96%;
+    --sidebar-primary-foreground: 216 26% 8%;
+    --sidebar-accent: 214 22% 12%;
+    --sidebar-accent-foreground: 0 0% 100%;
+    --sidebar-border: 214 18% 14%;
+    --sidebar-ring: 198 77% 52%;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border outline-ring/50;
+  }
+  html {
+    background: hsl(var(--background));
+    color-scheme: light;
+  }
+  html.dark {
+    color-scheme: dark;
+  }
+  body {
+    @apply bg-background text-foreground font-body antialiased;
+  }
+  ::selection {
+    background: rgba(24, 155, 210, 0.16);
+  }
+  input,
+  select,
+  textarea,
+  button {
+    max-width: 100%;
+  }
+  /* Native file pickers follow the ETHRA theme in every screen (light and dark),
+     instead of the operating system's white button. */
+  input[type='file'] {
+    color: hsl(var(--muted-foreground));
+    font-size: 0.875rem;
+  }
+  input[type='file']::file-selector-button {
+    margin-right: 0.75rem;
+    border: 1px solid hsl(var(--input));
+    border-radius: calc(var(--radius) - 4px);
+    background: hsl(var(--card));
+    color: hsl(var(--foreground));
+    padding: 0.375rem 0.75rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background-color 0.15s ease;
+  }
+  input[type='file']:hover::file-selector-button {
+    background: hsl(var(--accent));
+    color: hsl(var(--accent-foreground));
+  }
+  input[type='file']:focus-visible {
+    outline: 2px solid hsl(var(--ring));
+    outline-offset: 2px;
+  }
+  input[type='file']:disabled::file-selector-button {
+    cursor: not-allowed;
+    opacity: 0.5;
+  }
+  @media (max-width: 640px) {
+    input,
+    select,
+    textarea {
+      font-size: 16px;
+    }
+  }
+}
+
+@layer components {
+  .brand-gradient {
+    background: linear-gradient(90deg, #69b84d 0%, #45ad7d 46%, #189bd2 100%);
+  }
+  .brand-gradient-text {
+    background: linear-gradient(90deg, #69b84d 0%, #45ad7d 46%, #189bd2 100%);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+  }
+  .brand-gradient-soft {
+    background: linear-gradient(135deg, rgba(105, 184, 77, 0.1), rgba(24, 155, 210, 0.09));
+  }
+
+  .input {
+    @apply mt-2 w-full rounded-lg border bg-background px-3 py-2.5 font-normal text-sm;
+  }
+
+  .surface-card {
+    @apply rounded-xl border bg-card;
+    box-shadow:
+      0 1px 2px rgba(15, 23, 42, 0.02),
+      0 10px 30px rgba(15, 23, 42, 0.025);
+  }
+  .dark .surface-card {
+    box-shadow:
+      0 1px 2px rgba(0, 0, 0, 0.18),
+      0 12px 34px rgba(0, 0, 0, 0.14);
+  }
+
+  .status-success {
+    border-color: hsl(var(--success) / 0.32);
+    background: hsl(var(--success-surface));
+    color: hsl(var(--success-foreground));
+  }
+  .status-warning {
+    border-color: hsl(var(--warning) / 0.35);
+    background: hsl(var(--warning-surface));
+    color: hsl(var(--warning-foreground));
+  }
+  .status-info {
+    border-color: hsl(var(--info) / 0.32);
+    background: hsl(var(--info-surface));
+    color: hsl(var(--info-foreground));
+  }
+  .status-danger {
+    border-color: hsl(var(--danger) / 0.34);
+    background: hsl(var(--danger-surface));
+    color: hsl(var(--danger-foreground));
+  }
+  .status-neutral {
+    border-color: hsl(var(--border));
+    background: hsl(var(--muted) / 0.55);
+    color: hsl(var(--muted-foreground));
+  }
+
+  .metric-card {
+    @apply relative overflow-hidden rounded-xl border bg-card p-5 transition-all duration-200;
+    box-shadow: 0 1px 2px rgba(15, 23, 42, 0.02);
+  }
+  .metric-card:hover {
+    transform: translateY(-1px);
+    box-shadow: 0 10px 28px rgba(15, 23, 42, 0.055);
+    border-color: rgba(24, 155, 210, 0.22);
+  }
+
+  .subtle-grid {
+    background-image: radial-gradient(
+      circle at 1px 1px,
+      rgba(17, 24, 39, 0.055) 1px,
+      transparent 0
+    );
+    background-size: 24px 24px;
+  }
+}
+
+/* Shared workspace usability: visible focus, comfortable targets and reduced motion. */
+[hidden] {
+  display: none !important;
+}
+:where(button, a, input, select, textarea, summary):focus-visible {
+  outline: 2px solid hsl(var(--ring));
+  outline-offset: 3px;
+}
+:where(button, a, input, select, textarea, summary) {
+  scroll-margin-block: 90px 32px;
+}
+.skip-link {
+  position: fixed;
+  top: -100px;
+  left: 16px;
+  z-index: 100;
+  padding: 12px 20px;
+  background: hsl(var(--card));
+  color: hsl(var(--foreground));
+  border: 2px solid hsl(var(--ring));
+  border-radius: 8px;
+}
+.skip-link:focus {
+  top: 12px;
+}
+.workspace-tab {
+  min-height: 42px;
+  display: inline-flex;
+  align-items: center;
+  white-space: nowrap;
+  border-radius: 8px;
+  padding: 8px 14px;
+  font-size: 14px;
+  font-weight: 500;
+  color: hsl(var(--muted-foreground));
+}
+.workspace-tab:hover {
+  background: hsl(var(--muted));
+}
+.workspace-tab[data-state='active'] {
+  background: hsl(var(--primary));
+  color: hsl(var(--primary-foreground));
+}
+
+.ethra-chip,
+[data-status-badge='true'] {
+  display: inline-flex;
+  width: max-content;
+  max-width: none;
+  flex-shrink: 0;
+  flex-wrap: nowrap;
+  align-items: center;
+  white-space: nowrap !important;
+  word-break: keep-all !important;
+  overflow-wrap: normal !important;
+}
+
+.ethra-floating-x-shell {
+  position: fixed;
+  bottom: max(8px, env(safe-area-inset-bottom));
+  z-index: 60;
+  padding: 5px 7px 3px;
+  border: 1px solid hsl(var(--border));
+  border-radius: 10px;
+  background: hsl(var(--background) / 0.96);
+  box-shadow: 0 8px 28px rgba(15, 23, 42, 0.16);
+  backdrop-filter: blur(10px);
+}
+.dark .ethra-floating-x-shell {
+  box-shadow: 0 8px 30px rgba(0, 0, 0, 0.38);
+}
+.ethra-floating-x-scroll {
+  width: 100%;
+  height: 15px;
+  overflow-x: scroll;
+  overflow-y: hidden;
+  scrollbar-width: auto;
+  scrollbar-color: hsl(var(--muted-foreground)) hsl(var(--muted));
+}
+.ethra-floating-x-scroll::-webkit-scrollbar {
+  height: 11px;
+}
+.ethra-floating-x-scroll::-webkit-scrollbar-track {
+  border-radius: 999px;
+  background: hsl(var(--muted));
+}
+.ethra-floating-x-scroll::-webkit-scrollbar-thumb {
+  min-width: 44px;
+  border: 2px solid hsl(var(--muted));
+  border-radius: 999px;
+  background: hsl(var(--muted-foreground) / 0.72);
+}
+.ethra-floating-x-scroll::-webkit-scrollbar-thumb:hover {
+  background: hsl(var(--foreground) / 0.72);
+}
+
+/*
+ * Compatibility layer for legacy light semantic utilities.
+ * New UI should prefer status-* and design tokens instead of hardcoded palettes.
+ */
+.dark [class~='bg-white'],
+.dark [class~='bg-slate-50'],
+.dark [class~='bg-slate-100'] {
+  background-color: hsl(var(--card)) !important;
+}
+.dark [class~='text-slate-900'],
+.dark [class~='text-slate-800'],
+.dark [class~='text-slate-700'],
+.dark [class~='text-slate-600'] {
+  color: hsl(var(--foreground)) !important;
+}
+.dark [class~='border-slate-100'],
+.dark [class~='border-slate-200'],
+.dark [class~='border-slate-300'] {
+  border-color: hsl(var(--border)) !important;
+}
+
+.dark [class~='bg-amber-50'],
+.dark [class*='bg-amber-50/'] {
+  background-color: hsl(var(--warning-surface)) !important;
+}
+.dark [class~='border-amber-200'],
+.dark [class~='border-amber-300'],
+.dark [class*='border-amber-200/'],
+.dark [class*='border-amber-300/'] {
+  border-color: hsl(var(--warning) / 0.35) !important;
+}
+.dark [class~='text-amber-950'],
+.dark [class~='text-amber-900'],
+.dark [class~='text-amber-800'],
+.dark [class~='text-amber-700'] {
+  color: hsl(var(--warning-foreground)) !important;
+}
+
+.dark [class~='bg-emerald-50'],
+.dark [class*='bg-emerald-50/'] {
+  background-color: hsl(var(--success-surface)) !important;
+}
+.dark [class~='border-emerald-200'],
+.dark [class~='border-emerald-300'],
+.dark [class*='border-emerald-200/'],
+.dark [class*='border-emerald-300/'] {
+  border-color: hsl(var(--success) / 0.32) !important;
+}
+.dark [class~='text-emerald-900'],
+.dark [class~='text-emerald-800'],
+.dark [class~='text-emerald-700'] {
+  color: hsl(var(--success-foreground)) !important;
+}
+
+.dark [class~='bg-red-50'],
+.dark [class*='bg-red-50/'] {
+  background-color: hsl(var(--danger-surface)) !important;
+}
+.dark [class~='border-red-200'],
+.dark [class~='border-red-300'],
+.dark [class*='border-red-200/'],
+.dark [class*='border-red-300/'] {
+  border-color: hsl(var(--danger) / 0.34) !important;
+}
+.dark [class~='text-red-900'],
+.dark [class~='text-red-800'],
+.dark [class~='text-red-700'] {
+  color: hsl(var(--danger-foreground)) !important;
+}
+
+.dark [class~='bg-sky-50'],
+.dark [class*='bg-sky-50/'],
+.dark [class~='bg-violet-50'],
+.dark [class*='bg-violet-50/'] {
+  background-color: hsl(var(--info-surface)) !important;
+}
+.dark [class~='border-sky-200'],
+.dark [class~='border-violet-200'],
+.dark [class*='border-sky-200/'],
+.dark [class*='border-violet-200/'] {
+  border-color: hsl(var(--info) / 0.32) !important;
+}
+.dark [class~='text-sky-950'],
+.dark [class~='text-sky-900'],
+.dark [class~='text-sky-800'],
+.dark [class~='text-violet-950'],
+.dark [class~='text-violet-900'],
+.dark [class~='text-violet-800'] {
+  color: hsl(var(--info-foreground)) !important;
+}
+
+.dark input,
+.dark select,
+.dark textarea {
+  color-scheme: dark;
+}
+.dark ::selection {
+  background: hsl(var(--info) / 0.3);
+}
+
+@media print {
+  html,
+  html.dark {
+    color-scheme: light !important;
+    background: white !important;
+  }
+  body {
+    background: white !important;
+    color: #111827 !important;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}

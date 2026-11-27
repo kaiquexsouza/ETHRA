@@ -1,0 +1,134 @@
+{
+  "name": "PublicationQueue",
+  "type": "object",
+  "properties": {
+    "organization_id": {
+      "type": "string"
+    },
+    "unit_id": {
+      "type": "string"
+    },
+    "partnership_id": {
+      "type": "string"
+    },
+    "source_entity_type": {
+      "type": "string"
+    },
+    "source_entity_id": {
+      "type": "string"
+    },
+    "title": {
+      "type": "string"
+    },
+    "category": {
+      "type": "string"
+    },
+    "fact_date": {
+      "type": "string",
+      "format": "date"
+    },
+    "due_date": {
+      "type": "string",
+      "format": "date"
+    },
+    "status": {
+      "type": "string",
+      "enum": [
+        "pending_review",
+        "approved",
+        "published",
+        "failed",
+        "not_applicable"
+      ],
+      "default": "pending_review"
+    },
+    "portal_published_at": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "portal_reference": {
+      "type": "string"
+    },
+    "tce_status": {
+      "type": "string",
+      "enum": [
+        "not_applicable",
+        "pending",
+        "submitted",
+        "confirmed",
+        "failed"
+      ],
+      "default": "pending"
+    },
+    "tce_reference": {
+      "type": "string"
+    },
+    "sgh_status": {
+      "type": "string",
+      "enum": [
+        "not_applicable",
+        "pending",
+        "submitted",
+        "confirmed",
+        "failed"
+      ],
+      "default": "not_applicable"
+    },
+    "sgh_reference": {
+      "type": "string"
+    },
+    "file_uri": {
+      "type": "string"
+    },
+    "file_name": {
+      "type": "string"
+    },
+    "approved_by_id": {
+      "type": "string"
+    },
+    "published_by_id": {
+      "type": "string"
+    },
+    "notes": {
+      "type": "string"
+    }
+  },
+  "required": [
+    "organization_id",
+    "source_entity_type",
+    "source_entity_id",
+    "title",
+    "status",
+    "tce_status",
+    "sgh_status"
+  ],
+  "rls": {
+    "read": {
+      "$or": [
+        {
+          "data.organization_id": "{{user.data.organization_id}}"
+        },
+        {
+          "user_condition": {
+            "role": "admin"
+          }
+        }
+      ]
+    },
+    "create": {
+      "user_condition": {
+        "role": "admin"
+      }
+    },
+    "update": {
+      "user_condition": {
+        "role": "admin"
+      }
+    },
+    "delete": {
+      "user_condition": {
+        "role": "admin"
+      }
+    }
+  }
+}

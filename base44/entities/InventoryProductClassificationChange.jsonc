@@ -1,0 +1,82 @@
+{
+  "name": "InventoryProductClassificationChange",
+  "type": "object",
+  "properties": {
+    "organization_id": {
+      "type": "string"
+    },
+    "product_id": {
+      "type": "string"
+    },
+    "from_group_id": {
+      "type": "string"
+    },
+    "from_subgroup_id": {
+      "type": "string"
+    },
+    "to_group_id": {
+      "type": "string"
+    },
+    "to_subgroup_id": {
+      "type": "string"
+    },
+    "reason": {
+      "type": "string"
+    },
+    "changed_by_id": {
+      "type": "string"
+    },
+    "changed_by_name": {
+      "type": "string"
+    },
+    "changed_at": {
+      "type": "string",
+      "format": "date-time"
+    }
+  },
+  "required": [
+    "organization_id",
+    "product_id",
+    "to_group_id",
+    "to_subgroup_id",
+    "changed_by_id",
+    "changed_by_name",
+    "changed_at"
+  ],
+  "rls": {
+    "read": {
+      "$or": [
+        {
+          "data.organization_id": "{{user.data.organization_id}}"
+        },
+        {
+          "user_condition": {
+            "role": "admin"
+          }
+        }
+      ]
+    },
+    "create": {
+      "$or": [
+        {
+          "data.organization_id": "{{user.data.organization_id}}"
+        },
+        {
+          "user_condition": {
+            "role": "admin"
+          }
+        }
+      ]
+    },
+    "update": {
+      "user_condition": {
+        "role": "admin"
+      }
+    },
+    "delete": {
+      "user_condition": {
+        "role": "admin"
+      }
+    }
+  }
+}

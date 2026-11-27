@@ -1,0 +1,146 @@
+{
+  "name": "ContractServiceRate",
+  "type": "object",
+  "properties": {
+    "organization_id": {
+      "type": "string"
+    },
+    "unit_id": {
+      "type": "string"
+    },
+    "contract_id": {
+      "type": "string"
+    },
+    "service_code": {
+      "type": "string"
+    },
+    "coding_system": {
+      "type": "string",
+      "enum": [
+        "SIGTAP",
+        "TUSS",
+        "internal",
+        "contract"
+      ],
+      "default": "contract"
+    },
+    "procedure_codes": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "rate_kind": {
+      "type": "string",
+      "enum": [
+        "procedure",
+        "exam",
+        "consultation",
+        "visit",
+        "shift",
+        "monthly",
+        "other"
+      ],
+      "default": "procedure"
+    },
+    "requires_patient": {
+      "type": "boolean",
+      "default": true
+    },
+    "service_name": {
+      "type": "string"
+    },
+    "specialty": {
+      "type": "string"
+    },
+    "billing_unit": {
+      "type": "string"
+    },
+    "unit_price": {
+      "type": "number"
+    },
+    "reference_quantity": {
+      "type": "number"
+    },
+    "reference_monthly_value": {
+      "type": "number"
+    },
+    "effective_from": {
+      "type": "string",
+      "format": "date"
+    },
+    "effective_to": {
+      "type": "string",
+      "format": "date"
+    },
+    "source_instrument": {
+      "type": "string"
+    },
+    "source_file_name": {
+      "type": "string"
+    },
+    "notes": {
+      "type": "string"
+    },
+    "status": {
+      "type": "string",
+      "enum": [
+        "active",
+        "cancelled"
+      ],
+      "default": "active"
+    }
+  },
+  "required": [
+    "organization_id",
+    "unit_id",
+    "contract_id",
+    "service_name",
+    "billing_unit",
+    "unit_price",
+    "status"
+  ],
+  "rls": {
+    "read": {
+      "$or": [
+        {
+          "data.organization_id": "{{user.data.organization_id}}"
+        },
+        {
+          "user_condition": {
+            "role": "admin"
+          }
+        }
+      ]
+    },
+    "create": {
+      "$or": [
+        {
+          "data.organization_id": "{{user.data.organization_id}}"
+        },
+        {
+          "user_condition": {
+            "role": "admin"
+          }
+        }
+      ]
+    },
+    "update": {
+      "$or": [
+        {
+          "data.organization_id": "{{user.data.organization_id}}"
+        },
+        {
+          "user_condition": {
+            "role": "admin"
+          }
+        }
+      ]
+    },
+    "delete": {
+      "user_condition": {
+        "role": "admin"
+      }
+    }
+  }
+}

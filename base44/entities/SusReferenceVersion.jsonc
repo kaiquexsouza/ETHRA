@@ -1,0 +1,8 @@
+{
+  "name":"SusReferenceVersion","type":"object","properties":{
+    "organization_id":{"type":"string"},"reference_type":{"type":"string","enum":["SIGTAP","CNES","MIRA","RIRA","SIA","SIH","TISS","other"]},
+    "competence":{"type":"string"},"version":{"type":"string"},"source_url":{"type":"string"},"status":{"type":"string","enum":["pending","synced","failed","superseded"],"default":"pending"},
+    "records_count":{"type":"integer","default":0},"synced_at":{"type":"string","format":"date-time"},"notes":{"type":"string"},"created_by_id":{"type":"string"},"created_at":{"type":"string","format":"date-time"}
+  },"required":["organization_id","reference_type","status","created_by_id","created_at"],
+  "rls":{"read":{"user_condition":{"role":"admin"}},"create":{"user_condition":{"role":"admin"}},"update":{"user_condition":{"role":"admin"}},"delete":{"user_condition":{"role":"admin"}}}
+}

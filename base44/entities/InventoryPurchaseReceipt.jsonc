@@ -1,0 +1,168 @@
+{
+  "name": "InventoryPurchaseReceipt",
+  "type": "object",
+  "properties": {
+    "organization_id": {
+      "type": "string"
+    },
+    "unit_id": {
+      "type": "string"
+    },
+    "receipt_number": {
+      "type": "string"
+    },
+    "purchase_process_id": {
+      "type": "string"
+    },
+    "supplier_id": {
+      "type": "string"
+    },
+    "destination_location_id": {
+      "type": "string"
+    },
+    "invoice_number": {
+      "type": "string"
+    },
+    "invoice_date": {
+      "type": "string",
+      "format": "date"
+    },
+    "invoice_access_key": {
+      "type": "string"
+    },
+    "invoice_total_value": {
+      "type": "number",
+      "default": 0
+    },
+    "quoted_total_value": {
+      "type": "number",
+      "default": 0
+    },
+    "received_total_value": {
+      "type": "number",
+      "default": 0
+    },
+    "price_variance_value": {
+      "type": "number",
+      "default": 0
+    },
+    "match_status": {
+      "type": "string",
+      "enum": [
+        "matched",
+        "divergent"
+      ],
+      "default": "matched"
+    },
+    "divergence_types": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "review_status": {
+      "type": "string",
+      "enum": [
+        "not_required",
+        "pending",
+        "accepted"
+      ],
+      "default": "not_required"
+    },
+    "reviewed_by_id": {
+      "type": "string"
+    },
+    "reviewed_by_name": {
+      "type": "string"
+    },
+    "reviewed_at": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "review_notes": {
+      "type": "string"
+    },
+    "invoice_file_uri": {
+      "type": "string"
+    },
+    "invoice_file_name": {
+      "type": "string"
+    },
+    "invoice_xml_file_uri": {
+      "type": "string"
+    },
+    "invoice_xml_file_name": {
+      "type": "string"
+    },
+    "command_id": {
+      "type": "string"
+    },
+    "received_by_id": {
+      "type": "string"
+    },
+    "received_by_name": {
+      "type": "string"
+    },
+    "received_at": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "notes": {
+      "type": "string"
+    },
+    "status": {
+      "type": "string",
+      "enum": [
+        "posted",
+        "cancelled"
+      ],
+      "default": "posted"
+    }
+  },
+  "required": [
+    "organization_id",
+    "unit_id",
+    "receipt_number",
+    "destination_location_id",
+    "received_by_id",
+    "received_by_name",
+    "received_at",
+    "status"
+  ],
+  "rls": {
+    "read": {
+      "$or": [
+        {
+          "data.organization_id": "{{user.data.organization_id}}"
+        },
+        {
+          "user_condition": {
+            "role": "admin"
+          }
+        }
+      ]
+    },
+    "create": {
+      "$or": [
+        {
+          "data.organization_id": "{{user.data.organization_id}}"
+        },
+        {
+          "user_condition": {
+            "role": "admin"
+          }
+        }
+      ]
+    },
+    "update": {
+      "user_condition": {
+        "role": "admin"
+      }
+    },
+    "delete": {
+      "user_condition": {
+        "role": "admin"
+      }
+    }
+  }
+}

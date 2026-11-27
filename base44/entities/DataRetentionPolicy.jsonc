@@ -1,0 +1,142 @@
+{
+  "name": "DataRetentionPolicy",
+  "type": "object",
+  "properties": {
+    "organization_id": {
+      "type": "string"
+    },
+    "unit_id": {
+      "type": "string"
+    },
+    "data_domain": {
+      "type": "string",
+      "enum": [
+        "clinical",
+        "administrative",
+        "financial",
+        "supplier",
+        "employee",
+        "audit",
+        "contracts",
+        "purchases",
+        "inventory",
+        "governance",
+        "privacy",
+        "billing",
+        "regulation",
+        "hr",
+        "other"
+      ]
+    },
+    "record_type": {
+      "type": "string"
+    },
+    "legal_basis": {
+      "type": "string"
+    },
+    "retention_years": {
+      "type": "number"
+    },
+    "retention_rule": {
+      "type": "string"
+    },
+    "trigger_event": {
+      "type": "string"
+    },
+    "disposal_method": {
+      "type": "string"
+    },
+    "legal_hold_supported": {
+      "type": "boolean",
+      "default": true
+    },
+    "responsible_user_id": {
+      "type": "string"
+    },
+    "review_date": {
+      "type": "string",
+      "format": "date"
+    },
+    "status": {
+      "type": "string",
+      "enum": [
+        "draft",
+        "active",
+        "review",
+        "inactive"
+      ],
+      "default": "draft"
+    },
+    "notes": {
+      "type": "string"
+    },
+    "created_by_id": {
+      "type": "string"
+    },
+    "created_at": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "updated_at": {
+      "type": "string",
+      "format": "date-time"
+    }
+  },
+  "required": [
+    "organization_id",
+    "data_domain",
+    "record_type",
+    "retention_rule",
+    "responsible_user_id",
+    "status"
+  ],
+  "rls": {
+    "read": {
+      "$or": [
+        {
+          "data.organization_id": "{{user.data.organization_id}}"
+        },
+        {
+          "user_condition": {
+            "role": "admin"
+          }
+        }
+      ]
+    },
+    "create": {
+      "$or": [
+        {
+          "data.created_by_id": "{{user.id}}"
+        },
+        {
+          "data.responsible_user_id": "{{user.id}}"
+        },
+        {
+          "user_condition": {
+            "role": "admin"
+          }
+        }
+      ]
+    },
+    "update": {
+      "$or": [
+        {
+          "data.responsible_user_id": "{{user.id}}"
+        },
+        {
+          "data.created_by_id": "{{user.id}}"
+        },
+        {
+          "user_condition": {
+            "role": "admin"
+          }
+        }
+      ]
+    },
+    "delete": {
+      "user_condition": {
+        "role": "admin"
+      }
+    }
+  }
+}
