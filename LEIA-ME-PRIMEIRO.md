@@ -2,8 +2,10 @@
 
 Este pacote reúne o código do **ETHRA Governança / Hospital OS**, exportado em
 28/09/2026, e a implementação local preparada para revisão nos computadores dos
-desenvolvedores. Inclui as 49 telas, o ETHRA Cortex, 27 gateways, 131 schemas ativos,
-servidor local, testes, documentação e build da interface.
+desenvolvedores. Neste checkout, o inventário atual contém 50 telas, o ETHRA Cortex,
+29 gateways e 134 schemas ativos, além do servidor local, testes, documentação e build
+da interface. Esse total inclui dois schemas temporários ainda pendentes de aposentadoria;
+veja a [auditoria de refatoração e migração](docs/REFACTORING_AND_MIGRATION_AUDIT_2026-11-27.md).
 
 ## Demonstração comercial (atualizado em 12/11/2026)
 
@@ -71,8 +73,11 @@ npm run local:check
 npm run check
 ```
 
-A revisão atual está em [REVIEW_2026-09-28.md](docs/REVIEW_2026-09-28.md).
-O comando completo `npm run check` passou: **1.510 testes, zero falhas**, além das
+A revisão de 28/09/2026 em [REVIEW_2026-09-28.md](docs/REVIEW_2026-09-28.md) é um
+registro histórico. A auditoria atual está em
+[REFACTORING_AND_MIGRATION_AUDIT_2026-11-27.md](docs/REFACTORING_AND_MIGRATION_AUDIT_2026-11-27.md).
+O comando completo `npm run check` passou na validação mais recente: **1.615 testes,
+1.614 aprovados e um ignorado** pela ausência do pacote oficial SIGTAP local, além das
 verificações estáticas e do build. Repita a instalação no computador de cada colega.
 
 ## Dados, Cortex e pendências
