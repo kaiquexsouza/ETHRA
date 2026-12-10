@@ -1,0 +1,1 @@
+[{"arquivo":"operations","gravidade":2,"problema":"linha 118: release_asset só barra 'disposed'; ativo 'inactive' vira 'active' sem checar status atual (create_order barra inactive, linha 175)"},{"arquivo":"common","gravidade":1,"problema":"linha 14: reason() só exige texto não vazio e é usada para name/location/descrição, não só justificativa"}]

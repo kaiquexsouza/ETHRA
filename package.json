@@ -18,9 +18,8 @@
     "check": "npm run format:check && npm run check:architecture && npm run check:portability && npm run check:postgres-model && npm run typecheck && npm run lint && npm run check:functions && npm test && npm run build",
     "format:check": "prettier --check \"src/**/*.{js,jsx,ts,tsx,css}\" \"base44/functions/**/*.ts\" \"scripts/*.{mjs,json}\" \"tests/*.mjs\" \"docs/*.md\" README.md AGENTS.md \"*.config.js\" jsconfig.json package.json .prettierrc.json \"server/local/**/*.mjs\"",
     "format": "prettier --write \"src/**/*.{js,jsx,ts,tsx,css}\" \"base44/functions/**/*.ts\" \"scripts/*.{mjs,json}\" \"tests/*.mjs\" \"docs/*.md\" README.md AGENTS.md \"*.config.js\" jsconfig.json package.json .prettierrc.json \"server/local/**/*.mjs\"",
-    "review:package": "node scripts/create-review-package.mjs",
-    "export:portable": "node scripts/create-portable-package.mjs",
     "test": "node --test tests/*.test.mjs",
+    "caracterizar": "node harness/caracterizacao/rodar.mjs",
     "check:ui": "node scripts/check-ui-offline.mjs",
     "local:setup": "node scripts/local-cli.mjs setup",
     "local:demo": "node scripts/seed-local-demo.mjs",
@@ -32,10 +31,8 @@
     "local:user": "node scripts/local-cli.mjs user",
     "local:check": "node --test tests/local-*.test.mjs",
     "local:inventory": "node scripts/local-readiness.mjs",
-    "local:package": "node scripts/create-local-package.mjs",
     "dev:base44": "vite",
-    "build:base44": "vite build",
-    "check:package": "node scripts/check-local-package.mjs"
+    "build:base44": "vite build"
   },
   "dependencies": {
     "@base44/sdk": "^0.8.52",

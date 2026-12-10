@@ -1,0 +1,1 @@
+[{"arquivo":"entry","gravidade":2,"problema":"linha 371: quantity_approved 0 (aceito na linha 295) cai em quantity_requested; item recusado nunca fecha e a requisição fica parcial"}]

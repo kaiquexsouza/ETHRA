@@ -1,0 +1,1 @@
+[{"arquivo":"entry","gravidade":2,"problema":"linha 287: create_patient/update_patient (381) gravam birth_date sem validar data nem futuro; só checam que não está vazio"}]

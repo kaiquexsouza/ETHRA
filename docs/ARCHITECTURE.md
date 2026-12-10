@@ -35,11 +35,14 @@ ETHRA Hospital OS
 │   │   ├── contracts/
 │   │   ├── inventory/
 │   │   ├── governance/
+│   │   ├── finance/
 │   │   ├── privacy/
 │   │   ├── integrations/
 │   │   ├── clinical/
 │   │   ├── regulation/
-│   │   └── billing/
+│   │   ├── billing/
+│   │   ├── queues/
+│   │   └── cortex/                   serviços transversais do assistente
 │   ├── pages/                     composição de telas/rotas
 │   ├── lib/                       infraestrutura transversal
 │   └── hooks/
@@ -88,6 +91,8 @@ SDKs de cloud/banco não entram em pages, components, services ou core. Persist�
 ### Rotas
 
 `src/config/routes.jsx` contém os grupos de rotas protegidas e a associação entre tela e permissão.
+As telas são carregadas sob demanda por rota; `src/App.jsx` fornece o fallback de
+carregamento durante a importação dinâmica.
 
 `src/App.jsx` deve permanecer pequeno: providers, rotas públicas, shell autenticado e montagem das configurações de rota.
 
@@ -115,8 +120,6 @@ O ETHRA não considera Base44 parte do domínio do produto. O runtime frontend �
 O provider atual é `base44`. O build carrega `@base44/vite-plugin` apenas quando esse runtime é selecionado.
 
 No frontend, `npm run check:portability` exige que o SDK Base44 permaneça em `src/platform/adapters/base44/`. No backend, a limitação de empacotamento do Base44 exige um `runtime.ts` local em cada function; esses 20 arquivos são verificados para permanecerem idênticos.
-
-O pacote `npm run export:portable` exporta código, schemas, testes, docs e adapters com manifesto SHA-256, sem banco ou credenciais. Consulte `PORTABILITY_ARCHITECTURE.md`.
 
 ### Data Port
 

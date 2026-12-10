@@ -1,0 +1,1 @@
+[{"arquivo":"contractBalance","gravidade":3,"problema":"linha 9: filtra pagamentos só da competência; módulo Contratos soma todos (ContractDetail.jsx:194) (DIVERGE conhecido)"},{"arquivo":"overviewTools","gravidade":2,"problema":"linha 125: contratos vencendo em ≤60 dias; CriticalAlerts.jsx:35 usa ≤30 (DIVERGE conhecido)"}]

@@ -1,0 +1,4 @@
+[{"arquivo":"entry","gravidade":3,"problema":"linha 60: unitId vem do body e nunca é conferido com as unidades do usuário; fechar/avaliar/importar vale para qualquer unidade da org"},
+{"arquivo":"modules/handlers/imports","gravidade":2,"problema":"linha 563: retorno de faturamento sobrescreve valores e põe lote em 'processed' sem checar status atual (lote fechado) nem unidade"},
+{"arquivo":"modules/handlers/imports","gravidade":2,"problema":"linha 138: commit_import_rows não confere status do job (já processado/em processamento) nem a unidade do job antes de gravar"},
+{"arquivo":"modules/handlers/competence","gravidade":2,"problema":"linha 150: resolve_issue marca crítica como resolvida sem checar status atual 'open', unidade nem competência fechada"}]

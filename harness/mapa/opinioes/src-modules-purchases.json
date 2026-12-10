@@ -1,0 +1,4 @@
+[{"arquivo":"services/purchasePostAwardService","gravidade":2,"problema":"linha 93: menor valor inclui cotações desclassificadas/rascunho; mapa usa só válidas (purchaseService.js:244), alerta pode divergir"},
+{"arquivo":"services/purchaseService","gravidade":2,"problema":"linha 247: marca mapas como superseded antes de usar recommended.id (l.294); sem recomendada, falha após invalidar mapas"},
+{"arquivo":"services/purchaseService","gravidade":2,"problema":"linha 178: subtotal e total vêm da tela e são gravados sem recalcular; frete/desconto sem validação (negativo, total<0)"},
+{"arquivo":"services/purchaseService","gravidade":2,"problema":"linha 341: aprova mapa/cotações sem conferir status do mapa nem permissão; só a movimentação final é assinada"}]

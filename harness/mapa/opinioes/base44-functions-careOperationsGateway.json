@@ -1,0 +1,1 @@
+[{"arquivo":"scheduling","gravidade":2,"problema":"linha 163: set_slot_status reabre oferta cancelada (cancelled->open) sem tabela de transição nem rechecar conflito de horário (create_slot, l.126)"}]

@@ -1,0 +1,1 @@
+[{"arquivo":"entry","gravidade":2,"problema":"linha 162: busca CommandExecution só por command_id, sem organização/ator/tipo; devolve resultado salvo de outra org ou usuário (l.164-169)"},{"arquivo":"entry","gravidade":2,"problema":"linha 277: queue grava source_entity_id e unit_id do payload sem conferir que o documento existe nem que a unidade pertence à organização"}]

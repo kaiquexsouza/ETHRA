@@ -1,0 +1,1 @@
+[{"arquivo":"processTransitionPolicy","gravidade":2,"problema":"linha 224: aprovação da análise não valida patch.status nem responsável; aceita status/campos de decisão arbitrários"},{"arquivo":"processTransitionPolicy","gravidade":2,"problema":"linha 301: avanço de etapa só valida status; coordinator_approval_status, closed_at e rejection_reason do patch passam"}]

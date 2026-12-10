@@ -38,14 +38,11 @@ base44/.app.jsonc
 
 # Local validation output (never export logs or credentials)
 .review/
-review-package/
-portable-package/
 *.tsbuildinfo
 typecheck.out
 !.env.example
 .ethra-local*/
 dist-local/
-local-package/
 !.env.local-server.example
 
 # Public DATASUS reference packages (downloaded by the presenter, not versioned)
@@ -53,3 +50,12 @@ referencias/sigtap/*.zip
 
 # Vídeos e materiais gerados para divulgação (não versionar)
 entregas/
+
+# Diário do harness: contém o que o usuário digitou (captura bruta, não versionar)
+harness/aprendizado/diario/
+
+# Caracterização: saída atual, pacote e log de build (esperado.txt é versionado)
+harness/caracterizacao/.build/
+
+# Cache do Python dos scripts do harness
+__pycache__/

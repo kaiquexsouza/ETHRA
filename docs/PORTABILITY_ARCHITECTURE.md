@@ -1,6 +1,6 @@
 # ETHRA Hospital OS — Arquitetura de Portabilidade
 
-**Revisão:** 21/09/2026  
+**Revisão:** 26/11/2026
 **Status:** Portabilidade 2.0 — Runtime ETHRA + Data Port implementados; alvo PostgreSQL gerado; migração de dados ainda não executada.
 
 ## Objetivo
@@ -63,15 +63,13 @@ O `npm run check` inclui esse gate.
 
 ## Estado atual
 
-Resultado da Portabilidade 1.0:
+Inventário atual:
 
-- 42 services de domínio;
-- 39 services usam diretamente `ethraRuntime`;
-- 49 arquivos frontend usam a fronteira ETHRA;
+- 59 arquivos de services em `src/modules/`;
+- 29 gateways com runtime adapter local;
 - 0 imports legados de `@/api/base44Client`;
 - 0 imports do SDK Base44 fora dos adapters permitidos;
-- 20/20 gateways com runtime adapter local;
-- 0 acoplamentos de provider fora das fronteiras identificadas pelo gate.
+- os gates verificam acoplamentos de provider fora das fronteiras autorizadas.
 
 Nem todo service precisa acessar runtime; services puramente computacionais permanecem provider-neutral por natureza.
 
@@ -102,37 +100,11 @@ Hoje:
 
 `VITE_ETHRA_RUNTIME=base44`
 
-O plugin Base44 é carregado dinamicamente somente nesse runtime.
+O plugin Base44 é carregado dinamicamente somente nesse runtime e fora da Vercel.
+Na Vercel, o runtime continua Base44, mas o plugin de edição/preview do Builder não
+é incluído no bundle estático.
 
 Um runtime futuro poderá ser registrado em `src/platform/runtime.js` sem obrigar Clinical/Finance/Contracts a conhecer sua implementação.
-
-## Export portátil
-
-`npm run export:portable`
-
-Gera uma pasta e um `.tar.gz` em `portable-package/` contendo:
-
-- código fonte;
-- schemas;
-- gateways;
-- adapters;
-- testes;
-- documentação;
-- configurações;
-- manifesto com SHA-256 e metadados de portabilidade.
-
-O exportador exclui:
-
-- banco de dados;
-- credenciais;
-- .env reais;
-- node_modules;
-- .git;
-- logs;
-- builds;
-- artefatos aposentados.
-
-**O pacote portátil não é backup de dados nem implantação pronta.**
 
 ## O que ainda depende de Base44
 
@@ -166,7 +138,7 @@ Estado atual:
 
 ### Fase 3 — Schema/migration target — FOUNDATION IMPLEMENTADA
 
-Os 111 schemas ativos são traduzidos deterministicamente para PostgreSQL por:
+Os 134 schemas ativos são traduzidos deterministicamente para PostgreSQL por:
 
 `npm run generate:postgres-model`
 

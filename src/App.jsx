@@ -1,3 +1,4 @@
+import { Suspense } from 'react';
 import { Toaster } from '@/components/ui/toaster';
 import { QueryClientProvider } from '@tanstack/react-query';
 import { queryClientInstance } from '@/lib/query-client';
@@ -23,44 +24,52 @@ import { AppDialogHost } from '@/components/common/AppDialog';
 function AuthenticatedApp() {
   const { isLoadingAuth, isLoadingPublicSettings, authError } = useAuth();
   if (isLoadingPublicSettings || isLoadingAuth) {
-    return (
-      <div className="fixed inset-0 flex items-center justify-center">
-        <div className="h-8 w-8 animate-spin rounded-full border-4 border-muted border-t-primary" />
-      </div>
-    );
+    return <LoadingScreen />;
   }
   if (authError?.type === 'user_not_registered') return <UserNotRegisteredError />;
 
   return (
-    <Routes>
-      <Route path="/login" element={<Login />} />
-      <Route path="/acesso" element={<Navigate to="/login" replace />} />
-      <Route path="/register" element={<Navigate to="/login" replace />} />
-      <Route path="/signup" element={<Navigate to="/login" replace />} />
-      <Route path="/sign-up" element={<Navigate to="/login" replace />} />
-      <Route path="/forgot-password" element={<ForgotPassword />} />
-      <Route path="/reset-password" element={<ResetPassword />} />
-      <Route element={<ProtectedRoute unauthenticatedElement={<Navigate to="/login" replace />} />}>
-        <Route element={<AppLayout />}>
-          <Route element={<AdminOnlyRoute />}>
-            {ADMIN_ROUTES.map((route) => (
-              <Route key={route.path} path={route.path} element={route.element} />
-            ))}
-          </Route>
-          {PERMISSION_ROUTE_GROUPS.map((group) => (
-            <Route
-              key={group.permission}
-              element={<PermissionRoute permission={group.permission} />}
-            >
-              {group.routes.map((route) => (
+    <Suspense fallback={<LoadingScreen />}>
+      <Routes>
+        <Route path="/login" element={<Login />} />
+        <Route path="/acesso" element={<Navigate to="/login" replace />} />
+        <Route path="/register" element={<Navigate to="/login" replace />} />
+        <Route path="/signup" element={<Navigate to="/login" replace />} />
+        <Route path="/sign-up" element={<Navigate to="/login" replace />} />
+        <Route path="/forgot-password" element={<ForgotPassword />} />
+        <Route path="/reset-password" element={<ResetPassword />} />
+        <Route
+          element={<ProtectedRoute unauthenticatedElement={<Navigate to="/login" replace />} />}
+        >
+          <Route element={<AppLayout />}>
+            <Route element={<AdminOnlyRoute />}>
+              {ADMIN_ROUTES.map((route) => (
                 <Route key={route.path} path={route.path} element={route.element} />
               ))}
             </Route>
-          ))}
+            {PERMISSION_ROUTE_GROUPS.map((group) => (
+              <Route
+                key={group.permission}
+                element={<PermissionRoute permission={group.permission} />}
+              >
+                {group.routes.map((route) => (
+                  <Route key={route.path} path={route.path} element={route.element} />
+                ))}
+              </Route>
+            ))}
+          </Route>
         </Route>
-      </Route>
-      <Route path="*" element={<PageNotFound />} />
-    </Routes>
+        <Route path="*" element={<PageNotFound />} />
+      </Routes>
+    </Suspense>
+  );
+}
+
+function LoadingScreen() {
+  return (
+    <div className="fixed inset-0 flex items-center justify-center">
+      <div className="h-8 w-8 animate-spin rounded-full border-4 border-muted border-t-primary" />
+    </div>
   );
 }
 

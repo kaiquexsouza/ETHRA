@@ -79,10 +79,9 @@ O servidor local foi dividido por responsabilidade:
 5. Para um domínio novo, registre pasta, kernel e responsabilidade dos gateways.
 6. Rode `npm run check`. Para mudanças na infraestrutura local, rode também o
    cenário de login, persistência e documentos no navegador.
-7. Gere o envio com `npm run local:package` e confira com `npm run check:package`.
 
-Não copie `.ethra-local`, `.env.local-server` nem `node_modules` para os colegas.
-O ZIP redistribuível é gerado por lista permitida de arquivos e inclui hashes.
+Compartilhe somente pelo repositório Git. Não versione `.ethra-local`,
+`.env.local-server` nem `node_modules`.
 
 ## Crescimento posterior
 
