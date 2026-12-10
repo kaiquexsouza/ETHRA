@@ -33,6 +33,10 @@ engolidos, sem mudar comportamento visível além das divergências que forem de
   antes e depois de cada grupo; o levantamento do que cada teste cobre fica para a camada 4 (caracterização).
 - **Assinaturas que não mudam** (**PROPOSTA**): nomes de ação e formato de payload/resposta dos 29 gateways; `signedProcessMovement`
   (`src/lib/signedActions.js:70`); `ethraData`/`ethraRuntime`; schemas de `base44/entities/` e `migration/postgres/`; `runtime.ts`.
+- **Assinaturas usadas pela caracterização** (`harness/caracterizacao/alvos.mjs`; mudar nome, parâmetros ou formato de saída quebra
+  `esperado.txt`): `daysUntil(dateString)`, `deadlineLevel(days)`, `deadlineLabel(days)` de `src/lib/deadlines.js`;
+  `calculateContractFinancialSummary(contract, payments)` de `src/modules/contracts/services/contractFinancials.js`, que devolve
+  `{currentValue, totalPaid, totalInvoiced, pendingValue, balance, usedPct, hasCeiling}`. Alvo novo entra nesta lista.
 - **Codificação que se mantém**: UTF-8 sem BOM em todo arquivo versionado; cópia de trabalho com CRLF (`core.autocrlf=true`).
 - **Convenção para código novo** (**PROPOSTA**): nenhum `catch {}`/`.catch(() => {})` sem log ou rethrow; toda gravação confere
   permissão **e unidade** no gateway, valida número/data (`NaN`, data inválida) e o status atual; mudança de processo só por

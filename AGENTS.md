@@ -13,6 +13,7 @@ ETHRA Hospital OS: gestão hospitalar (compras e contratações, contratos, esto
 - Alto risco (exige commit de checkpoint e `npm run check`): RLS, auth, exclusão, assinaturas, schemas em `base44/entities/`, `migration/postgres/`.
 - Base44 será substituído (fases em `docs/PORTABILITY_ARCHITECTURE.md:123-186`): código novo não amplia o acoplamento; SDK só em `src/platform/adapters/base44/` e `base44/functions/*/runtime.ts` (`npm run check:portability`).
 - Mudança de estado de processo só via `signedProcessMovement` (`src/lib/signedActions.js:70`), nunca `Process.update` direto.
+- Nunca editar `harness/caracterizacao/esperado.txt` à mão (nem para passar) e nunca alterar código-fonte ao caracterizar: diferença é mudança pedida (regenerar e revisar o diff) ou regressão (consertar o código).
 - Nunca fixar nomes de pessoas, unidades ou IDs em autorização. Dados `[DEMO]` sempre identificados; documentos administrativos em storage privado; nunca commitar `.env.local`, credenciais ou banco.
 
 ## Mapa
@@ -32,6 +33,7 @@ ETHRA Hospital OS: gestão hospitalar (compras e contratações, contratos, esto
 ## Comandos (Node 24)
 
 - `npm ci`; `npm run dev` (local); `npm run local:setup` e `npm run local:start`; demo: `npm run local:demo`; `npm run build` (`dist-local/`); `npm run build:base44` (`dist/`, Vercel).
+- Caracterização (foto do comportamento atual, inclusive o errado): `npm run caracterizar` (também roda em `npm test`); contrato em `harness/caracterizacao/README.md`, novos casos pelo fluxo `harness/fluxos/caracterizar.md`.
 - `npm test`; `npm run local:check`; `npm run check` (formato, arquitetura, portabilidade, tipos, lint, functions, testes, build).
 
 ## Onde mora cada regra
