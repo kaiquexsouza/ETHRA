@@ -46,6 +46,7 @@ Lista, motivos e mecanismo previsto: `harness/regras/guardioes.md`. Hoje valem s
   (`harness/mapa/dados.js`, abra `harness/mapa/visualizador.html`); plano do ciclo em `harness/mapa/plano.md` (decisões só do dono).
 - Aprendizado: diário `harness/aprendizado/diario/AAAA-MM-DD.md` (fora do git; formato em `harness/papeis/aprendiz.md`) → papel `aprendiz`
   → `harness/aprendizado/licoes/` e `INDICE.md` → fluxo `harness/fluxos/promover.md` (`/promover`: regra, guardião ou teste, só com aprovação).
+- Revisão: papel `revisor` (`harness/papeis/revisor.md`), contexto limpo, lê só o diff e `harness/mapa/plano.md`; devolve BLOQUEIA/ATENÇÃO ou "aprovado".
 
 ## Comandos (Node 24)
 
