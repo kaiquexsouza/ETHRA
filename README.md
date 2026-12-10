@@ -2,10 +2,7 @@
 
 Vai revisar o projeto? Comece por **[LEIA-ME-PRIMEIRO.md](LEIA-ME-PRIMEIRO.md)**.
 
-**Auditoria atual:** [refatoração e migração, 27/11/2026](docs/REFACTORING_AND_MIGRATION_AUDIT_2026-11-27.md).
-Auditoria anterior: [inventário de 26/11/2026](docs/PROJECT_AUDIT_2026-11-26.md).
-Referências históricas: [revisão de 28/09/2026](docs/REVIEW_2026-09-28.md) e
-[guia de desenvolvimento modular](docs/MODULAR_DEVELOPMENT.md).
+Veja também o [guia de desenvolvimento modular](docs/MODULAR_DEVELOPMENT.md).
 
 Para editar as telas: `npm ci` e `npm run dev` (execução local por padrão).
 

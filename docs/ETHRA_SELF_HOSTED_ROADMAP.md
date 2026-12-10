@@ -8,7 +8,7 @@ O servidor hospitalar será definido depois; a implantação terá internet cont
 permite demonstrações a empresas com dados fictícios no próprio código do produto.
 Não importa cadastros de outra aplicação comercial de demonstração.
 
-**Revisão atual:** consulte `REVIEW_2026-09-28.md` e `MODULAR_DEVELOPMENT.md`.
+Consulte também `MODULAR_DEVELOPMENT.md`.
 
 As evidências técnicas obtidas com o runtime local estão em `LOCAL_VALIDATION.md`.
 Há testes de HTTP, SQLite, sessão, arquivos privados e consulta auditada do Cortex;
