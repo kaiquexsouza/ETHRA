@@ -18,7 +18,7 @@ ETHRA Hospital OS: gestão hospitalar (compras e contratações, contratos, esto
 
 ## Nunca
 
-Lista, motivos e mecanismo previsto: `harness/regras/guardioes.md`. Hoje valem só como instrução, exceto o que o `.gitignore` e `npm run check` já barram.
+Lista, motivos e mecanismos: `harness/regras/guardioes.md`. Barrados por hooks (`.claude/settings.json` → `harness/hooks/`), permissões, `.gitattributes` e hook `pre-push` (ligar com `git config core.hooksPath harness/git-hooks`). Bloqueio é para respeitar, nunca para contornar.
 
 - Nunca ler, editar nem commitar `.env`, `.env.*` (exceto `*.example`) ou `base44/.app.jsonc`.
 - Nunca ler nem commitar `.ethra-local*/` (`data.sqlite`, `auth.sqlite`, `ACESSO-*.txt`).
@@ -30,7 +30,7 @@ Lista, motivos e mecanismo previsto: `harness/regras/guardioes.md`. Hoje valem s
 - Nunca rodar CLI de deploy ou de banco (`base44`, `vercel`, `psql`, `DROP`/`TRUNCATE`, aplicar `migration/postgres/*.sql`).
 - Nunca instalar nem remover dependência sem pedido (`npm ci` é livre).
 - Nunca contornar a proteção: `sed -i`, `>`/`>>`, `tee`, `Set-Content`/`Out-File`, `cp`/`mv` ou `node -e`/`python` gravando em arquivo protegido.
-- Nunca regravar os `.cmd` da raiz com LF (são CRLF) nem gravar BOM ou Latin-1 em arquivo do projeto.
+- Nunca regravar os `.cmd` da raiz com LF (saem CRLF pelo `.gitattributes`) nem gravar BOM ou Latin-1 em arquivo do projeto.
 - Nunca commitar `harness/aprendizado/diario/` (nem com `git add -f`); escrita livre só em `harness/aprendizado/`.
 
 ## Mapa
@@ -42,10 +42,12 @@ Lista, motivos e mecanismo previsto: `harness/regras/guardioes.md`. Hoje valem s
 - `base44/functions/<gateway>/`: 29 gateways (`entry.ts` + `runtime.ts`). `base44/entities/`: 134 schemas JSONC, SQL gerado em `migration/postgres/`.
 - `server/local/`: servidor local sem Base44. `scripts/`: checks, syncs, CLI local, seed demo. `tests/`: `node:test`. `docs/`: arquitetura.
 - `harness/`: papéis e regras por área (`harness/regras/`: `src-modules`, `src-pages`, `src-platform`, `base44-functions`, `base44-entities`, `migration-postgres`, `tests`; guardiões em `guardioes.md`). Tudo é UTF-8 sem BOM (verificado): sem regra de codificação.
-- Mapa de qualidade: fluxo `harness/fluxos/mapa.md` (`/mapa`), papel `avaliador`, nota por arquivo em `python harness/scripts/medir.py`
+- Mapa de qualidade: fluxo `harness/fluxos/mapa.md` (`/mapa`), papel `avaliador`, nota por arquivo em `python harness/hooks/medir.py`
   (`harness/mapa/dados.js`, abra `harness/mapa/visualizador.html`); plano do ciclo em `harness/mapa/plano.md` (decisões só do dono).
 - Aprendizado: diário `harness/aprendizado/diario/AAAA-MM-DD.md` (fora do git; formato em `harness/papeis/aprendiz.md`) → papel `aprendiz`
   → `harness/aprendizado/licoes/` e `INDICE.md` → fluxo `harness/fluxos/promover.md` (`/promover`: regra, guardião ou teste, só com aprovação).
+- Hooks (`.claude/settings.json`, scripts em `harness/hooks/`): `lembrar` (início), `diario` (mensagem e falha), `guarda` (antes de editar ou rodar comando),
+  `verificar` (depois de editar), `cobrar` e `testar` (fim do turno). Sem hooks, siga "Como começar toda sessão" à mão.
 - Revisão: papel `revisor` (`harness/papeis/revisor.md`), contexto limpo, lê só o diff e `harness/mapa/plano.md`; devolve BLOQUEIA/ATENÇÃO ou "aprovado".
 
 ## Comandos (Node 24)

@@ -28,7 +28,7 @@ Não corrige nada, não executa comandos e só grava o JSON de saída. Use um mo
 
 ## O que NÃO relatar
 
-- O que o script `harness/scripts/medir.py` já mede: catch vazio, consulta montada por concatenação, acesso a `ethraData`/SDK fora da
+- O que o script `harness/hooks/medir.py` já mede: catch vazio, consulta montada por concatenação, acesso a `ethraData`/SDK fora da
   camada, rotina longa, arquivo grande, código copiado, segredo fixo.
 - Estilo, formatação, falta de teste, código morto, performance, sugestões de melhoria, riscos hipotéticos ("poderia", "se um dia").
 - Arquivos fora da medição: `src/components/ui/**` (shadcn), `*.d.ts`, `*.generated.ts`, `cortexGateway/generatedKnowledge.ts`,

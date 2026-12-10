@@ -1,0 +1,45 @@
+{
+  "permissions": {
+    "allow": ["Edit(/harness/aprendizado/**)"],
+    "deny": [
+      "Read(.env)",
+      "Read(.env.*)",
+      "Read(!.env.example)",
+      "Read(!.env.local-server.example)",
+      "Read(/base44/.app.jsonc)",
+      "Read(/.ethra-local*/**)",
+      "Bash(git push *)"
+    ]
+  },
+  "hooks": {
+    "SessionStart": [
+      { "hooks": [{ "type": "command", "command": "python \"${CLAUDE_PROJECT_DIR}/harness/hooks/lembrar.py\"", "timeout": 10 }] }
+    ],
+    "UserPromptSubmit": [
+      { "hooks": [{ "type": "command", "command": "python \"${CLAUDE_PROJECT_DIR}/harness/hooks/diario.py\"", "timeout": 10 }] }
+    ],
+    "PostToolUseFailure": [
+      { "hooks": [{ "type": "command", "command": "python \"${CLAUDE_PROJECT_DIR}/harness/hooks/diario.py\"", "timeout": 10 }] }
+    ],
+    "PreToolUse": [
+      {
+        "matcher": "Bash|PowerShell|Edit|Write|MultiEdit|NotebookEdit",
+        "hooks": [{ "type": "command", "command": "python \"${CLAUDE_PROJECT_DIR}/harness/hooks/guarda.py\"", "timeout": 15 }]
+      }
+    ],
+    "PostToolUse": [
+      {
+        "matcher": "Edit|Write|MultiEdit|NotebookEdit",
+        "hooks": [{ "type": "command", "command": "python \"${CLAUDE_PROJECT_DIR}/harness/hooks/verificar.py\"", "timeout": 20 }]
+      }
+    ],
+    "Stop": [
+      {
+        "hooks": [
+          { "type": "command", "command": "python \"${CLAUDE_PROJECT_DIR}/harness/hooks/cobrar.py\"", "timeout": 10 },
+          { "type": "command", "command": "python \"${CLAUDE_PROJECT_DIR}/harness/hooks/testar.py\"", "timeout": 300 }
+        ]
+      }
+    ]
+  }
+}

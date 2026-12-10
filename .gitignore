@@ -56,3 +56,6 @@ harness/aprendizado/diario/
 
 # Caracterização: saída atual, pacote e log de build (esperado.txt é versionado)
 harness/caracterizacao/.build/
+
+# Cache do Python dos scripts do harness
+__pycache__/

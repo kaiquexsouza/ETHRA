@@ -2,10 +2,10 @@
 """medir: nota de qualidade por arquivo do ETHRA, para acompanhar entre ciclos.
 
 Uso (da raiz do projeto ou de qualquer lugar):
-  python harness/scripts/medir.py [RAIZ]            grava harness/mapa/dados.js e imprime o resumo
-  python harness/scripts/medir.py [RAIZ] --pastas   lista as pastas que o fluxo mapa entrega aos avaliadores
-  python harness/scripts/medir.py [RAIZ] --itens    também lista cada item medido (tipo, arquivo:linha)
-  python harness/scripts/medir.py [RAIZ] --area src/pages   mede só um prefixo (mapa por área)
+  python harness/hooks/medir.py [RAIZ]            grava harness/mapa/dados.js e imprime o resumo
+  python harness/hooks/medir.py [RAIZ] --pastas   lista as pastas que o fluxo mapa entrega aos avaliadores
+  python harness/hooks/medir.py [RAIZ] --itens    também lista cada item medido (tipo, arquivo:linha)
+  python harness/hooks/medir.py [RAIZ] --area src/pages   mede só um prefixo (mapa por área)
 
 Sem dependências. Determinístico: mesma entrada, mesma saída (nada de data, hora ou ordem do disco).
 Mede só o que é contável; a opinião dos agentes entra por harness/mapa/opinioes/*.json.
@@ -585,9 +585,15 @@ def medir(raiz, area='', itens=False):
                       'usa': sorted({nomes[i] for i in imports if i in nomes and i != a}),
                       '_pontos': pontos})
 
-    # limite de blocos do visualizador
+    # limite de blocos do visualizador: a mesma conta de montarCidade (visualizador.html): chão, um lote por arquivo,
+    # uma torre a cada ~11 linhas de rotina e, sobre cada torre, uma faísca a cada 34 pontos de `ruim`.
     def blocos_total():
-        return len(units) + sum(max(1, int(r['linhas'] / 11 + 0.5)) for u in units for r in u['rotinas'])
+        total = 1 + len(units)
+        for u in units:
+            for r in u['rotinas']:
+                torres = max(1, int(r['linhas'] / 11 + 0.5))
+                total += torres * (1 + int(r['ruim'] // 34))
+        return total
     fator = 1.0
     if blocos_total() >= MAX_BLOCOS:
         for u in units:

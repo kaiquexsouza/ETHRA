@@ -1,6 +1,6 @@
 # Plano do ciclo: mapa de qualidade
 
-> Medição de 2026-12-10 (`python harness/scripts/medir.py`, opiniões de 47 avaliadores). Tudo marcado **PROPOSTA** ainda não foi
+> Medição de 2026-12-10 (`python harness/hooks/medir.py`, opiniões de 47 avaliadores). Tudo marcado **PROPOSTA** ainda não foi
 > decidido pelo dono do projeto: aprovar, trocar ou riscar antes de começar.
 
 ## Objetivo do ciclo
@@ -47,7 +47,7 @@ engolidos, sem mudar comportamento visível além das divergências que forem de
 - **Erro engolido** (54 em 37 arquivos): `AuthContext.jsx` 4, `supplierService.js` 3; 2 cada em `financialCoreGateway`,
   `inventoryCountGateway`, `inventoryGateway`, `inventoryRequestGateway`, `privacyGateway`, `secureProcessAction`,
   `transparencyGateway`, `workTasksGateway` (todos `entry.ts`), `server/local/server.mjs`, `CriticalAlerts.jsx`,
-  `inboxNoticeMemory.js`, `purchaseAttestationClient.js`; 1 cada em mais 23 (lista: `python harness/scripts/medir.py --itens`).
+  `inboxNoticeMemory.js`, `purchaseAttestationClient.js`; 1 cada em mais 23 (lista: `python harness/hooks/medir.py --itens`).
 - **Cópia** (4): `transparencyGateway/entry.ts` 43%, `workTasksGateway/entry.ts` 26%, `contractDocumentGateway/entry.ts` 24%
   (trechos iguais a `secureAudit/auditLedger.ts` e a outros gateways); `assetMaintenanceGateway/command.ts` 83% igual a
   `careOperationsGateway/common.ts`.

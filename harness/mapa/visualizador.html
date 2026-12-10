@@ -260,6 +260,7 @@ function montarCidade(units, largura, fundo) {
       });
     });
   });
+  faiscas.splice(Math.max(0, Blocos.total - caixas.length)); // sem bloco livre no motor: menos faíscas, nunca travar
   faiscas.forEach(f => { f.i = caixa(f.x, f.h + .4, f.z, .13, .13, .13, f.c, 1.4, .6); });
   const animar = t => { for (const f of faiscas) { const u = (t * .12 + f.fase) % 1, a = f.giro + t * .35;
     Blocos.mover(f.i, [f.x + Math.cos(a) * f.raio, f.h + u * 2.6, f.z + Math.sin(a) * f.raio]); } };
@@ -332,7 +333,7 @@ function mover(dx, dy) {
 const zoom = f => Blocos.camera({dist: Math.min(150, Math.max(8, Blocos.camT.dist * f))});
 
 (async () => {
-  if (!D) { $('#painel').innerHTML = '<h2>Sem dados</h2><p>Rode o script medir (harness/scripts/).</p>'; return; }
+  if (!D) { $('#painel').innerHTML = '<h2>Sem dados</h2><p>Rode o script medir (harness/hooks/).</p>'; return; }
   const c = $('#mundo');
   await Blocos.iniciar(c, WASM_B64);
   Blocos.ajustar({agil: 11, nevoa: 110});

@@ -1,18 +1,18 @@
 # Fluxo: mapa
 
-Nota de qualidade por arquivo e por pasta, para acompanhar entre ciclos. Junta o que se mede (`harness/scripts/medir.py`)
+Nota de qualidade por arquivo e por pasta, para acompanhar entre ciclos. Junta o que se mede (`harness/hooks/medir.py`)
 com o que só se julga lendo (papel `avaliador`). **Não corrige código.**
 
 ## Passos
 
-1. Liste as pastas: `python harness/scripts/medir.py --pastas`. Cada linha traz a pasta e o JSON de saída;
+1. Liste as pastas: `python harness/hooks/medir.py --pastas`. Cada linha traz a pasta e o JSON de saída;
    a última linha (`#`) lista as pastas pequenas demais para avaliar.
 2. Apague `harness/mapa/opinioes/*.json`, para o mapa refletir só esta rodada (o ciclo anterior fica no git).
 3. Rode um `avaliador` (`harness/papeis/avaliador.md`) por pasta, todos em paralelo numa só mensagem se a ferramenta permitir,
    senão em sequência. Mensagem para cada um: `Pasta: <pasta>. Grave em: <json>.`
    Sem subagente nativo: o papel colado numa nova sessão, uma pasta por vez.
 4. Espere todos terminarem. Pasta sem JSON: rode o avaliador dela mais uma vez; se falhar de novo, siga e cite no resumo.
-5. Rode `python harness/scripts/medir.py`. Avisos de JSON inválido ou arquivo não encontrado aparecem no início: cite-os no resumo.
+5. Rode `python harness/hooks/medir.py`. Avisos de JSON inválido ou arquivo não encontrado aparecem no início: cite-os no resumo.
 6. Abra `harness/mapa/visualizador.html` (Windows: `start "" harness/mapa/visualizador.html`; macOS: `open`; Linux: `xdg-open`).
    Funciona com duplo clique e sem internet; lê `harness/mapa/dados.js`.
 7. Responda em até 10 linhas: nota geral (e a anterior, se `harness/mapa/plano.md` tiver), nº de arquivos vermelhos,
