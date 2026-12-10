@@ -1,53 +1,40 @@
 # AGENTS.md
 
-## Project Context
+ETHRA Hospital OS: gestão hospitalar (compras e contratações, contratos, estoque, fornecedores, governança, LGPD; prontuário, regulação e faturamento SUS em homologação). Frontend React + Vite em `src/`; backend em gateways Deno (`base44/functions/`); roda em Base44 ou localmente (`server/local/`). Visão completa: `README.md` e `docs/ARCHITECTURE.md`.
 
-This is the ETHRA Hospital OS repository. It currently runs on Base44 through provider adapters, but Base44 is not part of the business-domain architecture. Treat it as user-owned application code, keep changes focused on the user's request, and preserve existing project conventions.
+## Não mexer sem pedido explícito
 
-Start with `README.md` and then read `docs/ARCHITECTURE.md`, `docs/DEVELOPER_PLAYBOOK.md`, and `docs/DATA_MODEL.md` before structural or business-rule changes.
+- Projeto legado: duplicação e código morto existentes são conhecidos. Não corrigir nada fora do pedido.
+- Alto risco (exige commit de checkpoint e `npm run check`): RLS, auth, exclusão, assinaturas, schemas em `base44/entities/`, `migration/postgres/`.
+- Base44 será substituído (fases em `docs/PORTABILITY_ARCHITECTURE.md:123-186`): código novo não amplia o acoplamento; SDK só em `src/platform/adapters/base44/` e `base44/functions/*/runtime.ts` (`npm run check:portability`).
+- Mudança de estado de processo só via `signedProcessMovement` (`src/lib/signedActions.js:70`), nunca `Process.update` direto.
+- Nunca fixar nomes de pessoas, unidades ou IDs em autorização. Dados `[DEMO]` sempre identificados; documentos administrativos em storage privado; nunca commitar `.env.local`, credenciais ou banco.
 
-## Base44 References
+## Mapa
 
-- CLI overview: https://docs.base44.com/developers/references/cli/get-started/overview.md
-- Agent skills: https://docs.base44.com/developers/backend/overview/skills.md
+- `src/pages/`: telas; sem regra de negócio e sem `ethraData`. `src/config/`: rotas, menu, landing por permissão.
+- `src/modules/<domínio>/`: `config/` (status, fluxos), `services/` (dados via runtime), `components/`.
+- `src/platform/`: runtime e Data Port neutros; SDK de provider só em `src/platform/adapters/`.
+- `src/lib/`: utilidades compartilhadas (prazos, assinatura, arquivos privados). `src/cortex/`: UI do assistente Cortex.
+- `base44/functions/<gateway>/`: 29 gateways (`entry.ts` + `runtime.ts`). `base44/entities/`: 134 schemas JSONC, SQL gerado em `migration/postgres/`.
+- `server/local/`: servidor local sem Base44. `scripts/`: checks, syncs, CLI local, seed demo. `tests/`: `node:test`. `docs/`: arquitetura.
+- `harness/`: papéis e regras por área (`harness/regras/`: `src-modules`, `src-pages`, `src-platform`, `base44-functions`, `base44-entities`, `tests`). Tudo é UTF-8 sem BOM (verificado): sem regra de codificação.
 
-If your agent supports Agent Skills, install or update Base44 skills before Base44-specific work:
+## Comandos (Node 24)
 
-```bash
-npx skills add base44/skills
-```
+- `npm ci`; `npm run dev` (local); `npm run local:setup` e `npm run local:start`; demo: `npm run local:demo`; `npm run build` (`dist-local/`); `npm run build:base44` (`dist/`, Vercel).
+- `npm test`; `npm run local:check`; `npm run check` (formato, arquitetura, portabilidade, tipos, lint, functions, testes, build).
 
-## Key Files
+## Onde mora cada regra
 
-- `src/`: frontend application source.
-- `src/platform/runtime.js`: provider-neutral frontend runtime boundary.
-- `src/platform/adapters/base44/`: current Base44 frontend adapter.
-- `base44/functions/<gateway>/runtime.ts`: local server-side provider adapter required by Base44 packaging.
-- `src/api/base44Client.js`: deprecated compatibility shim; do not import it in new code.
-- `vite.config.js`: Vite config with runtime-selective provider plugin loading.
-- `.env.local`: local-only environment values; never commit secrets.
+- Itens marcados DIVERGE são bugs conhecidos, com correção planejada para depois do harness: não corrigir sem pedido.
+- Etapas de processo: transições e permissões gravadas em `base44/functions/secureProcessAction/processTransitionPolicy.ts:44`; ordem e labels só exibidos em `src/modules/processes/config/processConfig.js:53` (mapa de etapas em :206).
+- Teto de contrato: excedente gravado em `base44/functions/billingGateway/modules/contractFlow.ts:222` e `base44/functions/contractFinanceGateway/entry.ts:507` (mesma fórmula: `ContractMonthlyLimit` ou `monthly_ceiling`).
+  - DIVERGE: `src/modules/contracts/services/contractFinancials.js:20` (só exibe) ignora `ContractMonthlyLimit` e soma todos os pagamentos em `ContractDetail.jsx:194` e `ContractsRegistry.jsx:1056`; o Cortex soma só os do mês (`cortexGateway/contractBalance.ts:9`). Uso limitado a 100% (`contractFinancials.js:26`) vs 130% (`ContractFinanceDashboard.jsx:467`).
+- Vencimentos: faixas 30/60/90 em `src/lib/deadlines.js:9`; recopiadas em `src/pages/Dashboard.jsx:413`. DIVERGE: Cortex lista contrato vencendo em ≤60 dias (`cortexGateway/overviewTools.ts:125`); o alerta crítico usa ≤30 (`src/components/app/CriticalAlerts.jsx:35`).
+- Certidão de fornecedor: status gravado em `base44/functions/supplierComplianceGateway/entry.ts:11`, fim do dia em UTC (:8). DIVERGE: `src/modules/suppliers/services/supplierComplianceService.js:44` usa fim do dia local (:40) e `Dashboard.jsx:142` usa meia-noite local (`deadlines.js:1`): pode diferir 1 dia.
+- Documentos obrigatórios de contrato: `src/modules/contracts/config/contractConfig.js:84`. Modelo financeiro sugerido por código de unidade: `contractConfig.js:33`.
 
-## ETHRA Guardrails
+## Como investigar (obrigatório)
 
-- Never hardcode employee names, approvers, unit names, or organization-specific IDs in authorization logic.
-- New business code must depend on `ethraRuntime` for auth/functions/integrations and `ethraData` for persistence, not on `@base44/sdk`, `@/api/base44Client` or `ethraRuntime.entities`.
-- Provider SDK imports belong only in `src/platform/adapters/<provider>/`, Data Port adapters, or the local server runtime adapter enforced by `npm run check:portability`.
-- Pages/components must not import `ethraData`; data access belongs in module services.
-- Process state changes, approvals, returns, corrections, and relevant business actions must preserve auditability through the existing signed-action pattern.
-- Do not bypass `signedProcessMovement` with direct `Process.update` for auditable workflow changes.
-- Administrative documents must remain in private storage unless there is an explicit public-publication workflow.
-- Reuse central process rules from `src/modules/processes/config/processConfig.js`.
-- Reuse central contract rules from `src/modules/contracts/config/contractConfig.js`.
-- Reuse contract financial calculations from `src/modules/contracts/services/contractFinancials.js`.
-- Do not duplicate status/stage/document maps inside pages.
-- Changes to RLS, auth, deletion, signatures, or schemas are high-risk and require a checkpoint/commit plus build verification.
-- Keep `[DEMO]` data visibly identified and never fabricate real administrative PDFs.
-
-## Working Notes
-
-- In the remote Base44 sandbox, resource writes auto-sync. Do not run deploy/push commands there.
-- For an external static review, start with `npm ci` and `npm run check`.
-- Local runtime instructions depend on whether this is a Builder app or a CLI backend project. Follow the reviewed README; do not assume local frontend means isolated data.
-- Run the relevant checks from `package.json` before finishing code changes.
-- Preserve the explicit retirement inventory; cloud schemas may be rematerialized. Source cleanup does not prove remote data deletion.
-- Share the project only through the Git repository; never commit credentials or database contents.
+Pergunta ou levantamento sobre o sistema se responde delegando ao papel `explorador` (`harness/papeis/explorador.md`): no máximo 3 em paralelo, um assunto cada, respondendo só com o que eles devolverem, sem ler código na janela principal nem reconferir os arquivos. Sem suporte a delegação, buscar só o necessário. Para alterar código, ler só os arquivos que vai editar.
