@@ -1,0 +1,1 @@
+[{"arquivo":"entry","gravidade":1,"problema":"linha 232: federal marca 'expiring' mesmo vencida (days<0); persistInfoSimples (l.502) e certificateStatus (l.16) dão 'expired'"},{"arquivo":"entry","gravidade":1,"problema":"linha 687: ação daily_status grava certidões e consulta APIs externas; o nome sugere só leitura (como 'status', l.596)"}]

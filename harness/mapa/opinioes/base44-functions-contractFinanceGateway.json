@@ -1,0 +1,1 @@
+[{"arquivo":"entry","gravidade":3,"problema":"linha 520-552: reconcile_production regrava status 'reconciled' sem checar existing; conciliação paga/enviada ao financeiro volta atrás"}]

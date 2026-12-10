@@ -1,0 +1,1 @@
+[{"arquivo":"inventoryService","gravidade":3,"problema":"linha 303: quantity_approved 0 cai em quantity_requested (||) e entrega o pedido; approve (l.296) usa ?? e grava 0; gateway l.371 igual"}]

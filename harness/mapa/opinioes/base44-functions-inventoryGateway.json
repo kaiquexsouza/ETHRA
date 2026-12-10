@@ -1,0 +1,1 @@
+[{"arquivo":"entry","gravidade":3,"problema":"linhas 404-411, 486-489, 549-553: issue/adjustment/transfer não conferem organização/unidade de estoque e produto (receipt confere, l.297)"},{"arquivo":"entry","gravidade":2,"problema":"linhas 485-503: adjustment altera saldo de produto com lote/validade sem ajustar InventoryBatch; issue e transfer exigem lote (l.413, 589)"}]

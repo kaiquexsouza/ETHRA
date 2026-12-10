@@ -19,6 +19,8 @@ ETHRA Hospital OS: gestão hospitalar (compras e contratações, contratos, esto
 - `base44/functions/<gateway>/`: 29 gateways (`entry.ts` + `runtime.ts`). `base44/entities/`: 134 schemas JSONC, SQL gerado em `migration/postgres/`.
 - `server/local/`: servidor local sem Base44. `scripts/`: checks, syncs, CLI local, seed demo. `tests/`: `node:test`. `docs/`: arquitetura.
 - `harness/`: papéis e regras por área (`harness/regras/`: `src-modules`, `src-pages`, `src-platform`, `base44-functions`, `base44-entities`, `tests`). Tudo é UTF-8 sem BOM (verificado): sem regra de codificação.
+- Mapa de qualidade: fluxo `harness/fluxos/mapa.md` (`/mapa`), papel `avaliador`, nota por arquivo em `python harness/scripts/medir.py`
+  (`harness/mapa/dados.js`, abra `harness/mapa/visualizador.html`); plano do ciclo em `harness/mapa/plano.md` (decisões só do dono).
 
 ## Comandos (Node 24)
 

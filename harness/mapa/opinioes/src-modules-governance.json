@@ -1,0 +1,7 @@
+[
+{"arquivo":"services/amendmentService","gravidade":3,"problema":"linha 44: cria emenda e fonte sem checar permissão; accountability.manage só na tela e RLS só exige responsible_user_id=eu"},
+{"arquivo":"services/amendmentService","gravidade":2,"problema":"linha 115: atualiza emenda/fonte (valor aprovado, status) sem permissão nem validar número; RLS libera só por responsible_user_id"},
+{"arquivo":"services/governanceService","gravidade":2,"problema":"linha 58: createPartnership/WorkPlan/Goal/Cycle/Funding gravam sem checar permissão ou existência do vínculo; só a tela filtra canManage"},
+{"arquivo":"services/governanceService","gravidade":2,"problema":"linha 280: vínculo de execução grava allocated_value sem validar parceria existente, unidade do usuário, nem valor negativo ou NaN"},
+{"arquivo":"services/complianceService","gravidade":2,"problema":"linha 12: cria exigência e registra evidência sem checar permissão no serviço; Compliance.jsx só usa effectiveIsAdmin e não valida campos"}
+]

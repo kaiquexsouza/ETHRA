@@ -1,0 +1,4 @@
+[{"arquivo":"contracts/ContractQuotationManager","gravidade":2,"problema":"linhas 61-67,115: menor valor global escolhido na tela e enviado ao service, que grava recommended_quotation_id sem recalcular (contractProcessService.js:87)"},
+{"arquivo":"purchases/PurchaseQuotationManager","gravidade":2,"problema":"linhas 90-100,108-115: total (subtotal+frete-desconto) e recomendada calculados na tela; service grava total_value recebido (purchaseService.js:200)"},
+{"arquivo":"contracts/ContractQuotationManager","gravidade":2,"problema":"linhas 83-147: sem checar permissão; service grava mapa/proposta via ethraData sem gateway (contractProcessService.js:137-148); só o pai valida contract.manage"},
+{"arquivo":"contracts/ContractProcessFlow","gravidade":2,"problema":"linhas 654-659: ContractSteps mapeia renewal/closed para contract_monitoring; getProcessDisplayStage (processConfig.js:206) os mantém; etapas redefinidas localmente"}]
