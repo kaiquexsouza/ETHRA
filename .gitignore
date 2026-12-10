@@ -50,3 +50,6 @@ referencias/sigtap/*.zip
 
 # Vídeos e materiais gerados para divulgação (não versionar)
 entregas/
+
+# Diário do harness: contém o que o usuário digitou (captura bruta, não versionar)
+harness/aprendizado/diario/

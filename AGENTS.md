@@ -2,6 +2,11 @@
 
 ETHRA Hospital OS: gestão hospitalar (compras e contratações, contratos, estoque, fornecedores, governança, LGPD; prontuário, regulação e faturamento SUS em homologação). Frontend React + Vite em `src/`; backend em gateways Deno (`base44/functions/`); roda em Base44 ou localmente (`server/local/`). Visão completa: `README.md` e `docs/ARCHITECTURE.md`.
 
+## Como começar toda sessão
+
+- Leia `harness/aprendizado/INDICE.md` (lições aprendidas, uma por linha) e abra a lição de `harness/aprendizado/licoes/` relacionada à tarefa.
+- Ao fim do trabalho, se `harness/aprendizado/diario/` tiver itens `- [ ]`, acione o papel `aprendiz` (`harness/papeis/aprendiz.md`) antes de encerrar.
+
 ## Não mexer sem pedido explícito
 
 - Projeto legado: duplicação e código morto existentes são conhecidos. Não corrigir nada fora do pedido.
@@ -21,6 +26,8 @@ ETHRA Hospital OS: gestão hospitalar (compras e contratações, contratos, esto
 - `harness/`: papéis e regras por área (`harness/regras/`: `src-modules`, `src-pages`, `src-platform`, `base44-functions`, `base44-entities`, `tests`). Tudo é UTF-8 sem BOM (verificado): sem regra de codificação.
 - Mapa de qualidade: fluxo `harness/fluxos/mapa.md` (`/mapa`), papel `avaliador`, nota por arquivo em `python harness/scripts/medir.py`
   (`harness/mapa/dados.js`, abra `harness/mapa/visualizador.html`); plano do ciclo em `harness/mapa/plano.md` (decisões só do dono).
+- Aprendizado: diário `harness/aprendizado/diario/AAAA-MM-DD.md` (fora do git; formato em `harness/papeis/aprendiz.md`) → papel `aprendiz`
+  → `harness/aprendizado/licoes/` e `INDICE.md` → fluxo `harness/fluxos/promover.md` (`/promover`: regra, guardião ou teste, só com aprovação).
 
 ## Comandos (Node 24)
 
