@@ -4,8 +4,7 @@
 fora do Base44, primeiro no próprio computador e nos computadores dos desenvolvedores.
 O servidor hospitalar será definido depois; a implantação terá internet controlada.
 
-**Ponto de partida:** snapshot do código principal de 28/09/2026, com proveniência em
-`ORIGIN-MANIFEST.json`. Não é exportação do banco institucional. Esta edição
+**Ponto de partida:** snapshot do código principal de 28/09/2026. Não é exportação do banco institucional. Esta edição
 permite demonstrações a empresas com dados fictícios no próprio código do produto.
 Não importa cadastros de outra aplicação comercial de demonstração.
 

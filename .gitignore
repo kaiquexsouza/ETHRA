@@ -38,14 +38,11 @@ base44/.app.jsonc
 
 # Local validation output (never export logs or credentials)
 .review/
-review-package/
-portable-package/
 *.tsbuildinfo
 typecheck.out
 !.env.example
 .ethra-local*/
 dist-local/
-local-package/
 !.env.local-server.example
 
 # Public DATASUS reference packages (downloaded by the presenter, not versioned)

@@ -50,6 +50,4 @@ npx skills add base44/skills
 - Local runtime instructions depend on whether this is a Builder app or a CLI backend project. Follow the reviewed README; do not assume local frontend means isolated data.
 - Run the relevant checks from `package.json` before finishing code changes.
 - Preserve the explicit retirement inventory; cloud schemas may be rematerialized. Source cleanup does not prove remote data deletion.
-- Use `npm run review:package` for a source-only private handoff.
-- Use `npm run export:portable` for the provider-portability package. It is code/schema only, not a database export.
-- Never publish source archives in public/ or include credentials/database contents.
+- Share the project only through the Git repository; never commit credentials or database contents.

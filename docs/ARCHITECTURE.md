@@ -121,8 +121,6 @@ O provider atual é `base44`. O build carrega `@base44/vite-plugin` apenas quand
 
 No frontend, `npm run check:portability` exige que o SDK Base44 permaneça em `src/platform/adapters/base44/`. No backend, a limitação de empacotamento do Base44 exige um `runtime.ts` local em cada function; esses 20 arquivos são verificados para permanecerem idênticos.
 
-O pacote `npm run export:portable` exporta código, schemas, testes, docs e adapters com manifesto SHA-256, sem banco ou credenciais. Consulte `PORTABILITY_ARCHITECTURE.md`.
-
 ### Data Port
 
 `src/platform/data/` define o contrato de persistência do produto. Services de domínio usam `ethraData` e não `ethraRuntime.entities`.

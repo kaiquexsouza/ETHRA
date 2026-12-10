@@ -185,10 +185,8 @@ apenas porque sua página abriu.
 ## Proveniência e compartilhamento
 
 A base da entrega é o snapshot privado de 28/09/2026 do ETHRA Governança principal.
-`MANIFEST.json` conserva a proveniência do export original; ele não certifica alterações
-feitas depois. O inventário local produz outro fingerprint para as fontes atuais.
-O pacote para os desenvolvedores deve gerar seu próprio manifesto e excluir
-`.ethra-local`, `.env` reais, credenciais, logs com dados e documentos privados.
+O projeto é compartilhado somente pelo repositório Git. Não versione `.ethra-local`,
+`.env` reais, credenciais, logs com dados nem documentos privados.
 
 Compartilhe somente o pacote de fontes e instruções por um canal privado. Cada
 desenvolvedor executa a preparação em sua máquina. Atualizações futuras no Base44

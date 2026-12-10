@@ -31,15 +31,10 @@ na nuvem**. Apagar `.jsonc` no repositório e apagar uma entidade persistida sã
 diferentes. Esta entrega não realizou uma nova exclusão de dados institucionais,
 demonstrativos ou relatórios históricos.
 
-Para manter os pacotes de revisão/portabilidade previsíveis:
+Para manter o inventário de schemas previsível:
 
 - `check:architecture` relata esses arquivos legados como avisos explícitos, sem
   tratar arquivos listados como schemas ativos do runtime local.
-- `review:package` e `export:portable` excluem os caminhos listados, sem apagar o banco remoto.
-- `MANIFEST.json` informa exatamente os arquivos incluídos e os hashes.
-
-`local:package` inclui os arquivos encontrados nas pastas de origem; não é um pacote
-filtrado pelo inventário de aposentadoria. Revise seu conteúdo antes de compartilhar.
 
 Não reutilizar essas tabelas nem reativar o LAB. A limpeza física de metadados/dados
 na plataforma precisa de uma migração administrativa específica, com inventário,

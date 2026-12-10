@@ -3,7 +3,6 @@ dist/
 .output/
 .vite/
 .review/
-review-package/
 base44/entities/
 src/components/ui/
 src/pages/Register.jsx

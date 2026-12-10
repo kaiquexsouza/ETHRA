@@ -1,6 +1,6 @@
 # ETHRA Hospital OS
 
-Recebeu este pacote para revisão? Comece por **[LEIA-ME-PRIMEIRO.md](LEIA-ME-PRIMEIRO.md)**.
+Vai revisar o projeto? Comece por **[LEIA-ME-PRIMEIRO.md](LEIA-ME-PRIMEIRO.md)**.
 
 **Auditoria atual:** [refatoração e migração, 27/11/2026](docs/REFACTORING_AND_MIGRATION_AUDIT_2026-11-27.md).
 Auditoria anterior: [inventário de 26/11/2026](docs/PROJECT_AUDIT_2026-11-26.md).
@@ -91,10 +91,9 @@ organiza a validação de todos os módulos e a futura implantação hospitalar.
 ```bash
 npm run local:check
 npm run local:inventory
-npm run local:package
 ```
 
-Compartilhe o ZIP gerado por `local:package`. Não compartilhe `.ethra-local`, arquivos
+Compartilhe o projeto somente pelo repositório Git. Não versione `.ethra-local`, arquivos
 `.env` reais nem senhas. O Cortex consulta o banco local; IA externa exige configuração
 do servidor. Convites/recuperação por e-mail e integrações externas não configuradas
 retornam indisponibilidade explícita. Contas locais podem ser criadas/recuperadas com
@@ -147,8 +146,6 @@ plataforma; a execução das functions em Deno não faz parte do comando de vali
 | `npm run build`                   | Build local de desenvolvimento, em `dist-local`                                                                         |
 | `npm run build:base44`            | Build do frontend com runtime Base44, em `dist` (comando usado na Vercel)                                               |
 | `npm run check`                   | Executa a sequência acima e interrompe em caso de falha                                                                 |
-| `npm run review:package`          | Gera pacote privado para code review, com manifesto SHA-256                                                             |
-| `npm run export:portable`         | Gera pacote portátil do ETHRA com código, schemas, adapters, testes, docs e manifesto; sem banco/credenciais            |
 
 Os avisos de schemas legados rematerializados pela Base44 são explícitos e separados
 dos erros de arquitetura. Veja `docs/RETIRED_ARTIFACTS.md`. Não se deve apagar tabelas
@@ -274,22 +271,6 @@ oficiais antes de preparar um ambiente separado:
 
 Essas referências descrevem a plataforma; o runtime local completo deste app não foi
 homologado nesta rodada. Recursos encaminhados à nuvem podem produzir efeitos reais.
-
-## Enviar para revisão privada
-
-Depois de `npm run check`, execute:
-
-```bash
-npm run review:package
-```
-
-O resultado fica em `review-package/`, com fontes, documentação e `MANIFEST.json`.
-O empacotador usa uma lista de diretórios permitidos; exclui `.git`, `.env` reais,
-`.npmrc`, `node_modules`, builds, logs, fontes binárias e os artefatos aposentados
-identificados em `scripts/retired-artifacts.json`. Nenhum dado do banco é exportado.
-A compactação usa `tar`; se não estiver disponível, a pasta gerada pode ser compactada
-com a ferramenta local. A verificação preventiva de padrões de segredos não substitui
-uma auditoria especializada. Compartilhar por canal privado, nunca em `public/`.
 
 ## Regras que não devem ser quebradas
 

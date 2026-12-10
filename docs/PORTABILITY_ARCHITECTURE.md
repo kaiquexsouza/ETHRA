@@ -106,34 +106,6 @@ Na Vercel, o runtime continua Base44, mas o plugin de edição/preview do Builde
 
 Um runtime futuro poderá ser registrado em `src/platform/runtime.js` sem obrigar Clinical/Finance/Contracts a conhecer sua implementação.
 
-## Export portátil
-
-`npm run export:portable`
-
-Gera uma pasta e um `.tar.gz` em `portable-package/` contendo:
-
-- código fonte;
-- schemas;
-- gateways;
-- adapters;
-- testes;
-- documentação;
-- configurações;
-- manifesto com SHA-256 e metadados de portabilidade.
-
-O exportador exclui:
-
-- banco de dados;
-- credenciais;
-- .env reais;
-- node_modules;
-- .git;
-- logs;
-- builds;
-- artefatos aposentados.
-
-**O pacote portátil não é backup de dados nem implantação pronta.**
-
 ## O que ainda depende de Base44
 
 1. Persistência real das entities.

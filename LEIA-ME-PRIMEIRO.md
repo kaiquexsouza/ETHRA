@@ -1,11 +1,11 @@
-# ETHRA — entrega para desenvolvedores
+# ETHRA — primeiros passos
 
-Este pacote reúne o código do **ETHRA Governança / Hospital OS**, exportado em
-28/09/2026, e a implementação local preparada para revisão nos computadores dos
-desenvolvedores. Neste checkout, o inventário atual contém 50 telas, o ETHRA Cortex,
-29 gateways e 134 schemas ativos, além do servidor local, testes, documentação e build
-da interface. Esse total inclui dois schemas temporários ainda pendentes de aposentadoria;
-veja a [auditoria de refatoração e migração](docs/REFACTORING_AND_MIGRATION_AUDIT_2026-11-27.md).
+Este repositório reúne o código do **ETHRA Governança / Hospital OS** e a implementação
+local para revisão nos computadores dos desenvolvedores. Neste checkout, o inventário
+atual contém 50 telas, o ETHRA Cortex, 29 gateways e 134 schemas ativos, além do servidor
+local, testes e documentação. Esse total inclui dois schemas temporários ainda pendentes de
+aposentadoria; veja a [auditoria de refatoração e migração](docs/REFACTORING_AND_MIGRATION_AUDIT_2026-11-27.md).
+O projeto é compartilhado somente pelo repositório Git.
 
 ## Demonstração comercial (atualizado em 12/11/2026)
 
@@ -16,15 +16,15 @@ veja a [auditoria de refatoração e migração](docs/REFACTORING_AND_MIGRATION_
 
 ## Abrir no Windows
 
-**Para apresentar o sistema com funcionários e fluxos fictícios**, extraia o ZIP e
-abra **INICIAR-DEMONSTRACAO.cmd** na pasta ETHRA. Entre com o acesso gerado em
+**Para apresentar o sistema com funcionários e fluxos fictícios**, clone o repositório e
+abra **INICIAR-DEMONSTRACAO.cmd** na pasta do projeto. Entre com o acesso gerado em
 `.ethra-local/ACESSO-APRESENTACAO.txt`. O [roteiro de apresentação](docs/DEMONSTRACAO_GUIADA.md)
 explica os setores, contas e cenários de cada módulo. O procedimento abaixo prepara
 uma instalação inicialmente vazia para desenvolvimento.
 
 1. Instale **Node.js 24.x**, com npm. A primeira instalação das dependências usa internet.
-2. Extraia o ZIP inteiro para uma pasta onde você tenha permissão de escrita.
-3. Entre na pasta `ETHRA` e abra **`INICIAR-ETHRA.cmd`**.
+2. Clone o repositório em uma pasta onde você tenha permissão de escrita.
+3. Entre na pasta do projeto e abra **`INICIAR-ETHRA.cmd`**.
 4. Mantenha a janela aberta e acesse **http://127.0.0.1:4173**.
 5. Use o acesso gerado em **`.ethra-local/ACESSO-LOCAL.txt`** após a preparação.
 
@@ -32,7 +32,7 @@ Cada computador gera sua própria senha e seu próprio banco. A conta do Base44 
 é necessária para essa execução local. Se ocorrer erro, leia a mensagem na janela
 de inicialização; os detalhes estão em [LOCAL_DEVELOPMENT.md](docs/LOCAL_DEVELOPMENT.md).
 
-Para preparar pelo terminal, na pasta `ETHRA`:
+Para preparar pelo terminal, na pasta do projeto:
 
 ```bash
 npm ci
@@ -55,11 +55,9 @@ de validação própria. O serviço abre somente no próprio computador.
 | `migration/`           | Baseline do modelo PostgreSQL e materiais de migração.                           |
 | `docs/`                | Arquitetura, regras, configuração e resultados de validação.                     |
 | `dist-local/`          | Interface compilada para execução local.                                         |
-| `EXPORT-MANIFEST.json` | Inventário da entrega com tamanho e SHA-256 de cada arquivo.                     |
-| `ORIGIN-MANIFEST.json` | Manifesto de proveniência do snapshot exportado.                                 |
 
 O nome `base44/functions` preserva a origem dos arquivos. A execução local usa o
-servidor deste pacote para executar os gateways; o adapter Base44 permanece nas
+servidor local para executar os gateways; o adapter Base44 permanece nas
 fontes para comparação e compatibilidade.
 
 Para editar com atualização automática, use `npm run dev` após `npm ci`.
@@ -83,9 +81,9 @@ verificações estáticas e do build. Repita a instalação no computador de cad
 ## Dados, Cortex e pendências
 
 A instalação começa com organização, unidade e administrador de desenvolvimento
-marcados como `[DEMO]`. **O ZIP não inclui o banco do hospital, prontuários, PDFs
+marcados como `[DEMO]`. **O repositório não inclui o banco do hospital, prontuários, PDFs
 institucionais, senhas ou chaves de serviços.** Os dados criados localmente persistem
-em `.ethra-local/`; essa pasta não deve acompanhar o envio aos colegas.
+em `.ethra-local/`; essa pasta não deve ser versionada.
 
 O Cortex está incluído e consulta os dados autorizados da instalação. O provider
 padrão é determinístico, com interpretação limitada de linguagem natural. O adapter
@@ -97,10 +95,7 @@ recuperação de contas pelo comando `local:user`.
 **Automação pendente:** a regularidade fiscal diária está no código, mas seu
 agendamento automático fora do Base44 ainda não foi implementado.
 
-Esta é uma entrega para desenvolvimento e revisão funcional. A presença de todo
+Esta é uma base para desenvolvimento e revisão funcional. A presença de todo
 o código exportado não significa que todos os fluxos estejam homologados fora do
 Base44. A matriz de pendências para atingir paridade e depois instalar em servidor
 hospitalar está em [ETHRA_SELF_HOSTED_ROADMAP.md](docs/ETHRA_SELF_HOSTED_ROADMAP.md).
-
-Para reenviar uma versão alterada, gere um pacote com `npm run local:package`.
-Confira o resultado com `npm run check:package`. Esse comando de geração exclui dependências instaladas, dados locais e arquivos de credenciais.
