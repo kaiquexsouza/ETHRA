@@ -16,6 +16,8 @@ Aplica-se a: `base44/functions/**`
   - `secureProcessAction/processRouting.ts` ← `src/modules/processes/config/processRouting.js`, `node scripts/sync-process-routing.mjs`;
   - `cortexGateway/careCensus.generated.ts`, `carePolicy.generated.ts` ← `careOperationsGateway/common.ts`, `node scripts/sync-care-presence.mjs`;
   - `cortexGateway/generatedKnowledge.ts` ← `node scripts/sync-cortex-knowledge.mjs`.
+- Guardião (item 5 de `harness/regras/guardioes.md`): nem `sed`, redirecionamento ou script gravando nessas cópias.
+  A linha 1 das cópias de `unitAccess.ts` diz "Authoritative", mas é cópia.
 - `AuditLedgerEvent.create` direto fora do protocolo é reprovado (`scripts/sync-audit-ledger.mjs:3`).
 - Autorização usa permissão e unidade do usuário, nunca nomes ou IDs fixos (`AGENTS.md`).
 - Validação: `npm run check:functions`, `npm run check:architecture`, `npm test`.

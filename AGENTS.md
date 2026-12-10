@@ -13,8 +13,25 @@ ETHRA Hospital OS: gestão hospitalar (compras e contratações, contratos, esto
 - Alto risco (exige commit de checkpoint e `npm run check`): RLS, auth, exclusão, assinaturas, schemas em `base44/entities/`, `migration/postgres/`.
 - Base44 será substituído (fases em `docs/PORTABILITY_ARCHITECTURE.md:123-186`): código novo não amplia o acoplamento; SDK só em `src/platform/adapters/base44/` e `base44/functions/*/runtime.ts` (`npm run check:portability`).
 - Mudança de estado de processo só via `signedProcessMovement` (`src/lib/signedActions.js:70`), nunca `Process.update` direto.
-- Nunca editar `harness/caracterizacao/esperado.txt` à mão (nem para passar) e nunca alterar código-fonte ao caracterizar: diferença é mudança pedida (regenerar e revisar o diff) ou regressão (consertar o código).
-- Nunca fixar nomes de pessoas, unidades ou IDs em autorização. Dados `[DEMO]` sempre identificados; documentos administrativos em storage privado; nunca commitar `.env.local`, credenciais ou banco.
+- Nunca alterar código-fonte ao caracterizar: diferença é mudança pedida (regenerar e revisar o diff) ou regressão (consertar o código).
+- Nunca fixar nomes de pessoas, unidades ou IDs em autorização. Dados `[DEMO]` sempre identificados; documentos administrativos em storage privado.
+
+## Nunca
+
+Lista, motivos e mecanismo previsto: `harness/regras/guardioes.md`. Hoje valem só como instrução, exceto o que o `.gitignore` e `npm run check` já barram.
+
+- Nunca ler, editar nem commitar `.env`, `.env.*` (exceto `*.example`) ou `base44/.app.jsonc`.
+- Nunca ler nem commitar `.ethra-local*/` (`data.sqlite`, `auth.sqlite`, `ACESSO-*.txt`).
+- Nunca escrever chave, token, senha ou CPF real em código, seed, teste ou doc.
+- Nunca editar, apagar nem regravar `harness/caracterizacao/esperado.txt` sem pedido; regenerar é o dono apagar e rodar `npm run caracterizar`.
+- Nunca editar arquivo gerado (`migration/postgres/`, cópias em `base44/functions/`, `harness/mapa/dados.js`, `package-lock.json`, `dist*/`, `.build/`, `node_modules/`): edite a fonte e rode o gerador.
+- Nunca rodar `local:demo:reset`, `REINICIAR-DEMONSTRACAO.cmd`, `seed-local-demo --fresh`, `local:demo` ou `local:user` sem pedido.
+- Nunca rodar `git push`, `push --force`, `reset --hard`, `clean -f`, `checkout --`/`restore` sobre trabalho não commitado, `branch -D`, nem commitar na `main`; nunca usar `--no-verify`.
+- Nunca rodar CLI de deploy ou de banco (`base44`, `vercel`, `psql`, `DROP`/`TRUNCATE`, aplicar `migration/postgres/*.sql`).
+- Nunca instalar nem remover dependência sem pedido (`npm ci` é livre).
+- Nunca contornar a proteção: `sed -i`, `>`/`>>`, `tee`, `Set-Content`/`Out-File`, `cp`/`mv` ou `node -e`/`python` gravando em arquivo protegido.
+- Nunca regravar os `.cmd` da raiz com LF (são CRLF) nem gravar BOM ou Latin-1 em arquivo do projeto.
+- Nunca commitar `harness/aprendizado/diario/` (nem com `git add -f`); escrita livre só em `harness/aprendizado/`.
 
 ## Mapa
 
@@ -24,7 +41,7 @@ ETHRA Hospital OS: gestão hospitalar (compras e contratações, contratos, esto
 - `src/lib/`: utilidades compartilhadas (prazos, assinatura, arquivos privados). `src/cortex/`: UI do assistente Cortex.
 - `base44/functions/<gateway>/`: 29 gateways (`entry.ts` + `runtime.ts`). `base44/entities/`: 134 schemas JSONC, SQL gerado em `migration/postgres/`.
 - `server/local/`: servidor local sem Base44. `scripts/`: checks, syncs, CLI local, seed demo. `tests/`: `node:test`. `docs/`: arquitetura.
-- `harness/`: papéis e regras por área (`harness/regras/`: `src-modules`, `src-pages`, `src-platform`, `base44-functions`, `base44-entities`, `tests`). Tudo é UTF-8 sem BOM (verificado): sem regra de codificação.
+- `harness/`: papéis e regras por área (`harness/regras/`: `src-modules`, `src-pages`, `src-platform`, `base44-functions`, `base44-entities`, `migration-postgres`, `tests`; guardiões em `guardioes.md`). Tudo é UTF-8 sem BOM (verificado): sem regra de codificação.
 - Mapa de qualidade: fluxo `harness/fluxos/mapa.md` (`/mapa`), papel `avaliador`, nota por arquivo em `python harness/scripts/medir.py`
   (`harness/mapa/dados.js`, abra `harness/mapa/visualizador.html`); plano do ciclo em `harness/mapa/plano.md` (decisões só do dono).
 - Aprendizado: diário `harness/aprendizado/diario/AAAA-MM-DD.md` (fora do git; formato em `harness/papeis/aprendiz.md`) → papel `aprendiz`
