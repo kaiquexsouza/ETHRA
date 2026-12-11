@@ -41,6 +41,16 @@ test('PostgreSQL target preserves source IDs and tenant fields without inventing
   assert.doesNotMatch(sql, /(?:^|\n)\s*REFERENCES\b/im);
 });
 
+test('toda tabela tem as colunas de metadados que o servidor grava', () => {
+  const sql = renderPostgresSchema(
+    [{ name: 'ExampleRecord', type: 'object', properties: { status: { type: 'string' } } }],
+    new Map([['ExampleRecord', 'c001_example_record']]),
+  );
+  assert.match(sql, /"created_date" timestamptz NOT NULL DEFAULT now\(\)/);
+  assert.match(sql, /"updated_date" timestamptz NOT NULL DEFAULT now\(\)/);
+  assert.match(sql, /"created_by" text/);
+});
+
 test('PostgreSQL type mapping keeps clinical and financial precision-friendly types', () => {
   assert.equal(postgresType({ type: 'string', format: 'date' }), 'date');
   assert.equal(postgresType({ type: 'string', format: 'date-time' }), 'timestamptz');

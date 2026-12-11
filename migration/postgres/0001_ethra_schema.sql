@@ -14,6 +14,9 @@ CREATE SCHEMA IF NOT EXISTS ethra;
 
 CREATE TABLE IF NOT EXISTS ethra."s004_access_profile" (
   "id" text PRIMARY KEY,
+  "created_date" timestamptz NOT NULL DEFAULT now(),
+  "updated_date" timestamptz NOT NULL DEFAULT now(),
+  "created_by" text,
   "organization_id" text,
   "name" text NOT NULL,
   "description" text,
@@ -28,6 +31,9 @@ CREATE INDEX IF NOT EXISTS "idx_fe85d22650" ON ethra."s004_access_profile" ("sta
 
 CREATE TABLE IF NOT EXISTS ethra."t018_accountability_cycle" (
   "id" text PRIMARY KEY,
+  "created_date" timestamptz NOT NULL DEFAULT now(),
+  "updated_date" timestamptz NOT NULL DEFAULT now(),
+  "created_by" text,
   "organization_id" text NOT NULL,
   "unit_id" text,
   "partnership_id" text NOT NULL,
@@ -49,6 +55,9 @@ CREATE INDEX IF NOT EXISTS "idx_6cbf2661da" ON ethra."t018_accountability_cycle"
 
 CREATE TABLE IF NOT EXISTS ethra."l002_action_signature" (
   "id" text PRIMARY KEY,
+  "created_date" timestamptz NOT NULL DEFAULT now(),
+  "updated_date" timestamptz NOT NULL DEFAULT now(),
+  "created_by" text,
   "organization_id" text NOT NULL,
   "unit_id" text NOT NULL,
   "entity_type" text NOT NULL CHECK ("entity_type" IN ('process', 'purchase', 'purchase_item', 'contract', 'financial', 'institutional_document', 'supplier', 'inventory_movement', 'inventory_transfer', 'inventory_request', 'inventory_count', 'inventory_location', 'inventory_product', 'inventory_product_group', 'inventory_product_subgroup', 'inventory_purchase_receipt', 'governance', 'privacy', 'clinical', 'work_task', 'inventory_material_type', 'unit_of_measure', 'other')),
@@ -87,6 +96,9 @@ CREATE INDEX IF NOT EXISTS "idx_6397af001e" ON ethra."l002_action_signature" ("p
 
 CREATE TABLE IF NOT EXISTS ethra."l001_audit_ledger_event" (
   "id" text PRIMARY KEY,
+  "created_date" timestamptz NOT NULL DEFAULT now(),
+  "updated_date" timestamptz NOT NULL DEFAULT now(),
+  "created_by" text,
   "organization_id" text NOT NULL,
   "unit_id" text,
   "sequence" bigint NOT NULL,
@@ -115,6 +127,9 @@ CREATE INDEX IF NOT EXISTS "idx_32cdea03e5" ON ethra."l001_audit_ledger_event" (
 
 CREATE TABLE IF NOT EXISTS ethra."t035_bed_occupancy" (
   "id" text PRIMARY KEY,
+  "created_date" timestamptz NOT NULL DEFAULT now(),
+  "updated_date" timestamptz NOT NULL DEFAULT now(),
+  "created_by" text,
   "organization_id" text NOT NULL,
   "unit_id" text NOT NULL,
   "bed_id" text NOT NULL,
@@ -140,6 +155,9 @@ CREATE INDEX IF NOT EXISTS "idx_a1a04e1dc8" ON ethra."t035_bed_occupancy" ("crea
 
 CREATE TABLE IF NOT EXISTS ethra."c033_bed_resource" (
   "id" text PRIMARY KEY,
+  "created_date" timestamptz NOT NULL DEFAULT now(),
+  "updated_date" timestamptz NOT NULL DEFAULT now(),
+  "created_by" text,
   "organization_id" text NOT NULL,
   "unit_id" text NOT NULL,
   "department_id" text,
@@ -165,6 +183,9 @@ CREATE INDEX IF NOT EXISTS "idx_b9af3b57b7" ON ethra."c033_bed_resource" ("creat
 
 CREATE TABLE IF NOT EXISTS ethra."t040_billing_batch" (
   "id" text PRIMARY KEY,
+  "created_date" timestamptz NOT NULL DEFAULT now(),
+  "updated_date" timestamptz NOT NULL DEFAULT now(),
+  "created_by" text,
   "organization_id" text NOT NULL,
   "unit_id" text NOT NULL,
   "batch_number" text NOT NULL,
@@ -194,6 +215,9 @@ CREATE INDEX IF NOT EXISTS "idx_1a73320dfa" ON ethra."t040_billing_batch" ("comp
 
 CREATE TABLE IF NOT EXISTS ethra."t038_billing_competence" (
   "id" text PRIMARY KEY,
+  "created_date" timestamptz NOT NULL DEFAULT now(),
+  "updated_date" timestamptz NOT NULL DEFAULT now(),
+  "created_by" text,
   "organization_id" text NOT NULL,
   "unit_id" text NOT NULL,
   "competence" text NOT NULL,
@@ -234,6 +258,9 @@ CREATE INDEX IF NOT EXISTS "idx_937a5d3f65" ON ethra."t038_billing_competence" (
 
 CREATE TABLE IF NOT EXISTS ethra."l015_billing_competence_event" (
   "id" text PRIMARY KEY,
+  "created_date" timestamptz NOT NULL DEFAULT now(),
+  "updated_date" timestamptz NOT NULL DEFAULT now(),
+  "created_by" text,
   "organization_id" text NOT NULL,
   "unit_id" text,
   "billing_competence_id" text NOT NULL,
@@ -254,6 +281,9 @@ CREATE INDEX IF NOT EXISTS "idx_d52a5502d3" ON ethra."l015_billing_competence_ev
 
 CREATE TABLE IF NOT EXISTS ethra."t039_billing_event" (
   "id" text PRIMARY KEY,
+  "created_date" timestamptz NOT NULL DEFAULT now(),
+  "updated_date" timestamptz NOT NULL DEFAULT now(),
+  "created_by" text,
   "organization_id" text NOT NULL,
   "unit_id" text NOT NULL,
   "patient_id" text NOT NULL,
@@ -321,6 +351,9 @@ CREATE INDEX IF NOT EXISTS "idx_22fd77ecaf" ON ethra."t039_billing_event" ("comp
 
 CREATE TABLE IF NOT EXISTS ethra."t043_billing_import_job" (
   "id" text PRIMARY KEY,
+  "created_date" timestamptz NOT NULL DEFAULT now(),
+  "updated_date" timestamptz NOT NULL DEFAULT now(),
+  "created_by" text,
   "organization_id" text NOT NULL,
   "unit_id" text,
   "source_system_id" text NOT NULL,
@@ -351,6 +384,9 @@ CREATE INDEX IF NOT EXISTS "idx_90c64babc8" ON ethra."t043_billing_import_job" (
 
 CREATE TABLE IF NOT EXISTS ethra."c041_billing_import_profile" (
   "id" text PRIMARY KEY,
+  "created_date" timestamptz NOT NULL DEFAULT now(),
+  "updated_date" timestamptz NOT NULL DEFAULT now(),
+  "created_by" text,
   "organization_id" text NOT NULL,
   "source_system_id" text NOT NULL,
   "name" text NOT NULL,
@@ -373,6 +409,9 @@ CREATE INDEX IF NOT EXISTS "idx_7ee4904241" ON ethra."c041_billing_import_profil
 
 CREATE TABLE IF NOT EXISTS ethra."l011_billing_import_record_link" (
   "id" text PRIMARY KEY,
+  "created_date" timestamptz NOT NULL DEFAULT now(),
+  "updated_date" timestamptz NOT NULL DEFAULT now(),
+  "created_by" text,
   "organization_id" text NOT NULL,
   "unit_id" text,
   "import_job_id" text NOT NULL,
@@ -394,6 +433,9 @@ CREATE INDEX IF NOT EXISTS "idx_6b807bf381" ON ethra."l011_billing_import_record
 
 CREATE TABLE IF NOT EXISTS ethra."c040_billing_source_system" (
   "id" text PRIMARY KEY,
+  "created_date" timestamptz NOT NULL DEFAULT now(),
+  "updated_date" timestamptz NOT NULL DEFAULT now(),
+  "created_by" text,
   "organization_id" text NOT NULL,
   "unit_id" text,
   "code" text NOT NULL,
@@ -418,6 +460,9 @@ CREATE INDEX IF NOT EXISTS "idx_87cfc44f9e" ON ethra."c040_billing_source_system
 
 CREATE TABLE IF NOT EXISTS ethra."c042_billing_specialty" (
   "id" text PRIMARY KEY,
+  "created_date" timestamptz NOT NULL DEFAULT now(),
+  "updated_date" timestamptz NOT NULL DEFAULT now(),
+  "created_by" text,
   "organization_id" text NOT NULL,
   "code" text NOT NULL,
   "name" text NOT NULL,
@@ -436,6 +481,9 @@ CREATE INDEX IF NOT EXISTS "idx_614dea914e" ON ethra."c042_billing_specialty" ("
 
 CREATE TABLE IF NOT EXISTS ethra."t041_billing_transmission" (
   "id" text PRIMARY KEY,
+  "created_date" timestamptz NOT NULL DEFAULT now(),
+  "updated_date" timestamptz NOT NULL DEFAULT now(),
+  "created_by" text,
   "organization_id" text NOT NULL,
   "unit_id" text,
   "billing_batch_id" text,
@@ -463,6 +511,9 @@ CREATE INDEX IF NOT EXISTS "idx_3a8e7dab58" ON ethra."t041_billing_transmission"
 
 CREATE TABLE IF NOT EXISTS ethra."t042_billing_validation_issue" (
   "id" text PRIMARY KEY,
+  "created_date" timestamptz NOT NULL DEFAULT now(),
+  "updated_date" timestamptz NOT NULL DEFAULT now(),
+  "created_by" text,
   "organization_id" text NOT NULL,
   "unit_id" text,
   "billing_event_id" text,
@@ -488,6 +539,9 @@ CREATE INDEX IF NOT EXISTS "idx_7268efe6f8" ON ethra."t042_billing_validation_is
 
 CREATE TABLE IF NOT EXISTS ethra."t050_break_glass_access" (
   "id" text PRIMARY KEY,
+  "created_date" timestamptz NOT NULL DEFAULT now(),
+  "updated_date" timestamptz NOT NULL DEFAULT now(),
+  "created_by" text,
   "organization_id" text NOT NULL,
   "unit_id" text NOT NULL,
   "patient_id" text NOT NULL,
@@ -508,6 +562,9 @@ CREATE INDEX IF NOT EXISTS "idx_6efdaad6df" ON ethra."t050_break_glass_access" (
 
 CREATE TABLE IF NOT EXISTS ethra."t028_care_appointment" (
   "id" text PRIMARY KEY,
+  "created_date" timestamptz NOT NULL DEFAULT now(),
+  "updated_date" timestamptz NOT NULL DEFAULT now(),
+  "created_by" text,
   "organization_id" text NOT NULL,
   "unit_id" text NOT NULL,
   "patient_id" text NOT NULL,
@@ -547,6 +604,9 @@ CREATE INDEX IF NOT EXISTS "idx_b85c64714a" ON ethra."t028_care_appointment" ("c
 
 CREATE TABLE IF NOT EXISTS ethra."t030_care_authorization" (
   "id" text PRIMARY KEY,
+  "created_date" timestamptz NOT NULL DEFAULT now(),
+  "updated_date" timestamptz NOT NULL DEFAULT now(),
+  "created_by" text,
   "organization_id" text NOT NULL,
   "unit_id" text NOT NULL,
   "patient_id" text NOT NULL,
@@ -585,6 +645,9 @@ CREATE INDEX IF NOT EXISTS "idx_83a5a63d7f" ON ethra."t030_care_authorization" (
 
 CREATE TABLE IF NOT EXISTS ethra."t031_care_authorization_usage" (
   "id" text PRIMARY KEY,
+  "created_date" timestamptz NOT NULL DEFAULT now(),
+  "updated_date" timestamptz NOT NULL DEFAULT now(),
+  "created_by" text,
   "organization_id" text NOT NULL,
   "unit_id" text NOT NULL,
   "authorization_id" text NOT NULL,
@@ -606,6 +669,9 @@ CREATE INDEX IF NOT EXISTS "idx_962e7165aa" ON ethra."t031_care_authorization_us
 
 CREATE TABLE IF NOT EXISTS ethra."l012_care_operation_event" (
   "id" text PRIMARY KEY,
+  "created_date" timestamptz NOT NULL DEFAULT now(),
+  "updated_date" timestamptz NOT NULL DEFAULT now(),
+  "created_by" text,
   "organization_id" text NOT NULL,
   "unit_id" text NOT NULL,
   "command_id" text,
@@ -626,6 +692,9 @@ CREATE INDEX IF NOT EXISTS "idx_efed1beea8" ON ethra."l012_care_operation_event"
 
 CREATE TABLE IF NOT EXISTS ethra."c034_care_resource" (
   "id" text PRIMARY KEY,
+  "created_date" timestamptz NOT NULL DEFAULT now(),
+  "updated_date" timestamptz NOT NULL DEFAULT now(),
+  "created_by" text,
   "organization_id" text NOT NULL,
   "unit_id" text NOT NULL,
   "code" text NOT NULL,
@@ -645,6 +714,9 @@ CREATE INDEX IF NOT EXISTS "idx_3b99e1a62a" ON ethra."c034_care_resource" ("crea
 
 CREATE TABLE IF NOT EXISTS ethra."t029_care_schedule_slot" (
   "id" text PRIMARY KEY,
+  "created_date" timestamptz NOT NULL DEFAULT now(),
+  "updated_date" timestamptz NOT NULL DEFAULT now(),
+  "created_by" text,
   "organization_id" text NOT NULL,
   "unit_id" text NOT NULL,
   "resource_id" text NOT NULL,
@@ -665,6 +737,9 @@ CREATE INDEX IF NOT EXISTS "idx_4aae44df33" ON ethra."t029_care_schedule_slot" (
 
 CREATE TABLE IF NOT EXISTS ethra."s005_clinical_access_grant" (
   "id" text PRIMARY KEY,
+  "created_date" timestamptz NOT NULL DEFAULT now(),
+  "updated_date" timestamptz NOT NULL DEFAULT now(),
+  "created_by" text,
   "organization_id" text NOT NULL,
   "unit_id" text NOT NULL,
   "user_id" text NOT NULL,
@@ -683,6 +758,9 @@ CREATE INDEX IF NOT EXISTS "idx_e40259a25e" ON ethra."s005_clinical_access_grant
 
 CREATE TABLE IF NOT EXISTS ethra."l008_clinical_access_log" (
   "id" text PRIMARY KEY,
+  "created_date" timestamptz NOT NULL DEFAULT now(),
+  "updated_date" timestamptz NOT NULL DEFAULT now(),
+  "created_by" text,
   "organization_id" text NOT NULL,
   "unit_id" text,
   "patient_id" text NOT NULL,
@@ -705,6 +783,9 @@ CREATE INDEX IF NOT EXISTS "idx_e4cc08437c" ON ethra."l008_clinical_access_log" 
 
 CREATE TABLE IF NOT EXISTS ethra."t033_clinical_record" (
   "id" text PRIMARY KEY,
+  "created_date" timestamptz NOT NULL DEFAULT now(),
+  "updated_date" timestamptz NOT NULL DEFAULT now(),
+  "created_by" text,
   "organization_id" text NOT NULL,
   "unit_id" text NOT NULL,
   "patient_id" text NOT NULL,
@@ -752,6 +833,9 @@ CREATE INDEX IF NOT EXISTS "idx_7f1c70d146" ON ethra."t033_clinical_record" ("st
 
 CREATE TABLE IF NOT EXISTS ethra."t032_clinical_visit" (
   "id" text PRIMARY KEY,
+  "created_date" timestamptz NOT NULL DEFAULT now(),
+  "updated_date" timestamptz NOT NULL DEFAULT now(),
+  "created_by" text,
   "organization_id" text NOT NULL,
   "unit_id" text NOT NULL,
   "patient_id" text NOT NULL,
@@ -782,6 +866,9 @@ CREATE INDEX IF NOT EXISTS "idx_272f258932" ON ethra."t032_clinical_visit" ("cre
 
 CREATE TABLE IF NOT EXISTS ethra."c036_cnes_establishment_reference" (
   "id" text PRIMARY KEY,
+  "created_date" timestamptz NOT NULL DEFAULT now(),
+  "updated_date" timestamptz NOT NULL DEFAULT now(),
+  "created_by" text,
   "organization_id" text NOT NULL,
   "competence" text NOT NULL,
   "cnes" text NOT NULL,
@@ -804,6 +891,9 @@ CREATE INDEX IF NOT EXISTS "idx_367a345f31" ON ethra."c036_cnes_establishment_re
 
 CREATE TABLE IF NOT EXISTS ethra."s006_command_execution" (
   "id" text PRIMARY KEY,
+  "created_date" timestamptz NOT NULL DEFAULT now(),
+  "updated_date" timestamptz NOT NULL DEFAULT now(),
+  "created_by" text,
   "organization_id" text NOT NULL,
   "command_id" text NOT NULL,
   "command_type" text NOT NULL,
@@ -823,6 +913,9 @@ CREATE INDEX IF NOT EXISTS "idx_4de3aec01d" ON ethra."s006_command_execution" ("
 
 CREATE TABLE IF NOT EXISTS ethra."t049_compliance_evidence" (
   "id" text PRIMARY KEY,
+  "created_date" timestamptz NOT NULL DEFAULT now(),
+  "updated_date" timestamptz NOT NULL DEFAULT now(),
+  "created_by" text,
   "organization_id" text NOT NULL,
   "requirement_id" text NOT NULL,
   "entity_type" text NOT NULL,
@@ -838,6 +931,9 @@ CREATE INDEX IF NOT EXISTS "idx_266b00f298" ON ethra."t049_compliance_evidence" 
 
 CREATE TABLE IF NOT EXISTS ethra."c008_contract" (
   "id" text PRIMARY KEY,
+  "created_date" timestamptz NOT NULL DEFAULT now(),
+  "updated_date" timestamptz NOT NULL DEFAULT now(),
+  "created_by" text,
   "organization_id" text NOT NULL,
   "unit_id" text NOT NULL,
   "process_id" text NOT NULL,
@@ -894,6 +990,9 @@ CREATE INDEX IF NOT EXISTS "idx_de24e27fd6" ON ethra."c008_contract" ("status");
 
 CREATE TABLE IF NOT EXISTS ethra."t012_contract_addendum" (
   "id" text PRIMARY KEY,
+  "created_date" timestamptz NOT NULL DEFAULT now(),
+  "updated_date" timestamptz NOT NULL DEFAULT now(),
+  "created_by" text,
   "organization_id" text NOT NULL,
   "unit_id" text NOT NULL,
   "contract_id" text NOT NULL,
@@ -924,6 +1023,9 @@ CREATE INDEX IF NOT EXISTS "idx_a0bba1a2c0" ON ethra."t012_contract_addendum" ("
 
 CREATE TABLE IF NOT EXISTS ethra."t013_contract_billing_entry" (
   "id" text PRIMARY KEY,
+  "created_date" timestamptz NOT NULL DEFAULT now(),
+  "updated_date" timestamptz NOT NULL DEFAULT now(),
+  "created_by" text,
   "organization_id" text NOT NULL,
   "unit_id" text NOT NULL,
   "contract_id" text NOT NULL,
@@ -961,6 +1063,9 @@ CREATE INDEX IF NOT EXISTS "idx_91a73ac0b3" ON ethra."t013_contract_billing_entr
 
 CREATE TABLE IF NOT EXISTS ethra."c009_contract_document" (
   "id" text PRIMARY KEY,
+  "created_date" timestamptz NOT NULL DEFAULT now(),
+  "updated_date" timestamptz NOT NULL DEFAULT now(),
+  "created_by" text,
   "organization_id" text NOT NULL,
   "unit_id" text NOT NULL,
   "contract_id" text NOT NULL,
@@ -985,6 +1090,9 @@ CREATE INDEX IF NOT EXISTS "idx_7d9ec2592c" ON ethra."c009_contract_document" ("
 
 CREATE TABLE IF NOT EXISTS ethra."c012_contract_funding_allocation" (
   "id" text PRIMARY KEY,
+  "created_date" timestamptz NOT NULL DEFAULT now(),
+  "updated_date" timestamptz NOT NULL DEFAULT now(),
+  "created_by" text,
   "organization_id" text NOT NULL,
   "unit_id" text NOT NULL,
   "contract_id" text NOT NULL,
@@ -1011,6 +1119,9 @@ CREATE INDEX IF NOT EXISTS "idx_7c0d9563ef" ON ethra."c012_contract_funding_allo
 
 CREATE TABLE IF NOT EXISTS ethra."c011_contract_monthly_limit" (
   "id" text PRIMARY KEY,
+  "created_date" timestamptz NOT NULL DEFAULT now(),
+  "updated_date" timestamptz NOT NULL DEFAULT now(),
+  "created_by" text,
   "organization_id" text NOT NULL,
   "unit_id" text NOT NULL,
   "contract_id" text NOT NULL,
@@ -1029,6 +1140,9 @@ CREATE INDEX IF NOT EXISTS "idx_cc2b43e7a4" ON ethra."c011_contract_monthly_limi
 
 CREATE TABLE IF NOT EXISTS ethra."t014_contract_payment" (
   "id" text PRIMARY KEY,
+  "created_date" timestamptz NOT NULL DEFAULT now(),
+  "updated_date" timestamptz NOT NULL DEFAULT now(),
+  "created_by" text,
   "organization_id" text NOT NULL,
   "unit_id" text NOT NULL,
   "contract_id" text NOT NULL,
@@ -1083,6 +1197,9 @@ CREATE INDEX IF NOT EXISTS "idx_10673350aa" ON ethra."t014_contract_payment" ("c
 
 CREATE TABLE IF NOT EXISTS ethra."t015_contract_production_reconciliation" (
   "id" text PRIMARY KEY,
+  "created_date" timestamptz NOT NULL DEFAULT now(),
+  "updated_date" timestamptz NOT NULL DEFAULT now(),
+  "created_by" text,
   "organization_id" text NOT NULL,
   "unit_id" text NOT NULL,
   "contract_id" text NOT NULL,
@@ -1121,6 +1238,9 @@ CREATE INDEX IF NOT EXISTS "idx_53645f3bb0" ON ethra."t015_contract_production_r
 
 CREATE TABLE IF NOT EXISTS ethra."t008_contract_quotation" (
   "id" text PRIMARY KEY,
+  "created_date" timestamptz NOT NULL DEFAULT now(),
+  "updated_date" timestamptz NOT NULL DEFAULT now(),
+  "created_by" text,
   "organization_id" text NOT NULL,
   "unit_id" text NOT NULL,
   "process_id" text NOT NULL,
@@ -1147,6 +1267,9 @@ CREATE INDEX IF NOT EXISTS "idx_5eb9abae60" ON ethra."t008_contract_quotation" (
 
 CREATE TABLE IF NOT EXISTS ethra."c010_contract_service_rate" (
   "id" text PRIMARY KEY,
+  "created_date" timestamptz NOT NULL DEFAULT now(),
+  "updated_date" timestamptz NOT NULL DEFAULT now(),
+  "created_by" text,
   "organization_id" text NOT NULL,
   "unit_id" text NOT NULL,
   "contract_id" text NOT NULL,
@@ -1174,6 +1297,9 @@ CREATE INDEX IF NOT EXISTS "idx_c475a7db57" ON ethra."c010_contract_service_rate
 
 CREATE TABLE IF NOT EXISTS ethra."l009_cortex_query_audit" (
   "id" text PRIMARY KEY,
+  "created_date" timestamptz NOT NULL DEFAULT now(),
+  "updated_date" timestamptz NOT NULL DEFAULT now(),
+  "created_by" text,
   "organization_id" text NOT NULL,
   "unit_id" text NOT NULL,
   "owner_user_id" text NOT NULL,
@@ -1206,6 +1332,9 @@ CREATE INDEX IF NOT EXISTS "idx_90af5d3be5" ON ethra."l009_cortex_query_audit" (
 
 CREATE TABLE IF NOT EXISTS ethra."t047_data_protection_case" (
   "id" text PRIMARY KEY,
+  "created_date" timestamptz NOT NULL DEFAULT now(),
+  "updated_date" timestamptz NOT NULL DEFAULT now(),
+  "created_by" text,
   "organization_id" text NOT NULL,
   "unit_id" text,
   "case_number" text NOT NULL,
@@ -1229,6 +1358,9 @@ CREATE INDEX IF NOT EXISTS "idx_27ef86bbb5" ON ethra."t047_data_protection_case"
 
 CREATE TABLE IF NOT EXISTS ethra."s009_data_retention_policy" (
   "id" text PRIMARY KEY,
+  "created_date" timestamptz NOT NULL DEFAULT now(),
+  "updated_date" timestamptz NOT NULL DEFAULT now(),
+  "created_by" text,
   "organization_id" text NOT NULL,
   "unit_id" text,
   "data_domain" text NOT NULL CHECK ("data_domain" IN ('clinical', 'administrative', 'financial', 'supplier', 'employee', 'audit', 'contracts', 'purchases', 'inventory', 'governance', 'privacy', 'billing', 'regulation', 'other')),
@@ -1254,6 +1386,9 @@ CREATE INDEX IF NOT EXISTS "idx_6a04f4e5f8" ON ethra."s009_data_retention_policy
 
 CREATE TABLE IF NOT EXISTS ethra."c003_department" (
   "id" text PRIMARY KEY,
+  "created_date" timestamptz NOT NULL DEFAULT now(),
+  "updated_date" timestamptz NOT NULL DEFAULT now(),
+  "created_by" text,
   "organization_id" text NOT NULL,
   "name" text NOT NULL,
   "code" text,
@@ -1274,6 +1409,9 @@ CREATE INDEX IF NOT EXISTS "idx_9081044204" ON ethra."c003_department" ("status"
 
 CREATE TABLE IF NOT EXISTS ethra."l010_expiration_alert_acknowledgement" (
   "id" text PRIMARY KEY,
+  "created_date" timestamptz NOT NULL DEFAULT now(),
+  "updated_date" timestamptz NOT NULL DEFAULT now(),
+  "created_by" text,
   "organization_id" text NOT NULL,
   "unit_id" text,
   "source_type" text NOT NULL CHECK ("source_type" IN ('contract', 'institutional_document')),
@@ -1289,6 +1427,9 @@ CREATE INDEX IF NOT EXISTS "idx_a5ec56a675" ON ethra."l010_expiration_alert_ackn
 
 CREATE TABLE IF NOT EXISTS ethra."c014_financial_account" (
   "id" text PRIMARY KEY,
+  "created_date" timestamptz NOT NULL DEFAULT now(),
+  "updated_date" timestamptz NOT NULL DEFAULT now(),
+  "created_by" text,
   "organization_id" text NOT NULL,
   "unit_id" text,
   "code" text NOT NULL,
@@ -1313,6 +1454,9 @@ CREATE INDEX IF NOT EXISTS "idx_2f907dc859" ON ethra."c014_financial_account" ("
 
 CREATE TABLE IF NOT EXISTS ethra."t017_financial_settlement" (
   "id" text PRIMARY KEY,
+  "created_date" timestamptz NOT NULL DEFAULT now(),
+  "updated_date" timestamptz NOT NULL DEFAULT now(),
+  "created_by" text,
   "organization_id" text NOT NULL,
   "unit_id" text NOT NULL,
   "title_id" text NOT NULL,
@@ -1340,6 +1484,9 @@ CREATE INDEX IF NOT EXISTS "idx_9bce9e2d0f" ON ethra."t017_financial_settlement"
 
 CREATE TABLE IF NOT EXISTS ethra."t016_financial_title" (
   "id" text PRIMARY KEY,
+  "created_date" timestamptz NOT NULL DEFAULT now(),
+  "updated_date" timestamptz NOT NULL DEFAULT now(),
+  "created_by" text,
   "organization_id" text NOT NULL,
   "unit_id" text NOT NULL,
   "title_type" text NOT NULL CHECK ("title_type" IN ('payable', 'receivable')),
@@ -1404,6 +1551,9 @@ CREATE INDEX IF NOT EXISTS "idx_8d1f7ff458" ON ethra."t016_financial_title" ("co
 
 CREATE TABLE IF NOT EXISTS ethra."c013_funding_source" (
   "id" text PRIMARY KEY,
+  "created_date" timestamptz NOT NULL DEFAULT now(),
+  "updated_date" timestamptz NOT NULL DEFAULT now(),
+  "created_by" text,
   "organization_id" text NOT NULL,
   "unit_id" text,
   "partnership_id" text,
@@ -1423,6 +1573,9 @@ CREATE INDEX IF NOT EXISTS "idx_9e9057334c" ON ethra."c013_funding_source" ("sta
 
 CREATE TABLE IF NOT EXISTS ethra."t019_governance_allocation" (
   "id" text PRIMARY KEY,
+  "created_date" timestamptz NOT NULL DEFAULT now(),
+  "updated_date" timestamptz NOT NULL DEFAULT now(),
+  "created_by" text,
   "organization_id" text NOT NULL,
   "unit_id" text,
   "partnership_id" text NOT NULL,
@@ -1443,6 +1596,9 @@ CREATE INDEX IF NOT EXISTS "idx_1da08153ca" ON ethra."t019_governance_allocation
 
 CREATE TABLE IF NOT EXISTS ethra."c031_health_professional" (
   "id" text PRIMARY KEY,
+  "created_date" timestamptz NOT NULL DEFAULT now(),
+  "updated_date" timestamptz NOT NULL DEFAULT now(),
+  "created_by" text,
   "organization_id" text NOT NULL,
   "full_name" text NOT NULL,
   "cns" text NOT NULL,
@@ -1464,6 +1620,9 @@ CREATE INDEX IF NOT EXISTS "idx_d18f9138a3" ON ethra."c031_health_professional" 
 
 CREATE TABLE IF NOT EXISTS ethra."c043_hospital_asset" (
   "id" text PRIMARY KEY,
+  "created_date" timestamptz NOT NULL DEFAULT now(),
+  "updated_date" timestamptz NOT NULL DEFAULT now(),
+  "created_by" text,
   "organization_id" text NOT NULL,
   "unit_id" text NOT NULL,
   "department_id" text,
@@ -1498,6 +1657,9 @@ CREATE INDEX IF NOT EXISTS "idx_bcf78c4f42" ON ethra."c043_hospital_asset" ("cre
 
 CREATE TABLE IF NOT EXISTS ethra."l016_hospital_asset_event" (
   "id" text PRIMARY KEY,
+  "created_date" timestamptz NOT NULL DEFAULT now(),
+  "updated_date" timestamptz NOT NULL DEFAULT now(),
+  "created_by" text,
   "organization_id" text NOT NULL,
   "unit_id" text NOT NULL,
   "asset_id" text NOT NULL,
@@ -1520,6 +1682,9 @@ CREATE INDEX IF NOT EXISTS "idx_45d065836f" ON ethra."l016_hospital_asset_event"
 
 CREATE TABLE IF NOT EXISTS ethra."c021_institutional_document" (
   "id" text PRIMARY KEY,
+  "created_date" timestamptz NOT NULL DEFAULT now(),
+  "updated_date" timestamptz NOT NULL DEFAULT now(),
+  "created_by" text,
   "organization_id" text NOT NULL,
   "unit_id" text NOT NULL,
   "category" text NOT NULL CHECK ("category" IN ('certificate', 'permit', 'license', 'accreditation', 'registration', 'other')),
@@ -1551,6 +1716,9 @@ CREATE INDEX IF NOT EXISTS "idx_06992b045e" ON ethra."c021_institutional_documen
 
 CREATE TABLE IF NOT EXISTS ethra."s007_integration_job" (
   "id" text PRIMARY KEY,
+  "created_date" timestamptz NOT NULL DEFAULT now(),
+  "updated_date" timestamptz NOT NULL DEFAULT now(),
+  "created_by" text,
   "organization_id" text NOT NULL,
   "unit_id" text,
   "integration_type" text NOT NULL CHECK ("integration_type" IN ('RNDS_FHIR', 'SES_GO_FHIR', 'MIRA_RIRA', 'SES_SGH', 'TCEHUB', 'BIONEXO', 'TRANSPARENCY_PORTAL', 'TISS', 'ACCOUNTING', 'OTHER')),
@@ -1576,6 +1744,9 @@ CREATE INDEX IF NOT EXISTS "idx_735b235e04" ON ethra."s007_integration_job" ("cr
 
 CREATE TABLE IF NOT EXISTS ethra."t020_inventory_balance" (
   "id" text PRIMARY KEY,
+  "created_date" timestamptz NOT NULL DEFAULT now(),
+  "updated_date" timestamptz NOT NULL DEFAULT now(),
+  "created_by" text,
   "organization_id" text NOT NULL,
   "unit_id" text NOT NULL,
   "location_id" text NOT NULL,
@@ -1589,6 +1760,9 @@ CREATE INDEX IF NOT EXISTS "idx_5b024035ce" ON ethra."t020_inventory_balance" ("
 
 CREATE TABLE IF NOT EXISTS ethra."c029_inventory_batch" (
   "id" text PRIMARY KEY,
+  "created_date" timestamptz NOT NULL DEFAULT now(),
+  "updated_date" timestamptz NOT NULL DEFAULT now(),
+  "created_by" text,
   "organization_id" text NOT NULL,
   "unit_id" text NOT NULL,
   "location_id" text NOT NULL,
@@ -1609,6 +1783,9 @@ CREATE INDEX IF NOT EXISTS "idx_592aedff45" ON ethra."c029_inventory_batch" ("st
 
 CREATE TABLE IF NOT EXISTS ethra."t022_inventory_count" (
   "id" text PRIMARY KEY,
+  "created_date" timestamptz NOT NULL DEFAULT now(),
+  "updated_date" timestamptz NOT NULL DEFAULT now(),
+  "created_by" text,
   "organization_id" text NOT NULL,
   "unit_id" text NOT NULL,
   "location_id" text NOT NULL,
@@ -1628,6 +1805,9 @@ CREATE INDEX IF NOT EXISTS "idx_5803108a15" ON ethra."t022_inventory_count" ("st
 
 CREATE TABLE IF NOT EXISTS ethra."t023_inventory_count_item" (
   "id" text PRIMARY KEY,
+  "created_date" timestamptz NOT NULL DEFAULT now(),
+  "updated_date" timestamptz NOT NULL DEFAULT now(),
+  "created_by" text,
   "organization_id" text NOT NULL,
   "unit_id" text NOT NULL,
   "count_id" text NOT NULL,
@@ -1643,6 +1823,9 @@ CREATE INDEX IF NOT EXISTS "idx_c4e98b9260" ON ethra."t023_inventory_count_item"
 
 CREATE TABLE IF NOT EXISTS ethra."c028_inventory_location" (
   "id" text PRIMARY KEY,
+  "created_date" timestamptz NOT NULL DEFAULT now(),
+  "updated_date" timestamptz NOT NULL DEFAULT now(),
+  "created_by" text,
   "organization_id" text NOT NULL,
   "unit_id" text NOT NULL,
   "department_id" text,
@@ -1661,6 +1844,9 @@ CREATE INDEX IF NOT EXISTS "idx_9beee2af0b" ON ethra."c028_inventory_location" (
 
 CREATE TABLE IF NOT EXISTS ethra."c022_inventory_material_type" (
   "id" text PRIMARY KEY,
+  "created_date" timestamptz NOT NULL DEFAULT now(),
+  "updated_date" timestamptz NOT NULL DEFAULT now(),
+  "created_by" text,
   "organization_id" text NOT NULL,
   "code" text NOT NULL,
   "name" text NOT NULL,
@@ -1676,6 +1862,9 @@ CREATE INDEX IF NOT EXISTS "idx_4d60e1877c" ON ethra."c022_inventory_material_ty
 
 CREATE TABLE IF NOT EXISTS ethra."t021_inventory_movement" (
   "id" text PRIMARY KEY,
+  "created_date" timestamptz NOT NULL DEFAULT now(),
+  "updated_date" timestamptz NOT NULL DEFAULT now(),
+  "created_by" text,
   "organization_id" text NOT NULL,
   "unit_id" text NOT NULL,
   "movement_group_id" text,
@@ -1709,6 +1898,9 @@ CREATE INDEX IF NOT EXISTS "idx_e25c89c56b" ON ethra."t021_inventory_movement" (
 
 CREATE TABLE IF NOT EXISTS ethra."c026_inventory_product" (
   "id" text PRIMARY KEY,
+  "created_date" timestamptz NOT NULL DEFAULT now(),
+  "updated_date" timestamptz NOT NULL DEFAULT now(),
+  "created_by" text,
   "organization_id" text NOT NULL,
   "code" text NOT NULL,
   "description" text NOT NULL,
@@ -1734,6 +1926,9 @@ CREATE INDEX IF NOT EXISTS "idx_d25035abf8" ON ethra."c026_inventory_product" ("
 
 CREATE TABLE IF NOT EXISTS ethra."c027_inventory_product_alias" (
   "id" text PRIMARY KEY,
+  "created_date" timestamptz NOT NULL DEFAULT now(),
+  "updated_date" timestamptz NOT NULL DEFAULT now(),
+  "created_by" text,
   "organization_id" text NOT NULL,
   "product_id" text NOT NULL,
   "alias" text NOT NULL,
@@ -1746,6 +1941,9 @@ CREATE INDEX IF NOT EXISTS "idx_72e20eb5b9" ON ethra."c027_inventory_product_ali
 
 CREATE TABLE IF NOT EXISTS ethra."l006_inventory_product_classification_change" (
   "id" text PRIMARY KEY,
+  "created_date" timestamptz NOT NULL DEFAULT now(),
+  "updated_date" timestamptz NOT NULL DEFAULT now(),
+  "created_by" text,
   "organization_id" text NOT NULL,
   "product_id" text NOT NULL,
   "from_group_id" text,
@@ -1761,6 +1959,9 @@ CREATE INDEX IF NOT EXISTS "idx_650c502847" ON ethra."l006_inventory_product_cla
 
 CREATE TABLE IF NOT EXISTS ethra."c023_inventory_product_group" (
   "id" text PRIMARY KEY,
+  "created_date" timestamptz NOT NULL DEFAULT now(),
+  "updated_date" timestamptz NOT NULL DEFAULT now(),
+  "created_by" text,
   "organization_id" text NOT NULL,
   "code" text NOT NULL,
   "material_type_id" text,
@@ -1778,6 +1979,9 @@ CREATE INDEX IF NOT EXISTS "idx_7dd58b4c57" ON ethra."c023_inventory_product_gro
 
 CREATE TABLE IF NOT EXISTS ethra."c024_inventory_product_subgroup" (
   "id" text PRIMARY KEY,
+  "created_date" timestamptz NOT NULL DEFAULT now(),
+  "updated_date" timestamptz NOT NULL DEFAULT now(),
+  "created_by" text,
   "organization_id" text NOT NULL,
   "group_id" text NOT NULL,
   "code" text NOT NULL,
@@ -1795,6 +1999,9 @@ CREATE INDEX IF NOT EXISTS "idx_99e9dcedc0" ON ethra."c024_inventory_product_sub
 
 CREATE TABLE IF NOT EXISTS ethra."t026_inventory_purchase_receipt" (
   "id" text PRIMARY KEY,
+  "created_date" timestamptz NOT NULL DEFAULT now(),
+  "updated_date" timestamptz NOT NULL DEFAULT now(),
+  "created_by" text,
   "organization_id" text NOT NULL,
   "unit_id" text NOT NULL,
   "receipt_number" text NOT NULL,
@@ -1833,6 +2040,9 @@ CREATE INDEX IF NOT EXISTS "idx_8ce0aaa741" ON ethra."t026_inventory_purchase_re
 
 CREATE TABLE IF NOT EXISTS ethra."t027_inventory_purchase_receipt_line" (
   "id" text PRIMARY KEY,
+  "created_date" timestamptz NOT NULL DEFAULT now(),
+  "updated_date" timestamptz NOT NULL DEFAULT now(),
+  "created_by" text,
   "organization_id" text NOT NULL,
   "unit_id" text NOT NULL,
   "receipt_id" text NOT NULL,
@@ -1863,6 +2073,9 @@ CREATE INDEX IF NOT EXISTS "idx_54446dbae2" ON ethra."t027_inventory_purchase_re
 
 CREATE TABLE IF NOT EXISTS ethra."t024_inventory_request" (
   "id" text PRIMARY KEY,
+  "created_date" timestamptz NOT NULL DEFAULT now(),
+  "updated_date" timestamptz NOT NULL DEFAULT now(),
+  "created_by" text,
   "organization_id" text NOT NULL,
   "unit_id" text NOT NULL,
   "request_number" text NOT NULL,
@@ -1889,6 +2102,9 @@ CREATE INDEX IF NOT EXISTS "idx_064b87dd86" ON ethra."t024_inventory_request" ("
 
 CREATE TABLE IF NOT EXISTS ethra."t025_inventory_request_item" (
   "id" text PRIMARY KEY,
+  "created_date" timestamptz NOT NULL DEFAULT now(),
+  "updated_date" timestamptz NOT NULL DEFAULT now(),
+  "created_by" text,
   "organization_id" text NOT NULL,
   "unit_id" text NOT NULL,
   "request_id" text NOT NULL,
@@ -1903,6 +2119,9 @@ CREATE INDEX IF NOT EXISTS "idx_123b1325ee" ON ethra."t025_inventory_request_ite
 
 CREATE TABLE IF NOT EXISTS ethra."c020_legal_compliance_requirement" (
   "id" text PRIMARY KEY,
+  "created_date" timestamptz NOT NULL DEFAULT now(),
+  "updated_date" timestamptz NOT NULL DEFAULT now(),
+  "created_by" text,
   "organization_id" text NOT NULL,
   "jurisdiction" text NOT NULL CHECK ("jurisdiction" IN ('federal', 'state', 'municipal', 'internal')),
   "domain" text NOT NULL CHECK ("domain" IN ('OSC', 'OSS', 'LGPD', 'ANPD', 'CFM', 'COFEN', 'SBIS', 'RNDS', 'TCE_GO', 'SES_GO', 'SMS_RIO_VERDE', 'clinical', 'billing', 'regulation', 'transparency', 'other')),
@@ -1925,6 +2144,9 @@ CREATE INDEX IF NOT EXISTS "idx_5f25019a69" ON ethra."c020_legal_compliance_requ
 
 CREATE TABLE IF NOT EXISTS ethra."c044_maintenance_plan" (
   "id" text PRIMARY KEY,
+  "created_date" timestamptz NOT NULL DEFAULT now(),
+  "updated_date" timestamptz NOT NULL DEFAULT now(),
+  "created_by" text,
   "organization_id" text NOT NULL,
   "unit_id" text NOT NULL,
   "asset_id" text NOT NULL,
@@ -1946,6 +2168,9 @@ CREATE INDEX IF NOT EXISTS "idx_7006f114c5" ON ethra."c044_maintenance_plan" ("c
 
 CREATE TABLE IF NOT EXISTS ethra."t044_maintenance_work_order" (
   "id" text PRIMARY KEY,
+  "created_date" timestamptz NOT NULL DEFAULT now(),
+  "updated_date" timestamptz NOT NULL DEFAULT now(),
+  "created_by" text,
   "organization_id" text NOT NULL,
   "unit_id" text NOT NULL,
   "asset_id" text NOT NULL,
@@ -1982,6 +2207,9 @@ CREATE INDEX IF NOT EXISTS "idx_d616bcc348" ON ethra."t044_maintenance_work_orde
 
 CREATE TABLE IF NOT EXISTS ethra."c001_organization" (
   "id" text PRIMARY KEY,
+  "created_date" timestamptz NOT NULL DEFAULT now(),
+  "updated_date" timestamptz NOT NULL DEFAULT now(),
+  "created_by" text,
   "name" text NOT NULL,
   "legal_name" text,
   "cnpj" text,
@@ -1991,6 +2219,9 @@ CREATE INDEX IF NOT EXISTS "idx_1a8345222f" ON ethra."c001_organization" ("statu
 
 CREATE TABLE IF NOT EXISTS ethra."c004_organizational_position" (
   "id" text PRIMARY KEY,
+  "created_date" timestamptz NOT NULL DEFAULT now(),
+  "updated_date" timestamptz NOT NULL DEFAULT now(),
+  "created_by" text,
   "organization_id" text NOT NULL,
   "title" text NOT NULL,
   "holder_name" text,
@@ -2008,6 +2239,9 @@ CREATE INDEX IF NOT EXISTS "idx_67b93cb095" ON ethra."c004_organizational_positi
 
 CREATE TABLE IF NOT EXISTS ethra."c015_parliamentary_amendment" (
   "id" text PRIMARY KEY,
+  "created_date" timestamptz NOT NULL DEFAULT now(),
+  "updated_date" timestamptz NOT NULL DEFAULT now(),
+  "created_by" text,
   "organization_id" text NOT NULL,
   "unit_id" text,
   "funding_source_id" text,
@@ -2059,6 +2293,9 @@ CREATE INDEX IF NOT EXISTS "idx_a3e234e34e" ON ethra."c015_parliamentary_amendme
 
 CREATE TABLE IF NOT EXISTS ethra."c016_partnership" (
   "id" text PRIMARY KEY,
+  "created_date" timestamptz NOT NULL DEFAULT now(),
+  "updated_date" timestamptz NOT NULL DEFAULT now(),
+  "created_by" text,
   "organization_id" text NOT NULL,
   "unit_id" text,
   "legal_regime" text NOT NULL CHECK ("legal_regime" IN ('OSC', 'OSS', 'other')),
@@ -2082,6 +2319,9 @@ CREATE INDEX IF NOT EXISTS "idx_739efd8dad" ON ethra."c016_partnership" ("status
 
 CREATE TABLE IF NOT EXISTS ethra."c030_patient" (
   "id" text PRIMARY KEY,
+  "created_date" timestamptz NOT NULL DEFAULT now(),
+  "updated_date" timestamptz NOT NULL DEFAULT now(),
+  "created_by" text,
   "organization_id" text NOT NULL,
   "unit_id" text NOT NULL,
   "medical_record_number" text NOT NULL,
@@ -2112,6 +2352,9 @@ CREATE INDEX IF NOT EXISTS "idx_02a4740891" ON ethra."c030_patient" ("created_at
 
 CREATE TABLE IF NOT EXISTS ethra."c035_procedure_catalog" (
   "id" text PRIMARY KEY,
+  "created_date" timestamptz NOT NULL DEFAULT now(),
+  "updated_date" timestamptz NOT NULL DEFAULT now(),
+  "created_by" text,
   "organization_id" text NOT NULL,
   "coding_system" text NOT NULL CHECK ("coding_system" IN ('SIGTAP', 'TUSS', 'internal')),
   "version" text NOT NULL,
@@ -2130,6 +2373,9 @@ CREATE INDEX IF NOT EXISTS "idx_b5df516989" ON ethra."c035_procedure_catalog" ("
 
 CREATE TABLE IF NOT EXISTS ethra."t001_process" (
   "id" text PRIMARY KEY,
+  "created_date" timestamptz NOT NULL DEFAULT now(),
+  "updated_date" timestamptz NOT NULL DEFAULT now(),
+  "created_by" text,
   "organization_id" text NOT NULL,
   "unit_id" text NOT NULL,
   "process_type" text NOT NULL CHECK ("process_type" IN ('purchase', 'contracting')),
@@ -2176,6 +2422,9 @@ CREATE INDEX IF NOT EXISTS "idx_9b4c5e4d51" ON ethra."t001_process" ("status");
 
 CREATE TABLE IF NOT EXISTS ethra."l004_process_deletion_log" (
   "id" text PRIMARY KEY,
+  "created_date" timestamptz NOT NULL DEFAULT now(),
+  "updated_date" timestamptz NOT NULL DEFAULT now(),
+  "created_by" text,
   "organization_id" text,
   "protocol_number" text NOT NULL,
   "process_id" text NOT NULL,
@@ -2190,6 +2439,9 @@ CREATE INDEX IF NOT EXISTS "idx_6012aaa226" ON ethra."l004_process_deletion_log"
 
 CREATE TABLE IF NOT EXISTS ethra."t002_process_document" (
   "id" text PRIMARY KEY,
+  "created_date" timestamptz NOT NULL DEFAULT now(),
+  "updated_date" timestamptz NOT NULL DEFAULT now(),
+  "created_by" text,
   "organization_id" text NOT NULL,
   "unit_id" text NOT NULL,
   "process_id" text NOT NULL,
@@ -2217,6 +2469,9 @@ CREATE INDEX IF NOT EXISTS "idx_92bf3a9bf4" ON ethra."t002_process_document" ("s
 
 CREATE TABLE IF NOT EXISTS ethra."t003_process_inbox_receipt" (
   "id" text PRIMARY KEY,
+  "created_date" timestamptz NOT NULL DEFAULT now(),
+  "updated_date" timestamptz NOT NULL DEFAULT now(),
+  "created_by" text,
   "organization_id" text NOT NULL,
   "unit_id" text NOT NULL,
   "process_id" text NOT NULL,
@@ -2231,6 +2486,9 @@ CREATE INDEX IF NOT EXISTS "idx_4ca1eac31f" ON ethra."t003_process_inbox_receipt
 
 CREATE TABLE IF NOT EXISTS ethra."c019_processing_activity" (
   "id" text PRIMARY KEY,
+  "created_date" timestamptz NOT NULL DEFAULT now(),
+  "updated_date" timestamptz NOT NULL DEFAULT now(),
+  "created_by" text,
   "organization_id" text NOT NULL,
   "unit_id" text,
   "name" text NOT NULL,
@@ -2259,6 +2517,9 @@ CREATE INDEX IF NOT EXISTS "idx_7ac619779b" ON ethra."c019_processing_activity" 
 
 CREATE TABLE IF NOT EXISTS ethra."l003_process_movement" (
   "id" text PRIMARY KEY,
+  "created_date" timestamptz NOT NULL DEFAULT now(),
+  "updated_date" timestamptz NOT NULL DEFAULT now(),
+  "created_by" text,
   "organization_id" text NOT NULL,
   "unit_id" text NOT NULL,
   "process_id" text NOT NULL,
@@ -2283,6 +2544,9 @@ CREATE INDEX IF NOT EXISTS "idx_cb30df2cf8" ON ethra."l003_process_movement" ("o
 
 CREATE TABLE IF NOT EXISTS ethra."c032_professional_engagement" (
   "id" text PRIMARY KEY,
+  "created_date" timestamptz NOT NULL DEFAULT now(),
+  "updated_date" timestamptz NOT NULL DEFAULT now(),
+  "created_by" text,
   "organization_id" text NOT NULL,
   "unit_id" text NOT NULL,
   "professional_id" text NOT NULL,
@@ -2309,6 +2573,9 @@ CREATE INDEX IF NOT EXISTS "idx_20110d6fda" ON ethra."c032_professional_engageme
 
 CREATE TABLE IF NOT EXISTS ethra."t011_publication_queue" (
   "id" text PRIMARY KEY,
+  "created_date" timestamptz NOT NULL DEFAULT now(),
+  "updated_date" timestamptz NOT NULL DEFAULT now(),
+  "created_by" text,
   "organization_id" text NOT NULL,
   "unit_id" text,
   "partnership_id" text,
@@ -2337,6 +2604,9 @@ CREATE INDEX IF NOT EXISTS "idx_141ae9e25b" ON ethra."t011_publication_queue" ("
 
 CREATE TABLE IF NOT EXISTS ethra."t004_purchase_item" (
   "id" text PRIMARY KEY,
+  "created_date" timestamptz NOT NULL DEFAULT now(),
+  "updated_date" timestamptz NOT NULL DEFAULT now(),
+  "created_by" text,
   "organization_id" text NOT NULL,
   "unit_id" text NOT NULL,
   "process_id" text NOT NULL,
@@ -2355,6 +2625,9 @@ CREATE INDEX IF NOT EXISTS "idx_608d46cc14" ON ethra."t004_purchase_item" ("stat
 
 CREATE TABLE IF NOT EXISTS ethra."l005_purchase_item_change" (
   "id" text PRIMARY KEY,
+  "created_date" timestamptz NOT NULL DEFAULT now(),
+  "updated_date" timestamptz NOT NULL DEFAULT now(),
+  "created_by" text,
   "organization_id" text NOT NULL,
   "unit_id" text NOT NULL,
   "process_id" text NOT NULL,
@@ -2372,6 +2645,9 @@ CREATE INDEX IF NOT EXISTS "idx_249aaa6282" ON ethra."l005_purchase_item_change"
 
 CREATE TABLE IF NOT EXISTS ethra."t010_purchase_payment" (
   "id" text PRIMARY KEY,
+  "created_date" timestamptz NOT NULL DEFAULT now(),
+  "updated_date" timestamptz NOT NULL DEFAULT now(),
+  "created_by" text,
   "organization_id" text NOT NULL,
   "unit_id" text NOT NULL,
   "process_id" text NOT NULL,
@@ -2415,6 +2691,9 @@ CREATE INDEX IF NOT EXISTS "idx_638cb159f4" ON ethra."t010_purchase_payment" ("c
 
 CREATE TABLE IF NOT EXISTS ethra."c038_queue_definition" (
   "id" text PRIMARY KEY,
+  "created_date" timestamptz NOT NULL DEFAULT now(),
+  "updated_date" timestamptz NOT NULL DEFAULT now(),
+  "created_by" text,
   "organization_id" text NOT NULL,
   "unit_id" text NOT NULL,
   "department_id" text,
@@ -2434,6 +2713,9 @@ CREATE INDEX IF NOT EXISTS "idx_e4f9bfed66" ON ethra."c038_queue_definition" ("c
 
 CREATE TABLE IF NOT EXISTS ethra."l014_queue_event" (
   "id" text PRIMARY KEY,
+  "created_date" timestamptz NOT NULL DEFAULT now(),
+  "updated_date" timestamptz NOT NULL DEFAULT now(),
+  "created_by" text,
   "organization_id" text NOT NULL,
   "unit_id" text NOT NULL,
   "ticket_id" text NOT NULL,
@@ -2456,6 +2738,9 @@ CREATE INDEX IF NOT EXISTS "idx_fb67557093" ON ethra."l014_queue_event" ("occurr
 
 CREATE TABLE IF NOT EXISTS ethra."c039_queue_priority" (
   "id" text PRIMARY KEY,
+  "created_date" timestamptz NOT NULL DEFAULT now(),
+  "updated_date" timestamptz NOT NULL DEFAULT now(),
+  "created_by" text,
   "organization_id" text NOT NULL,
   "unit_id" text NOT NULL,
   "code" text NOT NULL,
@@ -2471,6 +2756,9 @@ CREATE INDEX IF NOT EXISTS "idx_635ef923d5" ON ethra."c039_queue_priority" ("sta
 
 CREATE TABLE IF NOT EXISTS ethra."t037_queue_ticket" (
   "id" text PRIMARY KEY,
+  "created_date" timestamptz NOT NULL DEFAULT now(),
+  "updated_date" timestamptz NOT NULL DEFAULT now(),
+  "created_by" text,
   "organization_id" text NOT NULL,
   "unit_id" text NOT NULL,
   "queue_id" text NOT NULL,
@@ -2503,6 +2791,9 @@ CREATE INDEX IF NOT EXISTS "idx_0c859a04c2" ON ethra."t037_queue_ticket" ("statu
 
 CREATE TABLE IF NOT EXISTS ethra."t005_quotation" (
   "id" text PRIMARY KEY,
+  "created_date" timestamptz NOT NULL DEFAULT now(),
+  "updated_date" timestamptz NOT NULL DEFAULT now(),
+  "created_by" text,
   "organization_id" text NOT NULL,
   "unit_id" text NOT NULL,
   "process_id" text NOT NULL,
@@ -2528,6 +2819,9 @@ CREATE INDEX IF NOT EXISTS "idx_f4828fe3a2" ON ethra."t005_quotation" ("status")
 
 CREATE TABLE IF NOT EXISTS ethra."t006_quotation_item" (
   "id" text PRIMARY KEY,
+  "created_date" timestamptz NOT NULL DEFAULT now(),
+  "updated_date" timestamptz NOT NULL DEFAULT now(),
+  "created_by" text,
   "organization_id" text NOT NULL,
   "unit_id" text NOT NULL,
   "process_id" text NOT NULL,
@@ -2545,6 +2839,9 @@ CREATE INDEX IF NOT EXISTS "idx_9d17db9eb6" ON ethra."t006_quotation_item" ("pro
 
 CREATE TABLE IF NOT EXISTS ethra."t007_quotation_map" (
   "id" text PRIMARY KEY,
+  "created_date" timestamptz NOT NULL DEFAULT now(),
+  "updated_date" timestamptz NOT NULL DEFAULT now(),
+  "created_by" text,
   "organization_id" text NOT NULL,
   "unit_id" text NOT NULL,
   "process_id" text NOT NULL,
@@ -2570,6 +2867,9 @@ CREATE INDEX IF NOT EXISTS "idx_c9b383ad72" ON ethra."t007_quotation_map" ("stat
 
 CREATE TABLE IF NOT EXISTS ethra."l013_regulation_event" (
   "id" text PRIMARY KEY,
+  "created_date" timestamptz NOT NULL DEFAULT now(),
+  "updated_date" timestamptz NOT NULL DEFAULT now(),
+  "created_by" text,
   "organization_id" text NOT NULL,
   "unit_id" text,
   "regulation_request_id" text NOT NULL,
@@ -2589,6 +2889,9 @@ CREATE INDEX IF NOT EXISTS "idx_cc1032c1d1" ON ethra."l013_regulation_event" ("o
 
 CREATE TABLE IF NOT EXISTS ethra."t036_regulation_request" (
   "id" text PRIMARY KEY,
+  "created_date" timestamptz NOT NULL DEFAULT now(),
+  "updated_date" timestamptz NOT NULL DEFAULT now(),
+  "created_by" text,
   "organization_id" text NOT NULL,
   "unit_id" text NOT NULL,
   "patient_id" text NOT NULL,
@@ -2623,6 +2926,9 @@ CREATE INDEX IF NOT EXISTS "idx_8567d90ae3" ON ethra."t036_regulation_request" (
 
 CREATE TABLE IF NOT EXISTS ethra."t048_security_incident" (
   "id" text PRIMARY KEY,
+  "created_date" timestamptz NOT NULL DEFAULT now(),
+  "updated_date" timestamptz NOT NULL DEFAULT now(),
+  "created_by" text,
   "organization_id" text NOT NULL,
   "unit_id" text,
   "incident_number" text NOT NULL,
@@ -2661,6 +2967,9 @@ CREATE INDEX IF NOT EXISTS "idx_79bcb1b985" ON ethra."t048_security_incident" ("
 
 CREATE TABLE IF NOT EXISTS ethra."c005_supplier" (
   "id" text PRIMARY KEY,
+  "created_date" timestamptz NOT NULL DEFAULT now(),
+  "updated_date" timestamptz NOT NULL DEFAULT now(),
+  "created_by" text,
   "organization_id" text NOT NULL,
   "cnpj" text NOT NULL,
   "legal_name" text NOT NULL,
@@ -2708,6 +3017,9 @@ CREATE INDEX IF NOT EXISTS "idx_7f36804879" ON ethra."c005_supplier" ("status");
 
 CREATE TABLE IF NOT EXISTS ethra."c007_supplier_compliance_certificate" (
   "id" text PRIMARY KEY,
+  "created_date" timestamptz NOT NULL DEFAULT now(),
+  "updated_date" timestamptz NOT NULL DEFAULT now(),
+  "created_by" text,
   "organization_id" text NOT NULL,
   "supplier_id" text NOT NULL,
   "supplier_name" text NOT NULL,
@@ -2739,6 +3051,9 @@ CREATE INDEX IF NOT EXISTS "idx_209d027692" ON ethra."c007_supplier_compliance_c
 
 CREATE TABLE IF NOT EXISTS ethra."c006_supplier_document" (
   "id" text PRIMARY KEY,
+  "created_date" timestamptz NOT NULL DEFAULT now(),
+  "updated_date" timestamptz NOT NULL DEFAULT now(),
+  "created_by" text,
   "organization_id" text NOT NULL,
   "unit_id" text,
   "supplier_id" text,
@@ -2769,6 +3084,9 @@ CREATE INDEX IF NOT EXISTS "idx_9cd0572d9c" ON ethra."c006_supplier_document" ("
 
 CREATE TABLE IF NOT EXISTS ethra."t009_supplier_link" (
   "id" text PRIMARY KEY,
+  "created_date" timestamptz NOT NULL DEFAULT now(),
+  "updated_date" timestamptz NOT NULL DEFAULT now(),
+  "created_by" text,
   "organization_id" text NOT NULL,
   "unit_id" text,
   "supplier_id" text NOT NULL,
@@ -2796,6 +3114,9 @@ CREATE INDEX IF NOT EXISTS "idx_591f8db624" ON ethra."t009_supplier_link" ("stat
 
 CREATE TABLE IF NOT EXISTS ethra."t034_surgical_case" (
   "id" text PRIMARY KEY,
+  "created_date" timestamptz NOT NULL DEFAULT now(),
+  "updated_date" timestamptz NOT NULL DEFAULT now(),
+  "created_by" text,
   "organization_id" text NOT NULL,
   "unit_id" text NOT NULL,
   "patient_id" text NOT NULL,
@@ -2836,6 +3157,9 @@ CREATE INDEX IF NOT EXISTS "idx_b1f0f0439e" ON ethra."t034_surgical_case" ("crea
 
 CREATE TABLE IF NOT EXISTS ethra."c037_sus_reference_version" (
   "id" text PRIMARY KEY,
+  "created_date" timestamptz NOT NULL DEFAULT now(),
+  "updated_date" timestamptz NOT NULL DEFAULT now(),
+  "created_by" text,
   "organization_id" text NOT NULL,
   "reference_type" text NOT NULL CHECK ("reference_type" IN ('SIGTAP', 'CNES', 'MIRA', 'RIRA', 'SIA', 'SIH', 'TISS', 'other')),
   "competence" text,
@@ -2855,6 +3179,9 @@ CREATE INDEX IF NOT EXISTS "idx_833e80448a" ON ethra."c037_sus_reference_version
 
 CREATE TABLE IF NOT EXISTS ethra."c002_unit" (
   "id" text PRIMARY KEY,
+  "created_date" timestamptz NOT NULL DEFAULT now(),
+  "updated_date" timestamptz NOT NULL DEFAULT now(),
+  "created_by" text,
   "organization_id" text NOT NULL,
   "code" text NOT NULL,
   "name" text NOT NULL,
@@ -2869,6 +3196,9 @@ CREATE INDEX IF NOT EXISTS "idx_4fe3197659" ON ethra."c002_unit" ("status");
 
 CREATE TABLE IF NOT EXISTS ethra."c025_unit_of_measure" (
   "id" text PRIMARY KEY,
+  "created_date" timestamptz NOT NULL DEFAULT now(),
+  "updated_date" timestamptz NOT NULL DEFAULT now(),
+  "created_by" text,
   "organization_id" text NOT NULL,
   "code" text NOT NULL,
   "label" text NOT NULL,
@@ -2881,6 +3211,9 @@ CREATE INDEX IF NOT EXISTS "idx_57b5d67325" ON ethra."c025_unit_of_measure" ("st
 
 CREATE TABLE IF NOT EXISTS ethra."s001_user" (
   "id" text PRIMARY KEY,
+  "created_date" timestamptz NOT NULL DEFAULT now(),
+  "updated_date" timestamptz NOT NULL DEFAULT now(),
+  "created_by" text,
   "status" text DEFAULT 'active' CHECK ("status" IN ('active', 'inactive')),
   "organization_id" text,
   "department_id" text,
@@ -2894,6 +3227,9 @@ CREATE INDEX IF NOT EXISTS "idx_8de798db80" ON ethra."s001_user" ("status");
 
 CREATE TABLE IF NOT EXISTS ethra."l007_user_assignment_change" (
   "id" text PRIMARY KEY,
+  "created_date" timestamptz NOT NULL DEFAULT now(),
+  "updated_date" timestamptz NOT NULL DEFAULT now(),
+  "created_by" text,
   "organization_id" text,
   "user_id" text NOT NULL,
   "user_name" text,
@@ -2909,6 +3245,9 @@ CREATE INDEX IF NOT EXISTS "idx_97774a3992" ON ethra."l007_user_assignment_chang
 
 CREATE TABLE IF NOT EXISTS ethra."s003_user_invitation" (
   "id" text PRIMARY KEY,
+  "created_date" timestamptz NOT NULL DEFAULT now(),
+  "updated_date" timestamptz NOT NULL DEFAULT now(),
+  "created_by" text,
   "organization_id" text NOT NULL,
   "email" text NOT NULL,
   "full_name" text NOT NULL,
@@ -2928,6 +3267,9 @@ CREATE INDEX IF NOT EXISTS "idx_0147b697e3" ON ethra."s003_user_invitation" ("st
 
 CREATE TABLE IF NOT EXISTS ethra."s002_user_session" (
   "id" text PRIMARY KEY,
+  "created_date" timestamptz NOT NULL DEFAULT now(),
+  "updated_date" timestamptz NOT NULL DEFAULT now(),
+  "created_by" text,
   "user_id" text NOT NULL,
   "organization_id" text,
   "session_hash" text NOT NULL,
@@ -2949,6 +3291,9 @@ CREATE INDEX IF NOT EXISTS "idx_efe6c41672" ON ethra."s002_user_session" ("statu
 
 CREATE TABLE IF NOT EXISTS ethra."r001_user_unit" (
   "id" text PRIMARY KEY,
+  "created_date" timestamptz NOT NULL DEFAULT now(),
+  "updated_date" timestamptz NOT NULL DEFAULT now(),
+  "created_by" text,
   "user_id" text NOT NULL,
   "organization_id" text NOT NULL,
   "unit_id" text NOT NULL,
@@ -2960,6 +3305,9 @@ CREATE INDEX IF NOT EXISTS "idx_8cc2f7c99f" ON ethra."r001_user_unit" ("status")
 
 CREATE TABLE IF NOT EXISTS ethra."t045_work_demand" (
   "id" text PRIMARY KEY,
+  "created_date" timestamptz NOT NULL DEFAULT now(),
+  "updated_date" timestamptz NOT NULL DEFAULT now(),
+  "created_by" text,
   "organization_id" text NOT NULL,
   "unit_id" text,
   "code" text NOT NULL,
@@ -2986,6 +3334,9 @@ CREATE INDEX IF NOT EXISTS "idx_79e7191598" ON ethra."t045_work_demand" ("create
 
 CREATE TABLE IF NOT EXISTS ethra."s008_workflow_routing_rule" (
   "id" text PRIMARY KEY,
+  "created_date" timestamptz NOT NULL DEFAULT now(),
+  "updated_date" timestamptz NOT NULL DEFAULT now(),
+  "created_by" text,
   "organization_id" text NOT NULL,
   "process_type" text NOT NULL CHECK ("process_type" IN ('purchase', 'contracting', 'financial')),
   "origin_department_id" text,
@@ -3000,6 +3351,9 @@ CREATE INDEX IF NOT EXISTS "idx_ccd26de6a9" ON ethra."s008_workflow_routing_rule
 
 CREATE TABLE IF NOT EXISTS ethra."c017_work_plan" (
   "id" text PRIMARY KEY,
+  "created_date" timestamptz NOT NULL DEFAULT now(),
+  "updated_date" timestamptz NOT NULL DEFAULT now(),
+  "created_by" text,
   "organization_id" text NOT NULL,
   "unit_id" text,
   "partnership_id" text NOT NULL,
@@ -3022,6 +3376,9 @@ CREATE INDEX IF NOT EXISTS "idx_9f86ebe82c" ON ethra."c017_work_plan" ("status")
 
 CREATE TABLE IF NOT EXISTS ethra."c018_work_plan_goal" (
   "id" text PRIMARY KEY,
+  "created_date" timestamptz NOT NULL DEFAULT now(),
+  "updated_date" timestamptz NOT NULL DEFAULT now(),
+  "created_by" text,
   "organization_id" text NOT NULL,
   "unit_id" text,
   "work_plan_id" text NOT NULL,
@@ -3042,6 +3399,9 @@ CREATE INDEX IF NOT EXISTS "idx_f4b5999475" ON ethra."c018_work_plan_goal" ("sta
 
 CREATE TABLE IF NOT EXISTS ethra."t046_work_task" (
   "id" text PRIMARY KEY,
+  "created_date" timestamptz NOT NULL DEFAULT now(),
+  "updated_date" timestamptz NOT NULL DEFAULT now(),
+  "created_by" text,
   "organization_id" text NOT NULL,
   "demand_id" text NOT NULL,
   "parent_task_id" text,
@@ -3073,6 +3433,9 @@ CREATE INDEX IF NOT EXISTS "idx_3e83f41017" ON ethra."t046_work_task" ("created_
 
 CREATE TABLE IF NOT EXISTS ethra."l017_work_task_event" (
   "id" text PRIMARY KEY,
+  "created_date" timestamptz NOT NULL DEFAULT now(),
+  "updated_date" timestamptz NOT NULL DEFAULT now(),
+  "created_by" text,
   "organization_id" text NOT NULL,
   "demand_id" text NOT NULL,
   "task_id" text,

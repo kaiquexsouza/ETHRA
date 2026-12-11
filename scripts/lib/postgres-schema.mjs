@@ -159,7 +159,13 @@ export function renderPostgresTable(schema, tableNames) {
   const table = tableNameFor(schema, tableNames);
   const required = new Set(schema.required || []);
   const properties = schema.properties || {};
-  const columns = ['  "id" text PRIMARY KEY'];
+  // Metadados que o servidor grava em toda entidade (ordenação padrão: -created_date).
+  const columns = [
+    '  "id" text PRIMARY KEY',
+    '  "created_date" timestamptz NOT NULL DEFAULT now()',
+    '  "updated_date" timestamptz NOT NULL DEFAULT now()',
+    '  "created_by" text',
+  ];
 
   for (const [name, property] of Object.entries(properties)) {
     const parts = [
