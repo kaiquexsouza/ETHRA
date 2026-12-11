@@ -55,7 +55,26 @@
       "type": "string"
     },
     "document_type": {
-      "type": "string"
+      "type": "string",
+      "enum": [
+        "NF",
+        "COTACAO",
+        "NF/Contrato",
+        "NF/Compra",
+        "Faturamento"
+      ]
+    },
+    "billing_instrument": {
+      "type": "string",
+      "enum": [
+        "BPA_C",
+        "BPA_I",
+        "APAC",
+        "AIH",
+        "TISS",
+        "mixed",
+        "other"
+      ]
     },
     "document_number": {
       "type": "string"
