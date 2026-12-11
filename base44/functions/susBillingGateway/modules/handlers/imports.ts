@@ -233,7 +233,7 @@ export async function handle(ctx: any) {
           external_id: text(canonical.external_id) || text(canonical.authorization_number),
           notes: `Importação ${job.id}`,
         });
-        targetType = 'RegulationRequest';
+        targetType = 'regulation_request';
         targetId = request.id;
       } else if (job.import_type === 'authorization') {
         let existing = (
@@ -251,7 +251,7 @@ export async function handle(ctx: any) {
             external_id: text(canonical.external_id) || existing.external_id,
             last_sync_at: nowIso(),
           });
-          targetType = 'RegulationRequest';
+          targetType = 'regulation_request';
           targetId = existing.id;
         } else {
           const all = await db.RegulationRequest.filter({ organization_id: orgId });
@@ -279,7 +279,7 @@ export async function handle(ctx: any) {
             last_sync_at: nowIso(),
             notes: `Importação ${job.id}`,
           });
-          targetType = 'RegulationRequest';
+          targetType = 'regulation_request';
           targetId = request.id;
         }
       } else if (job.import_type === 'production') {
@@ -350,7 +350,7 @@ export async function handle(ctx: any) {
           .map((x: any) => x.message);
         event.status = event.validation_errors.length ? 'validation' : 'ready';
         const created = await db.BillingEvent.create(event);
-        targetType = 'BillingEvent';
+        targetType = 'billing_event';
         targetId = created.id;
       } else if (job.import_type === 'reference') {
         const referenceType = referenceTypeFromSource(source);
@@ -407,7 +407,7 @@ export async function handle(ctx: any) {
             const created = await db.ProcedureCatalog.create(payload);
             targetId = created.id;
           }
-          targetType = 'ProcedureCatalog';
+          targetType = 'procedure_catalog';
         } else if (referenceType === 'CNES') {
           const cnes = digits(canonical.code);
           if (!cnes) {
@@ -466,7 +466,7 @@ export async function handle(ctx: any) {
             });
             targetId = created.id;
           }
-          targetType = 'CnesEstablishmentReference';
+          targetType = 'cnes_establishment_reference';
         } else {
           skipped++;
           await db.BillingImportRecordLink.create({
@@ -519,7 +519,7 @@ export async function handle(ctx: any) {
         agg.denied += numberValue(canonical.denied_value);
         agg.rows++;
         returnAgg.set(batch.id, agg);
-        targetType = 'BillingBatch';
+        targetType = 'billing_batch';
         targetId = batch.id;
       } else {
         skipped++;

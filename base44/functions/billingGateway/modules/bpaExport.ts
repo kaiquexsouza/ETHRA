@@ -152,7 +152,7 @@ export async function exportBpaFile(db: any, access: any, body: any) {
     },
     lines: mapped.map((row: any) => row.values),
   });
-  await auditBilling(db, access.user, batch, 'BillingBatch', 'billing_bpa_file_generated', {
+  await auditBilling(db, access.user, batch, 'billing_batch', 'billing_bpa_file_generated', {
     lines: file.lines,
     sheets: file.sheets,
     control: file.control,

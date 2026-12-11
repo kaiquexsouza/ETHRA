@@ -1,4 +1,4 @@
-import { CareError, text, scope, nowIso } from './common.ts';
+import { CareError, text, scope, nowIso, entityTypeOf } from './common.ts';
 
 const scopeFields = ['id', 'organization_id', 'unit_id'];
 const maximum = 2000;
@@ -144,9 +144,9 @@ export async function operationalHistory(db: any, access: any, unit: any, body: 
     db,
     'CareOperationEvent',
     unit,
-    { entity_type: entity, entity_id: id },
+    { entity_type: entityTypeOf(entity), entity_id: id },
     eventFields,
-    eventIs(entity, new Set([id])),
+    eventIs(entityTypeOf(entity), new Set([id])),
     maximum,
     '-occurred_at',
   );
@@ -167,9 +167,9 @@ export async function operationalHistory(db: any, access: any, unit: any, body: 
         db,
         'CareOperationEvent',
         unit,
-        { entity_type: 'BedOccupancy', entity_id: { $in: [...ids] } },
+        { entity_type: 'bed_occupancy', entity_id: { $in: [...ids] } },
         eventFields,
-        eventIs('BedOccupancy', ids),
+        eventIs('bed_occupancy', ids),
         maximum - events.length,
         '-occurred_at',
       );
@@ -181,7 +181,7 @@ export async function operationalHistory(db: any, access: any, unit: any, body: 
     (a, b) => Date.parse(b.occurred_at) - Date.parse(a.occurred_at) || a.id.localeCompare(b.id),
   );
   await audit(db, access, unit, 'care_history_read', {
-    entity_type: entity,
+    entity_type: entityTypeOf(entity),
     entity_id: id,
     event_count: events.length,
     linked_occupancy_count: linkedOccupancies,

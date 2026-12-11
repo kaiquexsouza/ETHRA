@@ -126,7 +126,7 @@ export async function seedGovernance(c) {
   await ensure('ComplianceEvidence', 'plano', {
     organization_id: c.organizationId,
     requirement_id: requirement.id,
-    entity_type: 'WorkPlan',
+    entity_type: 'work_plan',
     entity_id: c.workPlan.id,
     reference: '[DEMO] Plano de apresentação',
     captured_at: instant(),

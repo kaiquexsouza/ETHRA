@@ -172,7 +172,7 @@ export async function bindCareAuthorization(db: any, access: any, body: any) {
     organization_id: unit.organization_id,
     user_id: access.user.id,
     user_name: access.user.full_name || '',
-    entity_type: 'BillingEvent',
+    entity_type: 'billing_event',
     entity_id: row.id,
     action: 'care_authorization_bound',
     occurred_at: new Date().toISOString(),

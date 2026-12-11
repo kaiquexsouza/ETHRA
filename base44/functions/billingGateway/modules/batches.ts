@@ -88,7 +88,7 @@ async function assemble(db: any, access: any, unit: any, batch: any) {
     });
     if (attached.length !== ids.length || attached.some((row) => !ids.includes(row.id)))
       throw new Error('Contagem final divergente.');
-    await auditBilling(db, access.user, batch, 'BillingBatch', 'billing_batch_assembled', {
+    await auditBilling(db, access.user, batch, 'billing_batch', 'billing_batch_assembled', {
       billing_type: batch.billing_type,
       competence: batch.competence,
       event_count: ids.length,
@@ -212,7 +212,7 @@ export async function validateBatch(db: any, access: any, body: any) {
   )
     throw new BillingError('Lote inconsistente: há mistura de escopo ou contagem divergente.', 409);
   await verifyRows(db, unit, rows);
-  await auditBilling(db, access.user, batch, 'BillingBatch', 'billing_batch_checked', {
+  await auditBilling(db, access.user, batch, 'billing_batch', 'billing_batch_checked', {
     status: 'ready',
     official_submission: false,
   });

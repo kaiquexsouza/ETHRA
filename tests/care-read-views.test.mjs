@@ -26,7 +26,7 @@ const base = {
 const event = (id = 'EVENT', entity = 'CareAppointment', entityId = 'RECORD') => ({
   id,
   ...scope,
-  entity_type: entity,
+  entity_type: entity.replace(/(?<!^)([A-Z])/g, '_$1').toLowerCase(),
   entity_id: entityId,
   action: 'appointment_created',
   from_status: '',

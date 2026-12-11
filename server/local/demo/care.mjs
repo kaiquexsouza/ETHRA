@@ -481,7 +481,7 @@ export async function seedCare(c) {
     await ensure('PublicationQueue', contract.contract_number, {
       ...scope,
       partnership_id: c.partnership.id,
-      source_entity_type: 'Contract',
+      source_entity_type: 'contract',
       source_entity_id: contract.id,
       title: `[DEMO] Transparência do contrato ${contract.contract_number}`,
       category: 'Contratos',

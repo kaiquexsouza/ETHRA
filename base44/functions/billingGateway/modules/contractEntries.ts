@@ -195,7 +195,7 @@ export async function createContractEntry(db: any, access: any, body: any) {
     user_id: access.user.id,
     user_name: access.user.full_name || access.user.email || '',
     action: 'contract_billing_entry_created',
-    entity_type: 'ContractBillingEntry',
+    entity_type: 'contract_billing_entry',
     entity_id: entry.id,
     new_data: {
       contract_id: contract.id,
@@ -237,7 +237,7 @@ export async function cancelContractEntry(db: any, access: any, body: any) {
     user_id: access.user.id,
     user_name: access.user.full_name || access.user.email || '',
     action: 'contract_billing_entry_cancelled',
-    entity_type: 'ContractBillingEntry',
+    entity_type: 'contract_billing_entry',
     entity_id: entry.id,
     new_data: { reason: text(body.reason) },
     occurred_at: nowIso(),

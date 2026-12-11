@@ -187,7 +187,7 @@ export async function ensureCaptureAudit(db: any, user: any, event: any) {
   const existing = await db.AuditLog.filter(
     {
       organization_id: event.organization_id,
-      entity_type: 'BillingEvent',
+      entity_type: 'billing_event',
       entity_id: event.id,
       action: 'billing_event_captured',
     },
@@ -195,7 +195,7 @@ export async function ensureCaptureAudit(db: any, user: any, event: any) {
     1,
   );
   if (existing.length) return;
-  await auditBilling(db, user, event, 'BillingEvent', 'billing_event_captured', {
+  await auditBilling(db, user, event, 'billing_event', 'billing_event_captured', {
     competence: event.competence,
     reference_competence: event.reference_competence,
     billing_type: event.billing_type,
@@ -503,7 +503,7 @@ export async function revalidateEvent(db: any, access: any, body: any) {
   update.validation_errors = issues.filter((i) => i.severity === 'error').map((i) => i.message);
   update.status = update.validation_errors.length ? 'validation' : 'ready';
   await db.BillingEvent.update(row.id, update);
-  await auditBilling(db, access.user, row, 'BillingEvent', 'billing_event_revalidated', {
+  await auditBilling(db, access.user, row, 'billing_event', 'billing_event_revalidated', {
     status: update.status,
     fields: Object.keys(patch),
     previous_professional_engagement_id: row.professional_engagement_id || '',

@@ -80,7 +80,7 @@ async function audit(db: any, user: any, unit: any, competence: string, obligati
     user_id: user.id,
     user_name: user.full_name || user.email || '',
     action: 'billing_contract_competence_forwarded',
-    entity_type: 'BillingCompetence',
+    entity_type: 'billing_competence',
     entity_id: `${unit.id}:${competence}`,
     new_data: {
       unit_id: unit.id,

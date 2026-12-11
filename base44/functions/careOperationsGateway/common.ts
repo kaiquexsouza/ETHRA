@@ -7,6 +7,7 @@ export class CareError extends Error {
   }
 }
 export const text = (value: any) => (typeof value === 'string' ? value.trim() : '');
+export const entityTypeOf = (name: string) => name.replace(/(?<!^)([A-Z])/g, '_$1').toLowerCase();
 export const nowIso = () => new Date().toISOString();
 export const has = (permissions: string[], code: string) =>
   permissions.includes('*') || permissions.includes(code);
@@ -218,7 +219,7 @@ export async function event(
 ) {
   const key = `${commandId}:event:${entity}:${row.id}:${action}`;
   return createOnce(db, 'CareOperationEvent', unit, key, {
-    entity_type: entity,
+    entity_type: entityTypeOf(entity),
     entity_id: row.id,
     action,
     from_status: previous,

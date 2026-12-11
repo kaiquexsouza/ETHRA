@@ -1,5 +1,5 @@
 // Generated from careOperationsGateway by scripts/sync-care-presence.mjs; do not edit.
-// sha256: 32abca47a4f43685ffa1f5e4811047343a177d26bf7c52589d15611f28a55352
+// sha256: 42205a4099744e6cdc390d0150ef268f8d293084cab80d449f7a95fb0c57fc00
 export class CareError extends Error {
   constructor(
     message: string,

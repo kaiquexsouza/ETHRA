@@ -38,7 +38,7 @@ export async function syncClosedAppointment(db: any, user: any, visit: any) {
       organization_id: visit.organization_id,
       unit_id: visit.unit_id,
       command_id: command,
-      entity_type: 'CareAppointment',
+      entity_type: 'care_appointment',
       entity_id: appointment.id,
       action: 'appointment_completed_from_signed_encounter',
       from_status: appointment.status,

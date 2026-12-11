@@ -58,6 +58,8 @@ async function scoped(db: any, entity: string, id: string, orgId: string) {
   if (!row) throw new BillingError('Cadastro não localizado na organização.', 404);
   return row;
 }
+const entityTypeOf = (name: string) => name.replace(/(?<!^)([A-Z])/g, '_$1').toLowerCase();
+
 async function persist(db: any, access: any, entity: string, id: string, payload: any) {
   const previous = id ? await scoped(db, entity, id, payload.organization_id) : null;
   const now = new Date().toISOString();
@@ -71,7 +73,7 @@ async function persist(db: any, access: any, entity: string, id: string, payload
       user_id: access.user.id,
       user_name: access.user.full_name || access.user.email || '',
       action: previous ? 'billing_registry_updated' : 'billing_registry_created',
-      entity_type: entity,
+      entity_type: entityTypeOf(entity),
       entity_id: row.id,
       occurred_at: now,
       previous_data: previous || {},
@@ -263,7 +265,7 @@ export async function saveProfessionalDocument(db: any, access: any, body: any) 
     user_id: access.user.id,
     user_name: access.user.full_name || access.user.email || '',
     action: 'professional_document_uploaded',
-    entity_type: 'SupplierDocument',
+    entity_type: 'supplier_document',
     entity_id: row.id,
     occurred_at: now,
     previous_data: {},

@@ -121,7 +121,7 @@ async function auditClinicalPreview(db, user, context, adapter, reference) {
     user_id: user.id,
     user_name: user.full_name || user.email || 'Usuário',
     access_type: 'view_patient',
-    entity_type: reference.entity,
+    entity_type: reference.entity === 'ClinicalVisit' ? 'clinical_visit' : 'care_appointment',
     entity_id: reference.id,
     purpose: 'Contexto de página autorizado pelo ETHRA Cortex',
     occurred_at: new Date().toISOString(),
