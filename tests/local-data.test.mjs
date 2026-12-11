@@ -44,10 +44,10 @@ async function setup(t) {
   return { store, db, filename };
 }
 
-test('local data loads all 134 active schemas without retired entities and parses JSONC safely', () => {
+test('local data loads all 125 active schemas without retired entities and parses JSONC safely', () => {
   const store = createDataStore();
   try {
-    assert.equal(store.schemaNames.length, 134);
+    assert.equal(store.schemaNames.length, 125);
     assert.equal(store.schemaNames.includes('LabSimulationRun'), false);
     assert.equal(store.getSchema('Patient').name, 'Patient');
     assert.equal(store.getSchema('Missing'), null);
@@ -177,25 +177,33 @@ test('RLS author checks and current/proposed row scope prevent ownership and ten
   const userDb = store.entitiesFor(actor);
   const draft = {
     organization_id: 'org-a',
-    user_id: actor.id,
-    session_key: 'review',
-    sequence: 1,
-    description: '[DEMO] Item',
-    quantity: 1,
-    unit: 'UN',
+    responsible_user_id: actor.id,
+    name: '[DEMO] Atividade',
+    purpose: '[DEMO] Finalidade',
+    legal_basis: '[DEMO] Base',
+    status: 'draft',
   };
-  const own = await userDb.RequestItemDraft.create(draft);
-  await assert.rejects(userDb.RequestItemDraft.update(own.id, { user_id: 'another-user' }), {
+  const own = await userDb.ProcessingActivity.create(draft);
+  await assert.rejects(
+    userDb.ProcessingActivity.update(own.id, { responsible_user_id: 'another-user' }),
+    {
+      status: 403,
+    },
+  );
+  await assert.rejects(userDb.ProcessingActivity.update(own.id, { organization_id: 'org-b' }), {
     status: 403,
   });
-  await assert.rejects(userDb.RequestItemDraft.update(own.id, { organization_id: 'org-b' }), {
-    status: 403,
+  const other = await db.ProcessingActivity.create({
+    ...draft,
+    responsible_user_id: 'another-user',
   });
-  const other = await db.RequestItemDraft.create({ ...draft, user_id: 'another-user' });
-  assert.equal(await userDb.RequestItemDraft.get(other.id), null);
-  await assert.rejects(userDb.RequestItemDraft.update(other.id, { user_id: actor.id }), {
-    status: 403,
-  });
+  assert.equal(await userDb.ProcessingActivity.get(other.id), null);
+  await assert.rejects(
+    userDb.ProcessingActivity.update(other.id, { responsible_user_id: actor.id }),
+    {
+      status: 403,
+    },
+  );
 });
 
 test('process RLS recognizes participant arrays and never equates missing actor/department fields', async (t) => {

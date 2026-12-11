@@ -2,7 +2,7 @@
 
 Este documento agrupa as entities por domínio. Os schemas efetivos ficam em `base44/entities/*.jsonc` e continuam sendo a fonte definitiva de campos/RLS.
 
-O catálogo do produto contém 134 schemas ativos no inventário desta revisão. Metadados aposentados que a plataforma rematerializa estão identificados em `docs/RETIRED_ARTIFACTS.md` e são excluídos do pacote de revisão. A lista abaixo descreve a organização, não atesta integridade referencial do banco.
+O catálogo do produto contém 125 schemas ativos no inventário desta revisão. Metadados aposentados que a plataforma rematerializa estão identificados em `docs/RETIRED_ARTIFACTS.md` e são excluídos do pacote de revisão. A lista abaixo descreve a organização, não atesta integridade referencial do banco.
 
 ## 1. Identidade, organização e acesso
 
@@ -35,7 +35,6 @@ O catálogo do produto contém 134 schemas ativos no inventário desta revisão.
 
 - `PurchaseItem` — item solicitado.
 - `PurchaseItemChange` — histórico de criação/correção/cancelamento de item.
-- `RequestItemDraft` — rascunho de item quando aplicável.
 - `UnitOfMeasure` — unidade de medida configurável.
 - `Quotation` — proposta comercial de Compra.
 - `QuotationItem` — preço por item da proposta.
@@ -58,18 +57,14 @@ Regra: um fornecedor não deve ganhar cadastros paralelos só porque participa d
 - `InventoryProduct` — produto/material, vinculado progressivamente a Tipo → Grupo → Subgrupo.
 - `InventoryProductGroup` — grupo da taxonomia.
 - `InventoryProductSubgroup` — subgrupo da taxonomia.
-- `InventoryProductTag` — tags/classificadores auxiliares.
 - `InventoryProductAlias` — aliases para conciliação de itens de Compras.
 - `InventoryProductClassificationChange` — histórico DE/PARA de classificação.
-- `InventoryTaxonomyMigration` — histórico/controle de migração de taxonomia.
-- `InventoryProductNormalizationRule` — regra de normalização quando utilizada.
 
 ### Saldo e movimentação
 
 - `InventoryBalance` — saldo materializado por produto/local.
 - `InventoryBatch` — lote/validade por produto/local.
 - `InventoryMovement` — livro de entradas, saídas, transferências e ajustes.
-- `InventoryAdjustmentReason` — catálogo de motivos de ajuste.
 
 ### Requisições, recebimento e inventário
 
@@ -91,7 +86,6 @@ Regra: `InventoryBalance`, `InventoryBatch` e `InventoryMovement` não devem ser
 - `ContractAddendum` — termo aditivo.
 - `ContractPayment` — competência, NF, pagamento e execução financeira; pode nascer de conciliação com a produção.
 - `ContractProductionReconciliation` — snapshot mensal Faturamento × contrato, procedimentos, teto/excedente e encaminhamento ao Financeiro.
-- `ContractFinanceInsight` — insight textual/operacional persistível para leitura financeira por competência.
 
 ## 7. Governança, obrigações e transparência
 

@@ -12,16 +12,6 @@ CREATE SCHEMA IF NOT EXISTS ethra;
 
 
 
-CREATE TABLE IF NOT EXISTS ethra."noop_temp_for_test" (
-  "id" text PRIMARY KEY,
-  "x" text
-);
-
-CREATE TABLE IF NOT EXISTS ethra."noop_temp_for_test2" (
-  "id" text PRIMARY KEY,
-  "x" text
-);
-
 CREATE TABLE IF NOT EXISTS ethra."access_profile" (
   "id" text PRIMARY KEY,
   "organization_id" text,
@@ -1029,27 +1019,6 @@ CREATE INDEX IF NOT EXISTS "idx_8d379369c2" ON ethra."contract_document" ("proce
 CREATE INDEX IF NOT EXISTS "idx_0b0f676267" ON ethra."contract_document" ("contract_id");
 CREATE INDEX IF NOT EXISTS "idx_1d13dc9aed" ON ethra."contract_document" ("status");
 
-CREATE TABLE IF NOT EXISTS ethra."contract_finance_insight" (
-  "id" text PRIMARY KEY,
-  "organization_id" text NOT NULL,
-  "unit_id" text NOT NULL,
-  "contract_id" text NOT NULL,
-  "competence" text NOT NULL,
-  "kind" text NOT NULL CHECK ("kind" IN ('over_ceiling', 'near_ceiling', 'production_change', 'pending_reconciliation', 'payment_pending')),
-  "severity" text DEFAULT 'info' CHECK ("severity" IN ('info', 'attention', 'critical')),
-  "title" text NOT NULL,
-  "summary" text NOT NULL,
-  "value" numeric,
-  "created_at" timestamptz,
-  "status" text NOT NULL DEFAULT 'active' CHECK ("status" IN ('active', 'resolved'))
-);
-CREATE INDEX IF NOT EXISTS "idx_0c9014351a" ON ethra."contract_finance_insight" ("organization_id");
-CREATE INDEX IF NOT EXISTS "idx_6cf47f1f07" ON ethra."contract_finance_insight" ("unit_id");
-CREATE INDEX IF NOT EXISTS "idx_af71f5cd29" ON ethra."contract_finance_insight" ("contract_id");
-CREATE INDEX IF NOT EXISTS "idx_754ed24871" ON ethra."contract_finance_insight" ("status");
-CREATE INDEX IF NOT EXISTS "idx_f6d407e3ea" ON ethra."contract_finance_insight" ("created_at");
-CREATE INDEX IF NOT EXISTS "idx_3c3fb3515f" ON ethra."contract_finance_insight" ("competence");
-
 CREATE TABLE IF NOT EXISTS ethra."contract_funding_allocation" (
   "id" text PRIMARY KEY,
   "organization_id" text NOT NULL,
@@ -1075,21 +1044,6 @@ CREATE INDEX IF NOT EXISTS "idx_b0ef359fac" ON ethra."contract_funding_allocatio
 CREATE INDEX IF NOT EXISTS "idx_5b8ca9c233" ON ethra."contract_funding_allocation" ("contract_id");
 CREATE INDEX IF NOT EXISTS "idx_1f45a985f8" ON ethra."contract_funding_allocation" ("status");
 CREATE INDEX IF NOT EXISTS "idx_909196c421" ON ethra."contract_funding_allocation" ("created_at");
-
-CREATE TABLE IF NOT EXISTS ethra."contract_import_source" (
-  "id" text PRIMARY KEY,
-  "organization_id" text NOT NULL,
-  "unit_id" text NOT NULL,
-  "source_name" text NOT NULL,
-  "source_file_name" text NOT NULL,
-  "source_sheet" text NOT NULL,
-  "source_as_of" date,
-  "imported_at" timestamptz NOT NULL,
-  "imported_by_name" text,
-  "notes" text
-);
-CREATE INDEX IF NOT EXISTS "idx_7039694660" ON ethra."contract_import_source" ("organization_id");
-CREATE INDEX IF NOT EXISTS "idx_f54ca4239a" ON ethra."contract_import_source" ("unit_id");
 
 CREATE TABLE IF NOT EXISTS ethra."contract_monthly_limit" (
   "id" text PRIMARY KEY,
@@ -1695,17 +1649,6 @@ CREATE INDEX IF NOT EXISTS "idx_72af218190" ON ethra."integration_job" ("unit_id
 CREATE INDEX IF NOT EXISTS "idx_c8f96cd7a3" ON ethra."integration_job" ("status");
 CREATE INDEX IF NOT EXISTS "idx_4dc117359c" ON ethra."integration_job" ("created_at");
 
-CREATE TABLE IF NOT EXISTS ethra."inventory_adjustment_reason" (
-  "id" text PRIMARY KEY,
-  "organization_id" text NOT NULL,
-  "code" text NOT NULL,
-  "label" text NOT NULL,
-  "direction" text NOT NULL DEFAULT 'both' CHECK ("direction" IN ('plus', 'minus', 'both')),
-  "status" text NOT NULL DEFAULT 'active' CHECK ("status" IN ('active', 'inactive'))
-);
-CREATE INDEX IF NOT EXISTS "idx_d41413fb29" ON ethra."inventory_adjustment_reason" ("organization_id");
-CREATE INDEX IF NOT EXISTS "idx_79031d1946" ON ethra."inventory_adjustment_reason" ("status");
-
 CREATE TABLE IF NOT EXISTS ethra."inventory_balance" (
   "id" text PRIMARY KEY,
   "organization_id" text NOT NULL,
@@ -1909,16 +1852,6 @@ CREATE INDEX IF NOT EXISTS "idx_742a19c178" ON ethra."inventory_product_group" (
 CREATE INDEX IF NOT EXISTS "idx_12f79683c7" ON ethra."inventory_product_group" ("status");
 CREATE INDEX IF NOT EXISTS "idx_fc89dd51f8" ON ethra."inventory_product_group" ("created_at");
 
-CREATE TABLE IF NOT EXISTS ethra."inventory_product_normalization_rule" (
-  "id" text PRIMARY KEY,
-  "organization_id" text NOT NULL,
-  "pattern" text NOT NULL,
-  "replacement" text NOT NULL,
-  "status" text NOT NULL DEFAULT 'active' CHECK ("status" IN ('active', 'inactive'))
-);
-CREATE INDEX IF NOT EXISTS "idx_fe738af22c" ON ethra."inventory_product_normalization_rule" ("organization_id");
-CREATE INDEX IF NOT EXISTS "idx_fb94b54d10" ON ethra."inventory_product_normalization_rule" ("status");
-
 CREATE TABLE IF NOT EXISTS ethra."inventory_product_subgroup" (
   "id" text PRIMARY KEY,
   "organization_id" text NOT NULL,
@@ -1935,16 +1868,6 @@ CREATE TABLE IF NOT EXISTS ethra."inventory_product_subgroup" (
 CREATE INDEX IF NOT EXISTS "idx_00f0630aa8" ON ethra."inventory_product_subgroup" ("organization_id");
 CREATE INDEX IF NOT EXISTS "idx_1e9a16cfbc" ON ethra."inventory_product_subgroup" ("status");
 CREATE INDEX IF NOT EXISTS "idx_6461a60a6c" ON ethra."inventory_product_subgroup" ("created_at");
-
-CREATE TABLE IF NOT EXISTS ethra."inventory_product_tag" (
-  "id" text PRIMARY KEY,
-  "organization_id" text NOT NULL,
-  "product_id" text NOT NULL,
-  "tag" text NOT NULL,
-  "status" text NOT NULL DEFAULT 'active' CHECK ("status" IN ('active', 'inactive'))
-);
-CREATE INDEX IF NOT EXISTS "idx_f3045ef367" ON ethra."inventory_product_tag" ("organization_id");
-CREATE INDEX IF NOT EXISTS "idx_c1a65ea621" ON ethra."inventory_product_tag" ("status");
 
 CREATE TABLE IF NOT EXISTS ethra."inventory_purchase_receipt" (
   "id" text PRIMARY KEY,
@@ -2053,24 +1976,6 @@ CREATE TABLE IF NOT EXISTS ethra."inventory_request_item" (
 );
 CREATE INDEX IF NOT EXISTS "idx_c802eaae81" ON ethra."inventory_request_item" ("organization_id");
 CREATE INDEX IF NOT EXISTS "idx_05603d1624" ON ethra."inventory_request_item" ("unit_id");
-
-CREATE TABLE IF NOT EXISTS ethra."inventory_taxonomy_migration" (
-  "id" text PRIMARY KEY,
-  "organization_id" text NOT NULL,
-  "product_id" text NOT NULL,
-  "legacy_group" text,
-  "legacy_subgroup" text,
-  "target_group_id" text,
-  "target_subgroup_id" text,
-  "decision" text NOT NULL CHECK ("decision" IN ('reclassify', 'keep', 'inactivate_duplicate')),
-  "notes" text,
-  "reviewed_by_id" text,
-  "reviewed_by_name" text,
-  "reviewed_at" timestamptz,
-  "status" text NOT NULL DEFAULT 'pending' CHECK ("status" IN ('pending', 'applied'))
-);
-CREATE INDEX IF NOT EXISTS "idx_64a7aa457f" ON ethra."inventory_taxonomy_migration" ("organization_id");
-CREATE INDEX IF NOT EXISTS "idx_a64d2831f1" ON ethra."inventory_taxonomy_migration" ("status");
 
 CREATE TABLE IF NOT EXISTS ethra."legal_compliance_requirement" (
   "id" text PRIMARY KEY,
@@ -2795,21 +2700,6 @@ CREATE INDEX IF NOT EXISTS "idx_e7c8c19451" ON ethra."regulation_request" ("orga
 CREATE INDEX IF NOT EXISTS "idx_51d19b9050" ON ethra."regulation_request" ("unit_id");
 CREATE INDEX IF NOT EXISTS "idx_a48d1678dc" ON ethra."regulation_request" ("patient_id");
 CREATE INDEX IF NOT EXISTS "idx_423ed06ca2" ON ethra."regulation_request" ("status");
-
-CREATE TABLE IF NOT EXISTS ethra."request_item_draft" (
-  "id" text PRIMARY KEY,
-  "organization_id" text NOT NULL,
-  "user_id" text NOT NULL,
-  "session_key" text NOT NULL,
-  "sequence" bigint NOT NULL,
-  "description" text NOT NULL,
-  "specification" text,
-  "quantity" numeric NOT NULL,
-  "unit" text NOT NULL,
-  "created_at" timestamptz
-);
-CREATE INDEX IF NOT EXISTS "idx_3a9d634588" ON ethra."request_item_draft" ("organization_id");
-CREATE INDEX IF NOT EXISTS "idx_85ce4e4969" ON ethra."request_item_draft" ("created_at");
 
 CREATE TABLE IF NOT EXISTS ethra."security_incident" (
   "id" text PRIMARY KEY,

@@ -12,12 +12,10 @@ LAB no código executável de `src/` e `base44/functions/`.
 
 ## Inventário atual e limite da aposentadoria
 
-`scripts/retired-artifacts.json` contém 48 caminhos: 44 schemas JSONC e quatro outros
-artefatos. O inventário atual registra 134 schemas ativos. Esse total ainda inclui
-`_NoopTempForTest.jsonc` e `_NoopTempForTest2.jsonc`, schemas temporários sem referências
-de código encontradas nesta auditoria; eles não estão na lista de aposentadoria e também
-entram no baseline PostgreSQL. Confirmar o uso antes de adicioná-los à lista e regenerar
-o modelo.
+`scripts/retired-artifacts.json` contém 57 caminhos: 53 schemas JSONC e quatro outros
+artefatos. O inventário atual registra 125 schemas ativos. A limpeza do modelo
+(`docs/LIMPEZA_MODELO.md`) aposentou nove schemas sem uso, entre eles
+`_NoopTempForTest.jsonc` e `_NoopTempForTest2.jsonc`.
 
 ### Limitação observada da limpeza remota de schemas
 

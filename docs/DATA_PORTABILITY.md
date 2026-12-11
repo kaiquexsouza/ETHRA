@@ -94,7 +94,7 @@ lê os schemas ativos do ETHRA e gera:
 - `migration/postgres/schema-manifest.json`
 - `migration/postgres/rls-source.json`
 
-O baseline atual contém **134 schemas ativos**.
+O baseline atual contém **125 schemas ativos**.
 
 ### Estratégia de IDs
 

@@ -138,7 +138,7 @@ Estado atual:
 
 ### Fase 3 — Schema/migration target — FOUNDATION IMPLEMENTADA
 
-Os 134 schemas ativos são traduzidos deterministicamente para PostgreSQL por:
+Os 125 schemas ativos são traduzidos deterministicamente para PostgreSQL por:
 
 `npm run generate:postgres-model`
 
