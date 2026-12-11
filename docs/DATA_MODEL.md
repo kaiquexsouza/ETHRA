@@ -2,7 +2,7 @@
 
 Este documento agrupa as entities por domínio. Os schemas efetivos ficam em `base44/entities/*.jsonc` e continuam sendo a fonte definitiva de campos/RLS.
 
-O catálogo do produto contém 125 schemas ativos no inventário desta revisão. Metadados aposentados que a plataforma rematerializa estão identificados em `docs/RETIRED_ARTIFACTS.md` e são excluídos do pacote de revisão. A lista abaixo descreve a organização, não atesta integridade referencial do banco.
+O catálogo do produto contém 123 schemas ativos no inventário desta revisão. Metadados aposentados que a plataforma rematerializa estão identificados em `docs/RETIRED_ARTIFACTS.md` e são excluídos do pacote de revisão. A lista abaixo descreve a organização, não atesta integridade referencial do banco.
 
 ## 1. Identidade, organização e acesso
 
@@ -13,9 +13,7 @@ O catálogo do produto contém 125 schemas ativos no inventário desta revisão.
 - `AccessProfile` — perfil de permissões.
 - `Department` — setor/departamento.
 - `OrganizationalPosition` — cargo/função institucional.
-- `CurrentRoleHolder` — ocupante atual de cargo quando aplicável.
 - `WorkflowRoutingRule` — destino processual configurável.
-- `ApprovalPolicy` — política de aprovação.
 - `UserInvitation` — convite e acesso preparado antes do aceite.
 - `UserAssignmentChange` — histórico de alterações de vínculo/acesso.
 

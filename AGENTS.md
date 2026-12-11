@@ -40,7 +40,7 @@ Lista, motivos e mecanismos: `harness/regras/guardioes.md`. Barrados por hooks (
 - `src/modules/<domínio>/`: `config/` (status, fluxos), `services/` (dados via runtime), `components/`.
 - `src/platform/`: runtime e Data Port neutros; SDK de provider só em `src/platform/adapters/`.
 - `src/lib/`: utilidades compartilhadas (prazos, assinatura, arquivos privados). `src/cortex/`: UI do assistente Cortex.
-- `base44/functions/<gateway>/`: 29 gateways (`entry.ts` + `runtime.ts`). `base44/entities/`: 125 schemas JSONC, SQL gerado em `migration/postgres/`.
+- `base44/functions/<gateway>/`: 29 gateways (`entry.ts` + `runtime.ts`). `base44/entities/`: 123 schemas JSONC, SQL gerado em `migration/postgres/`.
 - `server/local/`: servidor local sem Base44. `scripts/`: checks, syncs, CLI local, seed demo. `tests/`: `node:test`. `docs/`: arquitetura.
 - `harness/`: papéis e regras por área (`harness/regras/`: `src-modules`, `src-pages`, `src-platform`, `base44-functions`, `base44-entities`, `migration-postgres`, `tests`; guardiões em `guardioes.md`). Tudo é UTF-8 sem BOM (verificado): sem regra de codificação.
 - Mapa de qualidade: fluxo `harness/fluxos/mapa.md` (`/mapa`), papel `avaliador`, nota por arquivo em `python harness/hooks/medir.py`

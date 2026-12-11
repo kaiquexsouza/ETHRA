@@ -2,7 +2,7 @@
 
 Este repositório reúne o código do **ETHRA Governança / Hospital OS** e a implementação
 local para revisão nos computadores dos desenvolvedores. Neste checkout, o inventário
-atual contém 50 telas, o ETHRA Cortex, 29 gateways e 125 schemas ativos, além do servidor
+atual contém 50 telas, o ETHRA Cortex, 29 gateways e 123 schemas ativos, além do servidor
 local, testes e documentação.
 O projeto é compartilhado somente pelo repositório Git.
 

@@ -135,7 +135,7 @@ plataforma; a execução das functions em Deno não faz parte do comando de vali
 | `npm run check:architecture`      | Imports locais, camadas, ciclos, rotas/permissões, schemas, ausência do LAB e acoplamento de provider fora dos adapters |
 | `npm run check:portability`       | Runtime ETHRA, Data Port, confinamento do SDK Base44 e consistência dos 29 adapters server-side                         |
 | `npm run generate:postgres-model` | Regenera o baseline PostgreSQL a partir dos schemas ativos                                                              |
-| `npm run check:postgres-model`    | Detecta drift entre os 125 JSONC ativos e o alvo PostgreSQL                                                             |
+| `npm run check:postgres-model`    | Detecta drift entre os 123 JSONC ativos e o alvo PostgreSQL                                                             |
 | `npm run typecheck`               | Tipos do frontend, incluindo módulos/configuração/hooks; sem emitir arquivos                                            |
 | `npm run lint`                    | Regras e imports não utilizados nas fontes próprias cobertas pelo ESLint                                                |
 | `npm run check:functions`         | Bundle dos 29 entrypoints; resolve os imports locais sem executar funções                                               |
@@ -162,7 +162,7 @@ em `jsconfig.json`, `eslint.config.js` e `.prettierignore`; não há promessa de
 Leia `docs/CODE_REVIEW_GUIDE.md` e, em seguida:
 
 - `docs/ARCHITECTURE.md`: responsabilidades, dependências e exceções intencionais.
-- `docs/DATA_MODEL.md`: 125 schemas ativos do produto agrupados por domínio.
+- `docs/DATA_MODEL.md`: 123 schemas ativos do produto agrupados por domínio.
 - `docs/DEVELOPER_PLAYBOOK.md`: regras de manutenção, auditoria e homologação.
 - `docs/REVIEW_FINDINGS.md`: riscos e limitações concretos para a revisão humana.
 - `docs/BILLING_PROFESSIONALS_CATALOG.md`: cadastro profissional, vínculos PJ/unidade, filtros e diagnóstico de valores.

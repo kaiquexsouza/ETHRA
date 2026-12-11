@@ -127,35 +127,6 @@
       ]
     }
   },
-  "ApprovalPolicy": {
-    "read": {
-      "$or": [
-        {
-          "data.organization_id": "{{user.data.organization_id}}"
-        },
-        {
-          "user_condition": {
-            "role": "admin"
-          }
-        }
-      ]
-    },
-    "create": {
-      "user_condition": {
-        "role": "admin"
-      }
-    },
-    "update": {
-      "user_condition": {
-        "role": "admin"
-      }
-    },
-    "delete": {
-      "user_condition": {
-        "role": "admin"
-      }
-    }
-  },
   "AuditLedgerEvent": {
     "read": {
       "user_condition": {
@@ -1289,35 +1260,6 @@
       "$or": [
         {
           "data.owner_user_id": "{{user.id}}"
-        },
-        {
-          "user_condition": {
-            "role": "admin"
-          }
-        }
-      ]
-    },
-    "create": {
-      "user_condition": {
-        "role": "admin"
-      }
-    },
-    "update": {
-      "user_condition": {
-        "role": "admin"
-      }
-    },
-    "delete": {
-      "user_condition": {
-        "role": "admin"
-      }
-    }
-  },
-  "CurrentRoleHolder": {
-    "read": {
-      "$or": [
-        {
-          "data.organization_id": "{{user.data.organization_id}}"
         },
         {
           "user_condition": {

@@ -44,10 +44,10 @@ async function setup(t) {
   return { store, db, filename };
 }
 
-test('local data loads all 125 active schemas without retired entities and parses JSONC safely', () => {
+test('local data loads all 123 active schemas without retired entities and parses JSONC safely', () => {
   const store = createDataStore();
   try {
-    assert.equal(store.schemaNames.length, 125);
+    assert.equal(store.schemaNames.length, 123);
     assert.equal(store.schemaNames.includes('LabSimulationRun'), false);
     assert.equal(store.getSchema('Patient').name, 'Patient');
     assert.equal(store.getSchema('Missing'), null);

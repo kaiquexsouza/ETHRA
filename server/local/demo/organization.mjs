@@ -181,12 +181,6 @@ export async function seedOrganization(c) {
         unit_id: unit.id,
         status: 'active',
       });
-    await ensure('CurrentRoleHolder', slug(row.name), {
-      organization_id: org.id,
-      position_id: position.id,
-      user_id: user.id,
-      status: 'active',
-    });
   }
   await c.once('link-hierarchy', async () => {
     for (const row of reference) {
@@ -305,12 +299,6 @@ export async function seedOrganization(c) {
         holder_name: user.full_name,
       }),
     );
-    await ensure('CurrentRoleHolder', `operator-${code}`, {
-      organization_id: org.id,
-      position_id: position.id,
-      user_id: user.id,
-      status: 'active',
-    });
     c.operators[code] = user;
     for (const unit of c.units) {
       await ensure('UserUnit', `${user.id}-${unit.id}`, {
@@ -385,20 +373,6 @@ export async function seedOrganization(c) {
       requires_destination_approval: true,
       status: 'active',
       notes: '[DEMO] Roteamento para apresentação.',
-    });
-  }
-  for (const row of reference.filter((item) => item.approval_required)) {
-    const parent = row.approval_mode === 'parent_head' ? row.parent_name : row.name;
-    await ensure('ApprovalPolicy', slug(row.name), {
-      organization_id: org.id,
-      requester_department_id: c.departments[row.name].id,
-      process_type: 'any',
-      approval_required: true,
-      approver_position_id: c.positions[parent || row.name].id,
-      approver_user_id: c.people[parent || row.name].id,
-      sequence: 1,
-      status: 'active',
-      notes: '[DEMO] Chefia fictícia vinculada ao organograma.',
     });
   }
   state.organization_id = org.id;

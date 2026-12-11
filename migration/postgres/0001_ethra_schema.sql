@@ -85,23 +85,6 @@ CREATE INDEX IF NOT EXISTS "idx_3cd60c5d2d" ON ethra."action_signature" ("organi
 CREATE INDEX IF NOT EXISTS "idx_371b4bb993" ON ethra."action_signature" ("unit_id");
 CREATE INDEX IF NOT EXISTS "idx_f7b76e2664" ON ethra."action_signature" ("process_id");
 
-CREATE TABLE IF NOT EXISTS ethra."approval_policy" (
-  "id" text PRIMARY KEY,
-  "organization_id" text NOT NULL,
-  "requester_department_id" text NOT NULL,
-  "process_type" text NOT NULL DEFAULT 'any' CHECK ("process_type" IN ('purchase', 'contracting', 'financial', 'any')),
-  "approval_required" boolean NOT NULL DEFAULT true,
-  "approver_position_id" text,
-  "approver_user_id" text,
-  "approver_name" text,
-  "fallback_department_id" text,
-  "sequence" bigint NOT NULL DEFAULT 1,
-  "status" text NOT NULL DEFAULT 'active' CHECK ("status" IN ('active', 'inactive')),
-  "notes" text
-);
-CREATE INDEX IF NOT EXISTS "idx_b6223a307a" ON ethra."approval_policy" ("organization_id");
-CREATE INDEX IF NOT EXISTS "idx_eec1d82475" ON ethra."approval_policy" ("status");
-
 CREATE TABLE IF NOT EXISTS ethra."audit_ledger_event" (
   "id" text PRIMARY KEY,
   "organization_id" text NOT NULL,
@@ -1258,16 +1241,6 @@ CREATE TABLE IF NOT EXISTS ethra."cortex_query_audit" (
 CREATE INDEX IF NOT EXISTS "idx_3ea6440514" ON ethra."cortex_query_audit" ("organization_id");
 CREATE INDEX IF NOT EXISTS "idx_ed12c7de24" ON ethra."cortex_query_audit" ("unit_id");
 CREATE INDEX IF NOT EXISTS "idx_96f62efe0c" ON ethra."cortex_query_audit" ("occurred_at");
-
-CREATE TABLE IF NOT EXISTS ethra."current_role_holder" (
-  "id" text PRIMARY KEY,
-  "organization_id" text NOT NULL,
-  "position_id" text NOT NULL,
-  "user_id" text NOT NULL,
-  "status" text NOT NULL DEFAULT 'active' CHECK ("status" IN ('active', 'inactive'))
-);
-CREATE INDEX IF NOT EXISTS "idx_78f649de59" ON ethra."current_role_holder" ("organization_id");
-CREATE INDEX IF NOT EXISTS "idx_ddf4b6c404" ON ethra."current_role_holder" ("status");
 
 CREATE TABLE IF NOT EXISTS ethra."data_protection_case" (
   "id" text PRIMARY KEY,

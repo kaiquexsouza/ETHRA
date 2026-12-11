@@ -55,10 +55,6 @@ test('local demonstration is coherent, operates with real permissions and is rep
         assert(occupant.email.endsWith('@demo.ethra.local'));
         assert(occupant.full_name.startsWith('[DEMO]'));
       }
-      for (const policy of await c.db.ApprovalPolicy.list('id', 5000)) {
-        assert(await c.db.User.get(policy.approver_user_id));
-        assert(await c.db.OrganizationalPosition.get(policy.approver_position_id));
-      }
     },
   );
   await t.test(
