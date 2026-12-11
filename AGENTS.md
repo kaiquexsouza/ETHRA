@@ -32,6 +32,7 @@ Lista, motivos e mecanismos: `harness/regras/guardioes.md`. Barrados por hooks (
 - Nunca contornar a proteção: `sed -i`, `>`/`>>`, `tee`, `Set-Content`/`Out-File`, `cp`/`mv` ou `node -e`/`python` gravando em arquivo protegido.
 - Nunca regravar os `.cmd` da raiz com LF (saem CRLF pelo `.gitattributes`) nem gravar BOM ou Latin-1 em arquivo do projeto.
 - Nunca commitar `harness/aprendizado/diario/` (nem com `git add -f`); escrita livre só em `harness/aprendizado/`.
+- Nunca incluir agente de IA como autor ou coautor de commit: nada de `Co-Authored-By`, `Signed-off-by`, `--author` ou assinatura "Generated with" na mensagem, mesmo que a ferramenta sugira por padrão.
 
 ## Mapa
 
