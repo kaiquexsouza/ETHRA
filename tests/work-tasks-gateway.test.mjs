@@ -332,7 +332,10 @@ test('review cycle: submit, approve, return; parent waits for subtasks; demand c
   );
 
   as(store, coord);
-  assert.equal((await call('task_action', { id: sub.id, action: 'approve' })).body.status, 'done');
+  assert.equal(
+    (await call('task_action', { id: sub.id, action: 'approve' })).body.status,
+    'completed',
+  );
   assert.equal(
     (
       await call('task_action', {
@@ -372,7 +375,7 @@ test('review cycle: submit, approve, return; parent waits for subtasks; demand c
     (await call('close_demand', { id: demand.id, note: 'TEST ONLY proposta enviada' })).status,
     200,
   );
-  assert.equal(store.state.WorkDemand[0].status, 'done');
+  assert.equal(store.state.WorkDemand[0].status, 'completed');
   const types = store.state.WorkTaskEvent.map((e) => e.event_type);
   for (const t of ['started', 'submitted', 'approved', 'returned', 'demand_closed'])
     assert.ok(types.includes(t), t);

@@ -2,7 +2,7 @@
 // The gateway loads people, departments and tasks; this module decides who may do what.
 
 export const OPEN = new Set(['todo', 'in_progress', 'blocked', 'review']);
-export const FINISHED = new Set(['done', 'cancelled']);
+export const FINISHED = new Set(['completed', 'cancelled']);
 const text = (value: any) => String(value ?? '').trim();
 
 /** Departments under `rootId`, including itself, following parent_department_id. */
@@ -85,7 +85,7 @@ export function involved(demand: any, tasks: any[], actorId: string) {
 /** Progress of a list of tasks (cancelled ones do not count). */
 export function progress(tasks: any[], today: string) {
   const live = tasks.filter((t) => t.status !== 'cancelled');
-  const done = live.filter((t) => t.status === 'done').length;
+  const done = live.filter((t) => t.status === 'completed').length;
   return {
     total: live.length,
     done,
@@ -155,14 +155,14 @@ export function planTaskAction({ task, demand, actorId, action, note, file, subt
     if (task.assigned_by_id === task.assignee_user_id)
       return {
         patch: {
-          status: 'done',
+          status: 'completed',
           delivery_note: n,
           submitted_at: now,
           completed_at: now,
           completed_by_id: actorId,
           ...files,
         },
-        event: ev('completed', 'done', { file_name: files.file_name || '' }),
+        event: ev('completed', 'completed', { file_name: files.file_name || '' }),
       };
     return {
       patch: { status: 'review', delivery_note: n, submitted_at: now, ...files },
@@ -173,8 +173,8 @@ export function planTaskAction({ task, demand, actorId, action, note, file, subt
     if (!isAssigner) throw new Error('Só quem atribuiu a tarefa aprova a entrega.');
     if (status !== 'review') throw new Error('A tarefa não está em revisão.');
     return {
-      patch: { status: 'done', completed_at: now, completed_by_id: actorId },
-      event: ev('approved', 'done'),
+      patch: { status: 'completed', completed_at: now, completed_by_id: actorId },
+      event: ev('approved', 'completed'),
     };
   }
   if (action === 'return') {

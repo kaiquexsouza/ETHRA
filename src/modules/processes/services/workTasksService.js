@@ -44,13 +44,13 @@ export const TASK_STATUS = {
     label: 'Em revisão',
     tone: 'bg-violet-100 text-violet-700 border-violet-200 dark:border-violet-500/30 dark:bg-violet-500/15 dark:text-violet-300',
   },
-  done: {
+  completed: {
     label: 'Concluída',
     tone: 'bg-emerald-100 text-emerald-700 border-emerald-200 dark:border-emerald-500/30 dark:bg-emerald-500/15 dark:text-emerald-300',
   },
   cancelled: { label: 'Cancelada', tone: 'bg-muted text-muted-foreground border-border' },
 };
-export const BOARD_COLUMNS = ['todo', 'in_progress', 'blocked', 'review', 'done'];
+export const BOARD_COLUMNS = ['todo', 'in_progress', 'blocked', 'review', 'completed'];
 export const PRIORITY = {
   low: 'Baixa',
   normal: 'Normal',

@@ -56,7 +56,7 @@
         "in_progress",
         "blocked",
         "review",
-        "done",
+        "completed",
         "cancelled"
       ],
       "default": "todo"

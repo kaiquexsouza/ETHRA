@@ -561,7 +561,7 @@ Deno.serve(async (req) => {
       );
       if (open.length) throw new Error(`Ainda há ${open.length} tarefa(s) em aberto.`);
       await db.WorkDemand.update(demand.id, {
-        status: 'done',
+        status: 'completed',
         closed_at: nowIso(),
         closed_by_id: user.id,
         closing_note: text(p.note),
@@ -570,7 +570,7 @@ Deno.serve(async (req) => {
       await logEvent(db, user, orgId, demand.id, '', {
         event_type: 'demand_closed',
         from_status: 'active',
-        to_status: 'done',
+        to_status: 'completed',
         note: text(p.note),
       });
       await appendAudit(

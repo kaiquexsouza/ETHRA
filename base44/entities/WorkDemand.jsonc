@@ -54,7 +54,7 @@
       "type": "string",
       "enum": [
         "active",
-        "done",
+        "completed",
         "cancelled"
       ],
       "default": "active"
