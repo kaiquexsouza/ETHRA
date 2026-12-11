@@ -1,1 +1,1 @@
-[]
+[{"arquivo":"entry","gravidade":2,"problema":"linha 96-219: busca job pendente e cria CommandExecution com command_id aleatório (:202), sem unicidade; prepares paralelos geram 2 jobs"}]

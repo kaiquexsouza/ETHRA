@@ -1,1 +1,8 @@
-[{"arquivo":"inventoryService","gravidade":3,"problema":"linha 303: quantity_approved 0 cai em quantity_requested (||) e entrega o pedido; approve (l.296) usa ?? e grava 0; gateway l.371 igual"}]
+[
+{"arquivo":"catalogService","gravidade":3,"problema":"linha 44: cria InventoryLocation (allow_negative) pelo navegador; RLS só confere organização, sem gateway nem permissão"},
+{"arquivo":"catalogService","gravidade":2,"problema":"linhas 117 e 177: cria produto e inativa sem checar saldo/vínculos, direto por ethraData; permissão só na tela (Warehouse.jsx)"},
+{"arquivo":"inventoryService","gravidade":2,"problema":"linha 189: devolve produto achado sem checar classification_status; falha após create (223) deixa produto sem grupo e pula a classificação"},
+{"arquivo":"inventoryService","gravidade":2,"problema":"linhas 198 e 223: cria InventoryProduct e Alias pelo navegador, sem gateway; código AUTO e unidade vêm do cliente"},
+{"arquivo":"taxonomyService","gravidade":2,"problema":"linhas 195 e 213: inativa tipo, unidade, grupo e subgrupo sem verificar produtos vinculados, direto do navegador"},
+{"arquivo":"taxonomyService","gravidade":2,"problema":"linha 235: busca o subgrupo só por id, sem organization_id; classifyInventoryProduct reclassifica produto direto pelo navegador"}
+]

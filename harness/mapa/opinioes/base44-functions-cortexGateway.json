@@ -1,1 +1,8 @@
-[{"arquivo":"contractBalance","gravidade":3,"problema":"linha 9: filtra pagamentos só da competência; módulo Contratos soma todos (ContractDetail.jsx:194) (DIVERGE conhecido)"},{"arquivo":"overviewTools","gravidade":2,"problema":"linha 125: contratos vencendo em ≤60 dias; CriticalAlerts.jsx:35 usa ≤30 (DIVERGE conhecido)"}]
+[
+  {"arquivo":"contractBalance","gravidade":3,"problema":"linha 9: soma só pagamentos da competência; ContractDetail.jsx:194 soma todos os pagamentos (DIVERGE conhecido)"},
+  {"arquivo":"overviewTools","gravidade":3,"problema":"linha 125: contrato vence em ≤60 dias (inclui vencidos); CriticalAlerts.jsx:35 usa ≤30; recordTools.ts:279 usa 30 (DIVERGE conhecido)"},
+  {"arquivo":"adapter","gravidade":3,"problema":"linhas 790-803: só itens já recebidos entram e vínculo 'verified' é inventado; pedido sem recebimento some do outstanding (supplyTools.ts:372)"},
+  {"arquivo":"operationalTools","gravidade":2,"problema":"linha 29: 'parado' por dia UTC e só status; backlog.ts:27-52 também exclui etapa closed/paid, usa abertura e floor de 24h"},
+  {"arquivo":"overviewTools","gravidade":2,"problema":"linha 53: produto sem saldo conta como estoque 0 e crítico; operationalTools.ts:205 ignora produto sem saldo válido"},
+  {"arquivo":"supplyTools","gravidade":1,"problema":"linha 104: lote vencido por data aparece 'Vencido' mesmo sem status ativo; analytics.ts:76 conta como sem situação confiável"}
+]

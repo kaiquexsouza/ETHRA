@@ -1,4 +1,7 @@
-[{"arquivo":"services/purchasePostAwardService","gravidade":2,"problema":"linha 93: menor valor inclui cotações desclassificadas/rascunho; mapa usa só válidas (purchaseService.js:244), alerta pode divergir"},
-{"arquivo":"services/purchaseService","gravidade":2,"problema":"linha 247: marca mapas como superseded antes de usar recommended.id (l.294); sem recomendada, falha após invalidar mapas"},
-{"arquivo":"services/purchaseService","gravidade":2,"problema":"linha 178: subtotal e total vêm da tela e são gravados sem recalcular; frete/desconto sem validação (negativo, total<0)"},
-{"arquivo":"services/purchaseService","gravidade":2,"problema":"linha 341: aprova mapa/cotações sem conferir status do mapa nem permissão; só a movimentação final é assinada"}]
+[
+  {"arquivo":"purchaseService","gravidade":3,"problema":"linha 199: grava subtotal/total_value vindos da tela; purchaseFinanceGateway/entry.ts:172 paga esse valor sem recalcular"},
+  {"arquivo":"purchaseService","gravidade":3,"problema":"linha 342: aprova mapa e seleciona cotação do navegador antes de signedProcessMovement (:375), sem checar permissão nem etapa"},
+  {"arquivo":"purchasePostAwardService","gravidade":2,"problema":"linha 142: avança p/ purchase_completed sem conferir documentos; só a tela (Flow:226) exige; processTransitionPolicy.ts:48 não confere"},
+  {"arquivo":"purchasePostAwardService","gravidade":2,"problema":"linha 93: menor valor inclui cotação draft/disqualified; PurchaseQuotationManager.jsx:68 e purchaseService:244 as excluem"},
+  {"arquivo":"purchaseService","gravidade":2,"problema":"linhas 81 e 110: edita/cancela item sem checar etapa/permissão (só a tela decide) e allSettled engole falha da trilha assinada"}
+]

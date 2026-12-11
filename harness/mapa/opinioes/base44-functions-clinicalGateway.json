@@ -1,1 +1,7 @@
-[{"arquivo":"entry","gravidade":2,"problema":"linha 287: create_patient/update_patient (381) gravam birth_date sem validar data nem futuro; só checam que não está vazio"}]
+[
+{"arquivo":"entry","gravidade":2,"problema":"linha 1323: sign_record aceita record_type 'discharge' sem encerrar nem checar rascunhos; close_visit (:1617) faz as duas coisas"},
+{"arquivo":"entry","gravidade":2,"problema":"linha 293: CPF/CNS/prontuário só conferidos por consulta antes do Patient.create (:313), sem índice único; corrida duplica paciente"},
+{"arquivo":"entry","gravidade":2,"problema":"linha 842: assinatura qualificada busca ActionSignature e cria em seguida (:870) sem unicidade; chamadas paralelas duplicam"},
+{"arquivo":"careEpisodeLinks","gravidade":2,"problema":"linha 29: busca CareOperationEvent e cria depois (:37) sem unicidade no banco; CareAppointment já foi atualizado antes (:24)"},
+{"arquivo":"entry","gravidade":1,"problema":"linha 61: appendAudit também cria ActionSignature e devolve a assinatura; o nome sugere só registrar auditoria"}
+]

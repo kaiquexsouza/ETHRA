@@ -1,1 +1,7 @@
-[{"arquivo":"processTransitionPolicy","gravidade":2,"problema":"linha 224: aprovação da análise não valida patch.status nem responsável; aceita status/campos de decisão arbitrários"},{"arquivo":"processTransitionPolicy","gravidade":2,"problema":"linha 301: avanço de etapa só valida status; coordinator_approval_status, closed_at e rejection_reason do patch passam"}]
+[
+  {"arquivo":"processTransitionPolicy","gravidade":3,"problema":"linha 301: avanço/devolução só valida status; coordinator_approved_*, closed_at, responsável do patch do cliente são gravados (entry.ts:473)"},
+  {"arquivo":"entry","gravidade":3,"problema":"linha 347: comando failed reexecuta inteiro; movimento criado (:522) antes da auditoria fica órfão e a retentativa cria outro"},
+  {"arquivo":"entry","gravidade":2,"problema":"linha 329: busca CommandExecution e cria sem unicidade no banco (CommandExecution.jsonc); só trava em memória (processActionRecovery.ts:3)"},
+  {"arquivo":"entry","gravidade":2,"problema":"linha 103: valor a pagar sem arredondar e inválido gera erro; financialCoreGateway/entry.ts:487 arredonda a centavos e ignora"},
+  {"arquivo":"processCreate","gravidade":2,"problema":"linha 213: colisão de numeração só detectada após Process.create (:178); protocolo duplicado fica gravado e o comando falha"}
+]

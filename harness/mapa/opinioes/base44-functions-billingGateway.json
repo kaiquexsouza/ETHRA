@@ -1,1 +1,8 @@
-[{"arquivo":"modules/contractFlow","gravidade":3,"problema":"linha 99: envia competência ao Financeiro sem ensureOpen; batches.ts:124 barra competência fechada, aqui grava reconciliação/pagamento"},{"arquivo":"modules/contractEntries","gravidade":2,"problema":"linha 77: createContractEntry/cancelContractEntry (214) gravam sem ensureOpen; competência fechada aceita lançamento (batches.ts:124 barra)"}]
+[
+  {"arquivo":"modules/contractFlow","gravidade":3,"problema":"linhas 228-239,280-286,329-332: busca ContractPayment/Reconciliation e cria sem unicidade no banco; envio paralelo duplica obrigação"},
+  {"arquivo":"modules/contractEntries","gravidade":2,"problema":"linhas 78 e 215: create/cancel de lançamento contratual não chama ensureOpen (production.ts:140); grava em competência fechada"},
+  {"arquivo":"modules/batches","gravidade":2,"problema":"linhas 128-135,150: busca por request_key e cria sem unicidade no banco (BillingBatch.jsonc:59); chamadas paralelas duplicam o lote"},
+  {"arquivo":"modules/contractEntries","gravidade":1,"problema":"linha 69: oficina lista tarifas vigentes no dia 01 (activeRate monthStart); createContractEntry:116 valida no dia da produção, resultado difere"},
+  {"arquivo":"modules/professionals","gravidade":1,"problema":"linha 252: vencimento do documento usa data UTC (toISOString); serviceDay (:18) e o resto do gateway usam America/Sao_Paulo"},
+  {"arquivo":"modules/policy","gravidade":1,"problema":"linha 15: roundMoney (com EPSILON) difere de money (production.ts:18, contractFlow.ts:7); meio centavo arredonda diferente (batches.ts:101)"}
+]

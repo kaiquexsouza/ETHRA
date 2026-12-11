@@ -1,1 +1,6 @@
-[{"arquivo":"deadlines","gravidade":2,"problema":"linha 1-7: daysUntil usa meia-noite local; supplierComplianceGateway/entry.ts:6 usa 23:59:59Z e ceil, dando dias/vencido diferentes"},{"arquivo":"processDeletion","gravidade":2,"problema":"linha 68-80: exclui o processo antes dos vinculados; falha na limpeza só vira console.warn e deixa registros órfãos, sem verificar vínculos"}]
+[
+  {"arquivo":"processDeletion","gravidade":3,"problema":"linha 42-67: exclui Process do navegador; só checa role no cliente, sem gateway nem verificar vínculos/status do processo"},
+  {"arquivo":"processDeletion","gravidade":3,"problema":"linha 11-71: apaga Contract, ContractPayment e ActionSignature por process_id direto do navegador, sem conferir contrato com pagamentos"},
+  {"arquivo":"processDeletion","gravidade":2,"problema":"linha 69-79: limpeza dos vinculados não é aguardada; falha só vira console.warn e deixa registros órfãos após o Process já excluído"},
+  {"arquivo":"deadlines","gravidade":2,"problema":"linha 1-7: daysUntil usa meia-noite local; supplierComplianceService.js:40 usa fim do dia local, gateway em UTC (DIVERGE conhecido)"}
+]

@@ -1,1 +1,1 @@
-[]
+[{"arquivo":"entry","gravidade":2,"problema":"linha 53: busca ProcessInboxReceipt e cria em seguida; t003_process_inbox_receipt não tem índice único, duplica em corrida"}]

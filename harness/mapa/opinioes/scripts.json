@@ -1,1 +1,1 @@
-[]
+[{"arquivo":"check-portability","gravidade":2,"problema":"linha 44: reprova ethraRuntime.entities em todo src/modules; check-architecture.mjs:82 libera em services"}]

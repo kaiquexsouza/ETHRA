@@ -1,7 +1,8 @@
 [
-{"arquivo":"services/amendmentService","gravidade":3,"problema":"linha 44: cria emenda e fonte sem checar permissão; accountability.manage só na tela e RLS só exige responsible_user_id=eu"},
-{"arquivo":"services/amendmentService","gravidade":2,"problema":"linha 115: atualiza emenda/fonte (valor aprovado, status) sem permissão nem validar número; RLS libera só por responsible_user_id"},
-{"arquivo":"services/governanceService","gravidade":2,"problema":"linha 58: createPartnership/WorkPlan/Goal/Cycle/Funding gravam sem checar permissão ou existência do vínculo; só a tela filtra canManage"},
-{"arquivo":"services/governanceService","gravidade":2,"problema":"linha 280: vínculo de execução grava allocated_value sem validar parceria existente, unidade do usuário, nem valor negativo ou NaN"},
-{"arquivo":"services/complianceService","gravidade":2,"problema":"linha 12: cria exigência e registra evidência sem checar permissão no serviço; Compliance.jsx só usa effectiveIsAdmin e não valida campos"}
+  {"arquivo":"amendmentService","gravidade":3,"problema":"linha 44: cria emenda e fonte de recurso direto por ethraData, sem validar código/valor nem permissão no servidor; 3 escritas sem atomicidade"},
+  {"arquivo":"amendmentService","gravidade":2,"problema":"linha 115: update grava o patch inteiro sem validar; approved_value pode ficar abaixo do comprometido (:22) e a fonte é alterada no cliente"},
+  {"arquivo":"complianceService","gravidade":2,"problema":"linha 29: evidência gravada do navegador com captured_at e entity_id (Date.now) do cliente, sem permissão nem checar se o requisito existe"},
+  {"arquivo":"oversightService","gravidade":2,"problema":"linha 115: só valida o PDF; expiry_date vazio vira status 'regular' (:109, daysUntil nulo) e o documento nunca alerta; org cai no usuário (:120)"},
+  {"arquivo":"governanceService","gravidade":2,"problema":"linha 280: busca e depois cria/atualiza GovernanceAllocation sem chave única, sem conferir unidade do registro achado nem validar o valor"},
+  {"arquivo":"governanceService","gravidade":2,"problema":"linha 57: createPartnership/WorkPlan/Goal/Cycle/FundingSource gravam payload do cliente sem validar datas ou valores nem checar permissão"}
 ]

@@ -1,1 +1,7 @@
-[{"arquivo":"services/contractRegistryService","gravidade":3,"problema":"linha 104: Contract.create direto do front; permissão só em ContractsRegistry.jsx:283 (canManage), sem gateway nem validação de datas/número"},{"arquivo":"services/contractFinancials","gravidade":3,"problema":"linhas 21-23: saldo do teto mensal = teto - faturado de todos os meses; gateway apura teto por competência (contractFlow.ts:220)"},{"arquivo":"services/contractHealth","gravidade":2,"problema":"linhas 44-50: sem limite mensal planejado vale 0; gateway usa contract.monthly_ceiling como fallback (contractFlow.ts:220), projeção diverge"}]
+[
+  {"arquivo":"services/contractRegistryService","gravidade":3,"problema":"linha 104: Contract.create (e Supplier.create :52, ContractDocument.create :156) direto do navegador, sem gateway; formalização usa contractFormalizationGateway"},
+  {"arquivo":"services/contractFinancials","gravidade":3,"problema":"linha 20: saldo/uso ignora ContractMonthlyLimit e soma todos os pagamentos; gateway usa o teto do mês (contractFlow.ts:222); uso 100% (:26) (DIVERGE conhecido)"},
+  {"arquivo":"services/contractZipImportService","gravidade":2,"problema":"linha 202: ContractDocument.create direto do navegador, tipo signed_contract por nome do arquivo; contractDocumentGateway não é usado"},
+  {"arquivo":"services/contractProcessService","gravidade":2,"problema":"linhas 139-150: aprova QuotationMap e ContractQuotation direto do navegador, sem conferir status atual do mapa; só a etapa passa pelo gateway"},
+  {"arquivo":"services/contractFinanceService","gravidade":1,"problema":"linha 4: loadContractFinanceDashboard chama ensure_fixed_obligations, que cria ContractPayment (contractFinanceGateway/entry.ts:245); load* grava"}
+]

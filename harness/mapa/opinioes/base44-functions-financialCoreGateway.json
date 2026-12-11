@@ -1,1 +1,8 @@
-[{"arquivo":"entry","gravidade":3,"problema":"linha 1019: reference_data calcula emenda só com títulos abertos; amendment_usage (linha 856) usa todos e update_title_funding (1497) também"},{"arquivo":"entry","gravidade":2,"problema":"linhas 1784-1816: settle cria ProcessMovement e faz Process.update direto para 'paid', sem signedProcessMovement"},{"arquivo":"entry","gravidade":2,"problema":"linha 1435: update_title_funding troca fonte/emenda sem checar status do título (pago/cancelado) nem assinatura; set_contract_funding (1208) bloqueia isso"},{"arquivo":"entry","gravidade":1,"problema":"linha 928: dashboard e amendment_usage parecem leitura, mas chamam syncTitles, que cria PurchasePayment e grava FinancialTitle"}]
+[
+{"arquivo":"entry","gravidade":3,"problema":"linha 1567: baixa busca CommandExecution e cria depois; se achou failed, refaz tudo (1687) e duplica FinancialSettlement"},
+{"arquivo":"entry","gravidade":3,"problema":"linha 1438: update_title_funding troca fonte/emenda de título pago ou cancelado sem checar status; set_contract_funding (1201) barra isso"},
+{"arquivo":"entry","gravidade":3,"problema":"linha 631: sync regrava due_date com payment_date, que a baixa (1733) preenche com a data paga; vencimento do título aberto se perde"},
+{"arquivo":"entry","gravidade":2,"problema":"linha 1013: reference_data soma emenda só com títulos abertos; amendment_usage (858) e limite (1500) usam todos, available_value difere"},
+{"arquivo":"entry","gravidade":2,"problema":"linha 1785: baixa move o Process para 'paid' sem checar etapa atual e sem movimento assinado (ProcessMovement/Process.update direto)"},
+{"arquivo":"entry","gravidade":2,"problema":"linha 1091: set_contract_funding acha CommandExecution e cria depois; reexecuta command failed por inteiro (1129), sem unicidade"}
+]

@@ -1,4 +1,8 @@
-[{"arquivo":"entry","gravidade":3,"problema":"linha 60: unitId vem do body e nunca é conferido com as unidades do usuário; fechar/avaliar/importar vale para qualquer unidade da org"},
-{"arquivo":"modules/handlers/imports","gravidade":2,"problema":"linha 563: retorno de faturamento sobrescreve valores e põe lote em 'processed' sem checar status atual (lote fechado) nem unidade"},
-{"arquivo":"modules/handlers/imports","gravidade":2,"problema":"linha 138: commit_import_rows não confere status do job (já processado/em processamento) nem a unidade do job antes de gravar"},
-{"arquivo":"modules/handlers/competence","gravidade":2,"problema":"linha 150: resolve_issue marca crítica como resolvida sem checar status atual 'open', unidade nem competência fechada"}]
+[
+  {"arquivo":"entry","gravidade":3,"problema":"linha 60: unitId do body sem checar vínculo/concessão do usuário; billingGateway exige (access.ts:67). Lê e muda qualquer unidade da org"},
+  {"arquivo":"modules/handlers/imports","gravidade":3,"problema":"linha 492: retorno acha lote só por batch_number, sem unidade/status, e sobrescreve valores e status 'processed' (l.563); valor inválido vira 0"},
+  {"arquivo":"modules/handlers/imports","gravidade":3,"problema":"linha 334: quantidade inválida ou vazia vira 1 (numberValue=0) sem rejeitar; total_value gravado errado no BillingEvent"},
+  {"arquivo":"modules/handlers/cockpitAudit","gravidade":2,"problema":"linha 59/64: transmissions_open conta rejected e blocking só 'blocking'; competence.ts:39,42 exclui rejected e inclui 'error'"},
+  {"arquivo":"modules/handlers/imports","gravidade":2,"problema":"linhas 211 e 262: request_number = contagem de RegulationRequest + 1; repete número após exclusão ou importação concorrente"},
+  {"arquivo":"modules/handlers/cockpitAudit","gravidade":2,"problema":"linha 99: preaudit não confere se a competência está fechada; altera status de BillingEvent e críticas já fechadas (l.141-195, 264)"}
+]

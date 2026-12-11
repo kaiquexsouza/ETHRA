@@ -1,5 +1,8 @@
-[{"arquivo":"services/userAccessService","gravidade":2,"problema":"linha 83: protege o perfil Superadmin pelo nome fixo 'Superadmin ETHRA'; saveAccessProfile/saveAdminCatalog (77,128) editam sem essa trava"},
-{"arquivo":"services/userAccessService","gravidade":2,"problema":"linha 175: assignUserAccess grava User/UserUnit sem validar que unit_ids e organization_id do form pertencem à organização do actor"},
-{"arquivo":"services/userAccessService","gravidade":2,"problema":"linha 213: apaga todos os UserUnit antes do bulkCreate sem transação; falha no meio deixa o usuário sem unidades e sem registro"},
-{"arquivo":"services/userAccessService","gravidade":2,"problema":"linha 130: AccessProfile.permissions vira lista de texto livre sem validar contra permissionCatalog; permissão inválida é gravada"},
-{"arquivo":"services/userAccessService","gravidade":2,"problema":"linha 245: deactivateUserAccess não confere permissão do actor, conta mestre nem auto-desativação; checagem só na tela"}]
+[
+  {"arquivo":"userAccessService","gravidade":3,"problema":"linha 186-223: altera User, cargo, UserUnit e perfil do navegador via ethraData, em passos soltos, sem validar perfil/unidade da org"},
+  {"arquivo":"userAccessService","gravidade":3,"problema":"linha 39-56: convite aceita qualquer access_profile_id; barrar Superadmin/Administrador por nome só na tela (UserInviteForm.jsx:53)"},
+  {"arquivo":"PersonaDashboard","gravidade":3,"problema":"linha 115-124: 'Prontos', 'Parciais' e 'Vencidos' contam só a página (10 títulos) enquanto 'em aberto' usa o total do gateway"},
+  {"arquivo":"PersonaDashboard","gravidade":2,"problema":"linha 32: PROCESS_STAGE_LABELS redefinido localmente com textos diferentes de processConfig.js:21 em vez de importar"},
+  {"arquivo":"PersonaDashboard","gravidade":2,"problema":"linha 163-168: pendente/pronto de faturamento definidos na tela; 'ready' difere de billingWorklist.js:41 (ready, submitted, accepted...)"},
+  {"arquivo":"userAccessService","gravidade":2,"problema":"linha 83: protege perfil pelo nome 'Superadmin ETHRA'; saveAdminCatalog (128) grava AccessProfile.permissions sem checar nada"}
+]

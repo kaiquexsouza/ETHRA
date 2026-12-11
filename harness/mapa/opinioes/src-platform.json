@@ -1,1 +1,1 @@
-[]
+[{"arquivo":"policies/activeUnitPolicy","gravidade":1,"problema":"linha 42: readUnitPreference só deveria ler, mas apaga ethra_unit_mode do storage (linha 51)"}]

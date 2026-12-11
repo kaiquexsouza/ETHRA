@@ -1,1 +1,7 @@
-[{"arquivo":"entry","gravidade":3,"problema":"linhas 404-411, 486-489, 549-553: issue/adjustment/transfer não conferem organização/unidade de estoque e produto (receipt confere, l.297)"},{"arquivo":"entry","gravidade":2,"problema":"linhas 485-503: adjustment altera saldo de produto com lote/validade sem ajustar InventoryBatch; issue e transfer exigem lote (l.413, 589)"}]
+[
+{"arquivo":"entry","gravidade":3,"problema":"linha 129: busca CommandExecution só por command_id, sem checar org/ator; devolve resultado alheio (132) e reexecuta failed (155)"},
+{"arquivo":"entry","gravidade":3,"problema":"linhas 413, 496, 564: baixa/ajuste/transferência não conferem organização nem unidade de estoque, produto e lote (só a entrada, em 304)"},
+{"arquivo":"entry","gravidade":2,"problema":"linha 304: entrada confere só a organização do estoque; location.unit_id pode ser de outra unidade da qual o usuário não tem acesso"},
+{"arquivo":"entry","gravidade":2,"problema":"linha 239: liberação de divergência não confere review_status; novo commandId sobrescreve revisor e justificativa já aceitos"},
+{"arquivo":"entry","gravidade":2,"problema":"linha 509: ajuste muda o saldo sem tocar nos lotes (adjustBatch); baixa/transferência exigem saldo do lote (425, 609) e divergem"}
+]

@@ -1,1 +1,8 @@
-[{"arquivo":"entry","gravidade":3,"problema":"linha 328: checagem de organização é pulada se user.organization_id vazio; não-admin aditiva contrato de qualquer org, sem checar unidade"},{"arquivo":"entry","gravidade":2,"problema":"linha 375: valueChange/newContractValue não validados como número; NaN passa em 'calculated < 0' e é gravado em current_value"},{"arquivo":"entry","gravidade":2,"problema":"linha 326: register_addendum não confere status do contrato; aditivo pode alterar valor/prazo de contrato já com distrato (terminated)"}]
+[
+{"arquivo":"entry","gravidade":3,"problema":"linha 337: busca CommandExecution só por command_id, sem conferir organização/ator/entidade; devolve result de outro (l.341)"},
+{"arquivo":"entry","gravidade":3,"problema":"linha 328: checagem de organização é pulada se user.organization_id vazio; sem checagem de unidade ao registrar aditivo"},
+{"arquivo":"entry","gravidade":3,"problema":"linha 375: valueChange/newContractValue sem Number.isFinite; NaN passa em calculated<0 (l.386) e vira current_value"},
+{"arquivo":"entry","gravidade":2,"problema":"linha 347: reexecuta comando failed por inteiro, sem chave única; aditivo já criado (l.388) trava o retry pelo duplicado (l.373)"},
+{"arquivo":"entry","gravidade":2,"problema":"linha 258: distrato não valida terminationDate nem status; já terminado com outro arquivo regrava; escritas sem checar resultado"},
+{"arquivo":"entry","gravidade":2,"problema":"linha 326: aditivo aceito em contrato já terminated/inativo; status atual não é conferido antes de alterar valor e vigência"}
+]

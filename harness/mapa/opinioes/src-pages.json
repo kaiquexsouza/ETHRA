@@ -1,1 +1,8 @@
-[{"arquivo":"ContractDetail","gravidade":3,"problema":"linha 194: calculateContractFinancialSummary soma todos os pagamentos; Cortex soma só o mês (contractBalance.ts:9) (DIVERGE conhecido)"},{"arquivo":"ContractsRegistry","gravidade":3,"problema":"linha 1056: saldo/uso somando todos os pagamentos, ignora ContractMonthlyLimit; Cortex usa só o mês (contractBalance.ts:9) (DIVERGE conhecido)"},{"arquivo":"ContractFinanceDashboard","gravidade":2,"problema":"linha 467: percentual de uso limitado a 130%; contractFinancials.js:26 limita a 100% (DIVERGE conhecido)"},{"arquivo":"Dashboard","gravidade":2,"problema":"linha 142: vencimento de certidão por meia-noite local (deadlines.js:1); gateway usa fim do dia UTC (supplierComplianceGateway/entry.ts:8) (DIVERGE conhecido)"}]
+[
+  {"arquivo":"ContractDetail","gravidade":3,"problema":"linha 194: soma todos os pagamentos e ignora ContractMonthlyLimit; gateway usa o teto da competência (contractFlow.ts:222) (DIVERGE conhecido)"},
+  {"arquivo":"ContractsRegistry","gravidade":3,"problema":"linha 1056: soma todos os pagamentos do contrato sem ContractMonthlyLimit; gateway usa o teto da competência (entry.ts:507) (DIVERGE conhecido)"},
+  {"arquivo":"ContractFinanceDashboard","gravidade":2,"problema":"linha 467: uso do teto limitado a 130%; contractFinancials.js:26 limita a 100% (DIVERGE conhecido)"},
+  {"arquivo":"Dashboard","gravidade":2,"problema":"linhas 142/413: certidão por meia-noite local e faixas 30/60 recopiadas; gateway usa fim do dia UTC (entry.ts:8) (DIVERGE conhecido)"},
+  {"arquivo":"Compliance","gravidade":2,"problema":"linha 39: daysTo usa 23:59:59 menos agora; src/lib/deadlines.js:1 usa meia-noite, então 'vencido' e '30 dias' divergem em 1 dia"},
+  {"arquivo":"ContractFinanceDashboard","gravidade":2,"problema":"linha 35: currentCompetence() devolve o mês anterior; ContractDetail:197 e ContractsRegistry:65 usam o mês atual (UTC)"}
+]

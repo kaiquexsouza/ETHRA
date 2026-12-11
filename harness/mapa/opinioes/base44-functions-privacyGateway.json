@@ -1,1 +1,7 @@
-[{"arquivo":"entry","gravidade":2,"problema":"linhas 520, 571, 775: unit_id do payload gravado e usado na assinatura/ledger sem conferir que a unidade pertence à organização"},{"arquivo":"entry","gravidade":2,"problema":"linhas 675-679: guarda legal atualiza prontuários em laço sem checar escrita; falha no meio deixa estado parcial sem auditoria"},{"arquivo":"entry","gravidade":1,"problema":"linhas 717-728: retention_years só validado para domínio clinical; outros domínios gravam NaN ou negativo"}]
+[
+  {"arquivo":"entry","gravidade":3,"problema":"linha 174: CommandExecution só por command_id, sem org/ator nem unicidade; devolve result alheio e reexecuta 'failed' inteiro"},
+  {"arquivo":"entry","gravidade":2,"problema":"linhas 520/571/724/775: unit_id do payload gravado e usado na assinatura (545) sem conferir que a unidade é da organização"},
+  {"arquivo":"entry","gravidade":2,"problema":"linhas 717-728: retention_years NaN/negativo gravado fora do domínio clinical; data_domain e risk_level/case_type sem validar enum"},
+  {"arquivo":"entry","gravidade":2,"problema":"linha 566/770: número do caso/incidente por Date.now (ou informado) sem checar unicidade; pode duplicar identificador oficial"},
+  {"arquivo":"entry","gravidade":2,"problema":"linha 57: admin com organizationId inválido cai na 1ª organização ativa e grava nela em silêncio, em vez de rejeitar"}
+]
