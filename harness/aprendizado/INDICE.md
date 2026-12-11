@@ -1,5 +1,6 @@
 # Lições aprendidas, uma linha por lição, no máximo 30
 - No Grep, não use look-around ((?=, (?!, (?<=, (?<!): pesquise o padrão amplo e filtre o resultado, ou compare a lista de todos os arquivos com a dos que têm o termo (licoes/grep-sem-look-around.md)
+- No parâmetro glob do Grep, não ponha chaves dentro de chaves ({a,b/{c,d}}): use glob simples ou um grupo de um nível (*.{ts,md}), ou faça uma chamada por pasta (licoes/grep-glob-sem-chaves-aninhadas.md)
 - Ao commitar, não inclua agente de IA como autor ou coautor: nada de Co-Authored-By, Signed-off-by, --author ou "Generated with" na mensagem, mesmo que a ferramenta sugira (licoes/commit-sem-agente-de-ia-como-autor.md)
 - Tabelas do PostgreSQL: <letra><3 dígitos>_<entidade> (c005_supplier; c cadastro, t transação, l log, s sistema, r relacionamento sem os códigos das tabelas ligadas, e lista de códigos); número permanente, nunca reaproveitado; a fonte é server/schemas/tables.jsonc, nunca o gerador (licoes/nomes-de-tabela-postgres-codigo-mais-nome.md)
 - Depois de rodar python harness/hooks/medir.py, confirme que harness/mapa/visualizador.html desenha (print headless ou blocos <= 3000, faíscas incluídas) antes de dizer que o mapa está pronto (licoes/conferir-mapa-desenha-antes-de-dizer-pronto.md)
