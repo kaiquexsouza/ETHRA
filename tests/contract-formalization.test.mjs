@@ -156,9 +156,10 @@ const seed = (extra = {}) => ({
       funding_destination_confirmed: false,
     },
   ],
-  ContractQuotationMap: [
+  QuotationMap: [
     {
       id: 'map-1',
+      process_type: 'contracting',
       organization_id: org,
       unit_id: unitId,
       process_id: 'process-contracting',
@@ -302,9 +303,9 @@ test('formalization creates exactly one contract from protocol and retry is idem
 test('formalization reuses supplier by CNPJ or creates it once when map has no supplier id', async () => {
   const base = seed({
     Supplier: [],
-    ContractQuotationMap: [
+    QuotationMap: [
       {
-        ...seed().ContractQuotationMap[0],
+        ...seed().QuotationMap[0],
         selected_supplier_id: '',
       },
     ],
@@ -325,4 +326,18 @@ test('formalization reuses supplier by CNPJ or creates it once when map has no s
   assert.equal(store.state.Supplier.length, 1);
   assert.equal(store.state.Supplier[0].cnpj, '00000000000100');
   assert.equal(store.state.Contract[0].supplier_id, store.state.Supplier[0].id);
+});
+
+test('formalization does not accept a purchase quotation map', async () => {
+  const store = storage(
+    seed({ QuotationMap: [{ ...seed().QuotationMap[0], process_type: 'purchase' }] }),
+  );
+  globalThis.__contractFormalizationTestClient = {
+    auth: { me: async () => admin },
+    asServiceRole: { entities: store.db },
+  };
+  const response = await handler(request(command()));
+  assert.equal(response.status, 409);
+  assert.match((await response.json()).error, /pesquisa de mercado precisa estar aprovada/);
+  assert.equal(store.state.Contract.length, 0);
 });

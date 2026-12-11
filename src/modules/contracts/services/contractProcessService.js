@@ -18,7 +18,7 @@ const normalize = (value) =>
 export async function loadContractQuotationContext(processId) {
   const [quotes, maps, suppliers] = await Promise.all([
     ethraData.ContractQuotation.filter({ process_id: processId }),
-    ethraData.ContractQuotationMap.filter({ process_id: processId }),
+    ethraData.QuotationMap.filter({ process_id: processId, process_type: 'contracting' }),
     ethraData.Supplier.filter({ status: 'active' }),
   ]);
   return { quotes: quotes.filter((x) => x.status !== 'disqualified'), maps, suppliers };
@@ -69,7 +69,7 @@ export async function generateContractQuotationMap({ process, user, quotes, maps
   const valid = quotes.filter((q) => q.status !== 'disqualified');
   if (valid.length < 3) throw new Error('Cadastre pelo menos 3 propostas válidas.');
   for (const map of maps.filter((x) => x.status !== 'superseded'))
-    await ethraData.ContractQuotationMap.update(map.id, { status: 'superseded' });
+    await ethraData.QuotationMap.update(map.id, { status: 'superseded' });
   const snapshot = {
     protocol_number: process.protocol_number,
     subject: process.subject,
@@ -86,10 +86,12 @@ export async function generateContractQuotationMap({ process, user, quotes, maps
     })),
     recommended_quotation_id: recommended.id,
   };
-  const map = await ethraData.ContractQuotationMap.create({
+  const map = await ethraData.QuotationMap.create({
     organization_id: process.organization_id,
     unit_id: process.unit_id,
     process_id: process.id,
+    process_type: 'contracting',
+    criterion: 'lowest_global_price',
     map_number: `MC-CONTR-${process.protocol_number}-${String(maps.length + 1).padStart(2, '0')}`,
     quotation_ids: valid.map((q) => q.id),
     recommended_quotation_id: recommended.id,
@@ -134,7 +136,7 @@ export async function approveContractQuotation({
     moduleType: 'contracting',
     quotationMapId: map.id,
   });
-  await ethraData.ContractQuotationMap.update(map.id, {
+  await ethraData.QuotationMap.update(map.id, {
     selected_quotation_id: selected.id,
     selected_supplier_id: supplier.id,
     selected_supplier_name: selected.supplier_name,
@@ -170,7 +172,7 @@ export async function approveContractQuotation({
 export async function loadContractProcessContext(process) {
   const [docs, maps, quotes, contracts, departments] = await Promise.all([
     ethraData.ProcessDocument.filter({ process_id: process.id }),
-    ethraData.ContractQuotationMap.filter({ process_id: process.id }),
+    ethraData.QuotationMap.filter({ process_id: process.id, process_type: 'contracting' }),
     ethraData.ContractQuotation.filter({ process_id: process.id }),
     ethraData.Contract.filter({ process_id: process.id }),
     ethraData.Department.filter({ status: 'active' }),

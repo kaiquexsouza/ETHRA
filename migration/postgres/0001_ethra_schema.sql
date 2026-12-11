@@ -1160,29 +1160,6 @@ CREATE INDEX IF NOT EXISTS "idx_9cd765cd37" ON ethra."contract_quotation" ("proc
 CREATE INDEX IF NOT EXISTS "idx_368874fae9" ON ethra."contract_quotation" ("supplier_id");
 CREATE INDEX IF NOT EXISTS "idx_af729406ee" ON ethra."contract_quotation" ("status");
 
-CREATE TABLE IF NOT EXISTS ethra."contract_quotation_map" (
-  "id" text PRIMARY KEY,
-  "organization_id" text NOT NULL,
-  "unit_id" text NOT NULL,
-  "process_id" text NOT NULL,
-  "map_number" text NOT NULL,
-  "quotation_ids" jsonb NOT NULL,
-  "recommended_quotation_id" text NOT NULL,
-  "selected_quotation_id" text,
-  "selected_supplier_id" text,
-  "selected_supplier_name" text,
-  "selection_justification" text,
-  "generated_by_id" text NOT NULL,
-  "generated_by_name" text NOT NULL,
-  "generated_at" timestamptz NOT NULL,
-  "snapshot" jsonb NOT NULL,
-  "status" text NOT NULL DEFAULT 'generated' CHECK ("status" IN ('generated', 'approved', 'superseded'))
-);
-CREATE INDEX IF NOT EXISTS "idx_39805ba004" ON ethra."contract_quotation_map" ("organization_id");
-CREATE INDEX IF NOT EXISTS "idx_914461f463" ON ethra."contract_quotation_map" ("unit_id");
-CREATE INDEX IF NOT EXISTS "idx_7d19d862bf" ON ethra."contract_quotation_map" ("process_id");
-CREATE INDEX IF NOT EXISTS "idx_9f9896f45e" ON ethra."contract_quotation_map" ("status");
-
 CREATE TABLE IF NOT EXISTS ethra."contract_service_rate" (
   "id" text PRIMARY KEY,
   "organization_id" text NOT NULL,
@@ -2586,6 +2563,7 @@ CREATE TABLE IF NOT EXISTS ethra."quotation_map" (
   "organization_id" text NOT NULL,
   "unit_id" text NOT NULL,
   "process_id" text NOT NULL,
+  "process_type" text NOT NULL CHECK ("process_type" IN ('purchase', 'contracting')),
   "map_number" text NOT NULL,
   "criterion" text NOT NULL DEFAULT 'lowest_global_price' CHECK ("criterion" IN ('lowest_global_price')),
   "quotation_ids" jsonb NOT NULL,

@@ -12,7 +12,7 @@ export async function loadPurchaseItemsContext(processId) {
     ethraData.PurchaseItem.filter({ process_id: processId }),
     ethraData.UnitOfMeasure.filter({ status: 'active' }),
     ethraData.Quotation.filter({ process_id: processId }),
-    ethraData.QuotationMap.filter({ process_id: processId }),
+    ethraData.QuotationMap.filter({ process_id: processId, process_type: 'purchase' }),
   ]);
   return {
     items: items
@@ -162,7 +162,7 @@ export async function loadPurchaseQuotationContext(processId) {
     ethraData.Quotation.filter({ process_id: processId }),
     ethraData.QuotationItem.filter({ process_id: processId }),
     ethraData.Supplier.filter({ status: 'active' }),
-    ethraData.QuotationMap.filter({ process_id: processId }),
+    ethraData.QuotationMap.filter({ process_id: processId, process_type: 'purchase' }),
   ]);
   return {
     items: items
@@ -288,6 +288,7 @@ export async function generatePurchaseQuotationMap({
     organization_id: process.organization_id,
     unit_id: process.unit_id,
     process_id: process.id,
+    process_type: 'purchase',
     map_number: mapNumber,
     criterion: 'lowest_global_price',
     quotation_ids: valid.map((q) => q.id),

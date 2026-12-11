@@ -423,7 +423,9 @@ async function syncTitles(db: any, user: any, organizationId: string, unitId = '
   const purchaseReceipts = purchaseProcesses.length
     ? await db.InventoryPurchaseReceipt.filter(scopedQuery)
     : [];
-  const quotationMaps = purchaseProcesses.length ? await db.QuotationMap.filter(scopedQuery) : [];
+  const quotationMaps = purchaseProcesses.length
+    ? await db.QuotationMap.filter({ ...scopedQuery, process_type: 'purchase' })
+    : [];
   const quotations = purchaseProcesses.length ? await db.Quotation.filter(scopedQuery) : [];
   const contractMap = new Map(contracts.map((row: any) => [row.id, row]));
   const processMap = new Map(processes.map((row: any) => [row.id, row]));

@@ -561,6 +561,7 @@ test('matched purchase receipt creates payable from invoice value instead of quo
       QuotationMap: [
         {
           id: 'fixture-map-invoice',
+          process_type: 'purchase',
           organization_id: org,
           unit_id: unit.id,
           process_id: processId,
@@ -646,6 +647,7 @@ test('pending fiscal divergence never becomes a purchase payable', async () => {
       QuotationMap: [
         {
           id: 'fixture-map-divergent',
+          process_type: 'purchase',
           organization_id: org,
           unit_id: unit.id,
           process_id: processId,
@@ -716,6 +718,7 @@ test('accepted fiscal divergence creates its invoice payable', async () => {
       QuotationMap: [
         {
           id: 'fixture-map-divergence-accepted',
+          process_type: 'purchase',
           organization_id: org,
           unit_id: unit.id,
           process_id: processId,
@@ -788,6 +791,7 @@ test('multi-invoice purchase closes only after every invoice obligation is paid'
       QuotationMap: [
         {
           id: 'fixture-map-multi',
+          process_type: 'purchase',
           organization_id: org,
           unit_id: unit.id,
           process_id: processId,
@@ -1213,4 +1217,50 @@ test('contract funding change refuses retroactive rewrite of already paid period
   assert.match((await response.json()).error, /pagamentos já postados|não reclassifica/i);
   assert.equal(store.state.ContractFundingAllocation.length, 1);
   assert.equal(store.state.ContractFundingAllocation[0].effective_to, undefined);
+});
+
+test('purchase payable sync ignores contracting quotation maps', async () => {
+  const processId = 'fixture-process-map-type';
+  const quote = {
+    organization_id: org,
+    unit_id: unit.id,
+    process_id: processId,
+    supplier_name: 'TEST ONLY Supplier',
+    total_value: 1000,
+    status: 'selected',
+  };
+  const store = storage(
+    emptyFinanceSeed({
+      Process: [
+        {
+          id: processId,
+          organization_id: org,
+          unit_id: unit.id,
+          process_type: 'purchase',
+          current_stage: 'finance_payment',
+          protocol_number: 'TEST-2026-MAP',
+        },
+      ],
+      QuotationMap: [
+        {
+          id: 'fixture-map-contracting',
+          organization_id: org,
+          unit_id: unit.id,
+          process_id: processId,
+          process_type: 'contracting',
+          selected_quotation_id: 'fixture-quote-contracting',
+          generated_at: '2026-09-25T10:00:00.000Z',
+          status: 'approved',
+        },
+      ],
+      Quotation: [{ ...quote, id: 'fixture-quote-contracting' }],
+    }),
+  );
+  globalThis.__financialCoreTestClient = {
+    auth: { me: async () => admin },
+    asServiceRole: { entities: store.db },
+  };
+  const response = await gatewayHandler(request({ action: 'dashboard', unitId: unit.id }));
+  assert.equal(response.status, 200);
+  assert.equal(store.state.PurchasePayment.length, 0);
 });

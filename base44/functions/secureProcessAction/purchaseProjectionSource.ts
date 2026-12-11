@@ -41,7 +41,7 @@ async function reference(db: any, entity: string, id: string, process: any, shar
 export async function loadPurchaseProjectionSource(db: any, process: any) {
   const maps = await readAll(
     db.QuotationMap,
-    { process_id: process.id, status: 'approved' },
+    { process_id: process.id, process_type: 'purchase', status: 'approved' },
     'id',
     undefined,
     200,

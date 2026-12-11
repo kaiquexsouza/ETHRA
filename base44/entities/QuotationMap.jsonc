@@ -11,6 +11,13 @@
     "process_id": {
       "type": "string"
     },
+    "process_type": {
+      "type": "string",
+      "enum": [
+        "purchase",
+        "contracting"
+      ]
+    },
     "map_number": {
       "type": "string"
     },
@@ -69,6 +76,7 @@
     "organization_id",
     "unit_id",
     "process_id",
+    "process_type",
     "map_number",
     "criterion",
     "quotation_ids",

@@ -81,7 +81,7 @@ export async function resolvePurchaseRoutingDepartments(organizationId) {
 // winning proposal, value, supplier and the items being bought. Read-only.
 export async function loadPurchaseAwardSummary(processId) {
   const [maps, quotations, items] = await Promise.all([
-    ethraData.QuotationMap.filter({ process_id: processId }),
+    ethraData.QuotationMap.filter({ process_id: processId, process_type: 'purchase' }),
     ethraData.Quotation.filter({ process_id: processId }),
     ethraData.PurchaseItem.filter({ process_id: processId }),
   ]);

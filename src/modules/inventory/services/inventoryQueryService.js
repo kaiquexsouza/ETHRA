@@ -25,7 +25,11 @@ export async function loadPurchaseReceiptWorkspace({ unitId, organizationId }) {
     return { processes: [], maps: [], suppliers: [], groups: [], subgroups: [] };
   const [processes, maps, suppliers, groups, subgroups, receipts] = await Promise.all([
     ethraData.Process.filter({ unit_id: unitId, process_type: 'purchase' }),
-    ethraData.QuotationMap.filter({ unit_id: unitId, status: 'approved' }),
+    ethraData.QuotationMap.filter({
+      unit_id: unitId,
+      process_type: 'purchase',
+      status: 'approved',
+    }),
     ethraData.Supplier.filter({ status: 'active' }),
     ethraData.InventoryProductGroup.filter({
       organization_id: organizationId,

@@ -744,6 +744,7 @@ const attestationSeed = () => ({
     scoped({
       id: 'map',
       process_id: 'p',
+      process_type: 'purchase',
       status: 'approved',
       selected_quotation_id: 'quote',
       generated_at: '2026-09-23T10:00:00Z',
@@ -848,6 +849,7 @@ test('Cortex treats ambiguous approved map dates as unavailable instead of choos
       scoped({
         id: 'map-2',
         process_id: 'p',
+        process_type: 'purchase',
         status: 'approved',
         selected_quotation_id: 'quote-2',
         generated_at: date,
@@ -1006,5 +1008,19 @@ test('Operational Portuguese evaluation selects tools, cites evidence and avoids
       '/' +
       (positive.length + controls.length) +
       '; workflow intent, tool choice, evidence, safety controls. This is a curated set, not universal comprehension.',
+  );
+});
+
+test('Cortex attestation does not read a contracting map as the purchase map', async () => {
+  const seed = attestationSeed();
+  seed.QuotationMap[0].process_type = 'contracting';
+  const { a } = await adapter(attestationPermissions, seed, [attestationProcess]);
+  const r = await runQuery(a, {
+    question: 'Não consigo atestar esta compra',
+    context: attestationContext,
+  });
+  assert.ok(!r.sources.some((row) => row.entity === 'QuotationMap'));
+  assert.ok(
+    !r.results[0].facts.some((row) => /mapa aprovado com cotação selecionada/.test(row.text)),
   );
 });

@@ -25,7 +25,11 @@ async function eligiblePurchase(db: any, process: any) {
     throw new Error('O pagamento deve estar vinculado a um processo de Compra do ETHRA.');
   if (!['finance_payment', 'paid'].includes(process.current_stage))
     throw new Error('A compra ainda não chegou à etapa de pagamento.');
-  const maps = await db.QuotationMap.filter({ process_id: process.id, status: 'approved' });
+  const maps = await db.QuotationMap.filter({
+    process_id: process.id,
+    process_type: 'purchase',
+    status: 'approved',
+  });
   const map = [...maps].sort(
     (a: any, b: any) => Date.parse(b.generated_at || 0) - Date.parse(a.generated_at || 0),
   )[0];
@@ -134,7 +138,7 @@ Deno.serve(async (req) => {
       const ids = new Set(visible.map((row: any) => row.id));
       let [payments, maps, quotations, suppliers, units] = await Promise.all([
         db.PurchasePayment.list(),
-        db.QuotationMap.list(),
+        db.QuotationMap.filter({ process_type: 'purchase' }),
         db.Quotation.list(),
         db.Supplier.list(),
         db.Unit.filter({ status: 'active' }),

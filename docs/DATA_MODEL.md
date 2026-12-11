@@ -2,7 +2,7 @@
 
 Este documento agrupa as entities por domínio. Os schemas efetivos ficam em `base44/entities/*.jsonc` e continuam sendo a fonte definitiva de campos/RLS.
 
-O catálogo do produto contém 123 schemas ativos no inventário desta revisão. Metadados aposentados que a plataforma rematerializa estão identificados em `docs/RETIRED_ARTIFACTS.md` e são excluídos do pacote de revisão. A lista abaixo descreve a organização, não atesta integridade referencial do banco.
+O catálogo do produto contém 122 schemas ativos no inventário desta revisão. Metadados aposentados que a plataforma rematerializa estão identificados em `docs/RETIRED_ARTIFACTS.md` e são excluídos do pacote de revisão. A lista abaixo descreve a organização, não atesta integridade referencial do banco.
 
 ## 1. Identidade, organização e acesso
 
@@ -36,7 +36,7 @@ O catálogo do produto contém 123 schemas ativos no inventário desta revisão.
 - `UnitOfMeasure` — unidade de medida configurável.
 - `Quotation` — proposta comercial de Compra.
 - `QuotationItem` — preço por item da proposta.
-- `QuotationMap` — mapa de cotação consolidado.
+- `QuotationMap` — mapa consolidado de Compra e de Contratação, separados por `process_type`.
 
 ## 4. Fornecedores
 
@@ -78,7 +78,6 @@ Regra: `InventoryBalance`, `InventoryBatch` e `InventoryMovement` não devem ser
 ## 6. Contratos
 
 - `ContractQuotation` — proposta da pesquisa de mercado contratual.
-- `ContractQuotationMap` — mapa consolidado da contratação.
 - `Contract` — contrato/instrumento vigente; novos registros operacionais exigem `process_id` e preservam protocolo/origem da formalização.
 - `ContractDocument` — documentos do contrato vigente.
 - `ContractAddendum` — termo aditivo.

@@ -33,10 +33,10 @@ Liberados depois pelo dono, por mexerem em dado gravado. Nenhum registro antigo 
 - `FinancialTitle.document_type` virou enum; o instrumento SUS passou para `billing_instrument`.
 - Campos `ContractProductionReconciliation.planned_value` e `InventoryProduct.category` removidos.
 - Entidades `ApprovalPolicy` e `CurrentRoleHolder` removidas (125 para 123 schemas).
+- `QuotationMap` e `ContractQuotationMap` unidas em `QuotationMap`, com `process_type` (`purchase`, `contracting`) obrigatório e filtrado em toda leitura (123 para 122 schemas). `criterion` continua obrigatório: a contratação passou a gravar `lowest_global_price`, o critério que a tela dela já aplica.
 
 ### Pendente
 
-- Unir `QuotationMap` e `ContractQuotationMap`.
 - Levar `AuditLog` para o ledger.
 
 ### Não executado por outro motivo

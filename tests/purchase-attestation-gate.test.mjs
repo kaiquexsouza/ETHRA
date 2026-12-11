@@ -166,6 +166,7 @@ const seed = (receipt) => ({
       unit_id: unitId,
       process_id: process.id,
       map_number: 'MC-TEST',
+      process_type: 'purchase',
       selected_quotation_id: 'fixture-quotation',
       selected_supplier_id: 'fixture-supplier',
       selected_supplier_name: 'TEST ONLY Supplier',
@@ -1247,5 +1248,36 @@ test('a missing receipt after a stage change is not offered for resubmission', a
     request({ action: 'purchase_attestation_status', processId: process.id, commandId: 'MISSING' }),
   );
   assert.equal((await response.json()).state, 'needs_review');
+  assert.equal(store.writes.length, 0);
+});
+
+test('attestation ignores a newer contracting quotation map', async () => {
+  const initial = copy(seed(receiptFixture()));
+  initial.QuotationMap.push({
+    ...initial.QuotationMap[0],
+    id: 'fixture-map-contracting',
+    process_type: 'contracting',
+    generated_at: '2026-09-23T10:00:00.000Z',
+  });
+  const store = storage(initial);
+  globalThis.__processAttestationTestClient = {
+    auth: { me: async () => admin },
+    asServiceRole: { entities: store.db },
+  };
+  const response = await handler(request({ ...body, commandId: 'ignores-contracting-map' }));
+  assert.equal(response.status, 200);
+  assert.equal(store.state.PurchasePayment[0].quotation_map_id, 'fixture-map');
+});
+
+test('attestation is blocked when the only approved map is a contracting one', async () => {
+  const initial = copy(seed(receiptFixture()));
+  initial.QuotationMap[0].process_type = 'contracting';
+  const store = storage(initial);
+  globalThis.__processAttestationTestClient = {
+    auth: { me: async () => admin },
+    asServiceRole: { entities: store.db },
+  };
+  const response = await handler(request({ ...body, commandId: 'only-contracting-map' }));
+  assert.equal(response.status, 409);
   assert.equal(store.writes.length, 0);
 });

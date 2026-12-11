@@ -3,6 +3,7 @@
   "base44/entities/BrandingNote.jsonc",
   "base44/entities/ContractFinanceInsight.jsonc",
   "base44/entities/ContractImportSource.jsonc",
+  "base44/entities/ContractQuotationMap.jsonc",
   "base44/entities/CurrentRoleHolder.jsonc",
   "base44/entities/DepartmentHierarchyNote.jsonc",
   "base44/entities/DummyShouldNotExist.jsonc",

@@ -664,7 +664,7 @@ export async function createHostAdapter(db, context, { invoke } = {}) {
           ),
           readAll(
             db.QuotationMap,
-            { ...common, process_id: process.id, status: 'approved' },
+            { ...common, process_id: process.id, process_type: 'purchase', status: 'approved' },
             'id',
             [
               'id',

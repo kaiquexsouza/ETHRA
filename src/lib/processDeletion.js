@@ -9,7 +9,6 @@ const relatedEntities = [
   'ContractAddendum',
   'ContractDocument',
   'Contract',
-  'ContractQuotationMap',
   'ContractQuotation',
   'PurchaseItemChange',
   'PurchaseItem',

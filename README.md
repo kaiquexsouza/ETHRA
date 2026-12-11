@@ -162,7 +162,7 @@ em `jsconfig.json`, `eslint.config.js` e `.prettierignore`; não há promessa de
 Leia `docs/CODE_REVIEW_GUIDE.md` e, em seguida:
 
 - `docs/ARCHITECTURE.md`: responsabilidades, dependências e exceções intencionais.
-- `docs/DATA_MODEL.md`: 123 schemas ativos do produto agrupados por domínio.
+- `docs/DATA_MODEL.md`: 122 schemas ativos do produto agrupados por domínio.
 - `docs/DEVELOPER_PLAYBOOK.md`: regras de manutenção, auditoria e homologação.
 - `docs/REVIEW_FINDINGS.md`: riscos e limitações concretos para a revisão humana.
 - `docs/BILLING_PROFESSIONALS_CATALOG.md`: cadastro profissional, vínculos PJ/unidade, filtros e diagnóstico de valores.

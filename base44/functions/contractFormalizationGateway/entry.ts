@@ -311,8 +311,9 @@ Deno.serve(async (req) => {
       return Response.json(started.execution.result || { ok: true, idempotent: true });
 
     const map = (
-      await db.ContractQuotationMap.filter({
+      await db.QuotationMap.filter({
         process_id: process.id,
+        process_type: 'contracting',
         status: 'approved',
       })
     ).sort(

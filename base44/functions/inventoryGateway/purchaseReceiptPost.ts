@@ -82,9 +82,9 @@ export async function postPurchaseReceipt(deps: Deps) {
     throw fail('Processo de compra não localizado nesta unidade.', 404);
   if (process.process_type !== 'purchase')
     throw fail('O recebimento fiscal é exclusivo de processos de compra.', 400);
-  const maps = (await db.QuotationMap.filter({ process_id: process.id })).filter(
-    (row: any) => row.selected_quotation_id,
-  );
+  const maps = (
+    await db.QuotationMap.filter({ process_id: process.id, process_type: 'purchase' })
+  ).filter((row: any) => row.selected_quotation_id);
   if (maps.length !== 1) throw fail('A compra precisa de um único mapa com vencedor aprovado.');
   const map = maps[0];
 

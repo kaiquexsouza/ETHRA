@@ -110,7 +110,13 @@ function seed(stage = 'awaiting_delivery') {
     ],
     PurchaseItem: [{ id: 'ITEM', process_id: 'PROC', quantity: 200, description: 'TEST gloves' }],
     QuotationMap: [
-      { id: 'MAP', process_id: 'PROC', selected_quotation_id: 'Q1', selected_supplier_id: 'SUP' },
+      {
+        id: 'MAP',
+        process_id: 'PROC',
+        process_type: 'purchase',
+        selected_quotation_id: 'Q1',
+        selected_supplier_id: 'SUP',
+      },
     ],
     QuotationItem: [{ id: 'QI', quotation_id: 'Q1', purchase_item_id: 'ITEM', unit_price: 38.5 }],
     InventoryLocation: [{ id: 'LOC', organization_id: ORG, status: 'active' }],
@@ -268,4 +274,14 @@ test('a completed command answers idempotently', async () => {
   assert.equal(again.status, 200);
   assert.equal(again.data.receipt.id, first.data.receipt.id);
   assert.equal(count(store, 'InventoryMovement'), 1);
+});
+
+test('TEST ONLY: receipt does not take its winner from a contracting map', async () => {
+  const data = seed();
+  data.QuotationMap[0].process_type = 'contracting';
+  const store = storage(data);
+  const result = await post(store, receiptBody('NF-MAP', 'cmd-contracting-map'));
+  assert.notEqual(result.status, 200);
+  assert.match(result.data.error, /único mapa com vencedor/);
+  assert.equal(count(store, 'InventoryPurchaseReceipt'), 0);
 });

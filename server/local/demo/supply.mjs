@@ -201,6 +201,7 @@ export async function seedSupply(c) {
     await ensure('QuotationMap', key, {
       ...scope,
       process_id: process.id,
+      process_type: 'purchase',
       map_number: `DEMO-MAPA-${key}`,
       criterion: 'lowest_global_price',
       quotation_ids: quotations.map((row) => row.id),
