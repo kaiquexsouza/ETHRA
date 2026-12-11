@@ -206,9 +206,7 @@
       "type": "string",
       "enum": [
         "resolved",
-        "missing_contract",
-        "missing_rate",
-        "not_applicable"
+        "missing_rate"
       ],
       "default": "missing_rate"
     },
@@ -222,10 +220,8 @@
       "type": "string",
       "enum": [
         "pending_billing",
-        "ready_for_finance",
         "sent_to_finance",
-        "paid",
-        "cancelled"
+        "paid"
       ],
       "default": "pending_billing"
     }

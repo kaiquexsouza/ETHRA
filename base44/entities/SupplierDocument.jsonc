@@ -83,8 +83,6 @@
       "type": "string",
       "enum": [
         "process",
-        "supplier",
-        "contract",
         "manual"
       ],
       "default": "process"

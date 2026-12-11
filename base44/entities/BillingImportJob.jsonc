@@ -81,8 +81,7 @@
         "processing",
         "processed",
         "partial",
-        "failed",
-        "cancelled"
+        "failed"
       ],
       "default": "queued"
     },

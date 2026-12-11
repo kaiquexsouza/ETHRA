@@ -83,7 +83,6 @@
       "type": "string",
       "enum": [
         "pending_coordinator_approval",
-        "requested",
         "in_review",
         "approved",
         "rejected",
@@ -97,7 +96,6 @@
     "current_stage": {
       "type": "string",
       "enum": [
-        "request",
         "coordinator_approval",
         "department_analysis",
         "pricing",
@@ -117,7 +115,6 @@
         "legal_adjustment",
         "formalization",
         "signatures",
-        "active_contract",
         "contract_monitoring",
         "renewal",
         "closed"

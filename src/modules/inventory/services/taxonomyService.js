@@ -287,26 +287,6 @@ export async function classifyInventoryProduct({
   };
 }
 
-export async function markProductForTaxonomyReview({ product, reason = '', user }) {
-  await ethraData.InventoryProduct.update(product.id, {
-    classification_status: 'review',
-  });
-  await createActionSignature({
-    organizationId: product.organization_id,
-    entityType: 'inventory_product',
-    entityId: product.id,
-    actionType: 'inventory_product_taxonomy_review',
-    actionLabel: 'Produto marcado para revisão de classificação',
-    user,
-    signedAt: nowIso(),
-    snapshot: {
-      product_id: product.id,
-      product_code: product.code,
-      reason: String(reason || '').trim(),
-    },
-  });
-}
-
 export function getSubgroupsForGroup(subgroups = [], groupId = '') {
   return subgroups.filter((item) => item.group_id === groupId && item.status === 'active');
 }

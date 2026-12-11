@@ -24,9 +24,7 @@
       "type": "string",
       "enum": [
         "billing",
-        "manual",
-        "balance_report",
-        "contract_projection"
+        "manual"
       ],
       "default": "billing"
     },

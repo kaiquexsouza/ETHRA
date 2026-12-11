@@ -15,7 +15,6 @@
       "type": "string",
       "enum": [
         "created",
-        "forwarded",
         "coordinator_approved",
         "coordinator_rejected",
         "coordinator_returned",

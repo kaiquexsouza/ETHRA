@@ -58,7 +58,6 @@
       "enum": [
         "draft",
         "received",
-        "validated",
         "disqualified",
         "selected"
       ],

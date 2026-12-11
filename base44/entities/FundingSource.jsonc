@@ -41,7 +41,6 @@
       "type": "string",
       "enum": [
         "active",
-        "inactive",
         "closed"
       ],
       "default": "active"

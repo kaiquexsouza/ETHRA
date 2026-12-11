@@ -640,12 +640,8 @@ export default function FinanceHub() {
             className="h-10 rounded-lg border bg-background px-3 text-sm"
           >
             <option value="">Em aberto / ação necessária</option>
-            <option value="provisioned">Provisionado</option>
-            <option value="pending_documents">Aguardando documento</option>
             <option value="ready">Pronto</option>
-            <option value="approved">Aprovado</option>
             <option value="partial">Parcial</option>
-            <option value="overdue">Vencido</option>
             <option value="paid">Histórico • Pago</option>
             <option value="received">Histórico • Recebido</option>
             <option value="cancelled">Histórico • Cancelado</option>

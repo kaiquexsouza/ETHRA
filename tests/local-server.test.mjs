@@ -173,7 +173,7 @@ test('independent local server exercises real HTTP, SQLite, files and Cortex gat
           original_value: 1200,
           current_value: 1200,
           status: 'active',
-          origin_mode: 'legacy',
+          origin_mode: 'process',
         });
         ok(contract);
         const secondUnit = await entity('Unit', 'create', {

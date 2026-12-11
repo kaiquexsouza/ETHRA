@@ -14,8 +14,7 @@
     "origin_mode": {
       "type": "string",
       "enum": [
-        "process",
-        "legacy"
+        "process"
       ],
       "default": "process"
     },

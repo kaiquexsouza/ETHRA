@@ -69,8 +69,6 @@
       "enum": [
         "manual",
         "billing_reconciliation",
-        "balance_report",
-        "contract_projection",
         "contract_schedule"
       ],
       "default": "manual"

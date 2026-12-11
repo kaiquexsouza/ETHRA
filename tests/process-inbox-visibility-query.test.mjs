@@ -13,7 +13,6 @@ import {
 // select exactly what canSee() allows — never more (leak) and never less (missing
 // work) — for every profile, on the real local SQLite query engine.
 const STAGES = [
-  'request',
   'coordinator_approval',
   'department_analysis',
   'pricing',

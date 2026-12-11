@@ -60,8 +60,7 @@
       "type": "string",
       "enum": [
         "manual",
-        "regulation",
-        "internal"
+        "regulation"
       ],
       "default": "manual"
     },

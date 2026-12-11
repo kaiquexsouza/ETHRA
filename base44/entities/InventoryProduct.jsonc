@@ -30,8 +30,7 @@
       "type": "string",
       "enum": [
         "pending",
-        "classified",
-        "review"
+        "classified"
       ],
       "default": "pending"
     },

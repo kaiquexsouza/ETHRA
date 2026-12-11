@@ -102,14 +102,10 @@
     "status": {
       "type": "string",
       "enum": [
-        "provisioned",
-        "pending_documents",
         "ready",
-        "approved",
         "partial",
         "paid",
         "received",
-        "overdue",
         "cancelled"
       ],
       "default": "ready"
@@ -160,9 +156,7 @@
     "approval_status": {
       "type": "string",
       "enum": [
-        "pending",
-        "approved",
-        "rejected"
+        "approved"
       ],
       "default": "approved"
     },

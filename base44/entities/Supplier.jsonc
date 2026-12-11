@@ -107,8 +107,7 @@
         "receita_serpro",
         "cnpj_ws",
         "brasilapi",
-        "manual",
-        "legacy"
+        "manual"
       ],
       "default": "manual"
     },
@@ -136,9 +135,7 @@
       "type": "string",
       "enum": [
         "purchase",
-        "contracting",
-        "manual",
-        "legacy"
+        "contracting"
       ]
     },
     "last_updated_by_id": {

@@ -18,8 +18,7 @@
       "type": "string",
       "enum": [
         "manual",
-        "purchase_item",
-        "legacy"
+        "purchase_item"
       ],
       "default": "manual"
     },
