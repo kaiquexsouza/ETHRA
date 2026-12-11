@@ -15,6 +15,7 @@ ETHRA Hospital OS: gestão hospitalar (compras e contratações, contratos, esto
 - Mudança de estado de processo só via `signedProcessMovement` (`src/lib/signedActions.js:70`), nunca `Process.update` direto.
 - Nunca alterar código-fonte ao caracterizar: diferença é mudança pedida (regenerar e revisar o diff) ou regressão (consertar o código).
 - Nunca fixar nomes de pessoas, unidades ou IDs em autorização. Dados `[DEMO]` sempre identificados; documentos administrativos em storage privado.
+- Comentário no código em PT-BR, de uma ou duas linhas, só quando o porquê não é óbvio; sem enrolação.
 
 ## Nunca
 
