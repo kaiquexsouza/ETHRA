@@ -27,7 +27,6 @@
         "management",
         "coordination",
         "supervision",
-        "unit_lead",
         "support"
       ]
     },
@@ -38,7 +37,6 @@
     "approval_scope": {
       "type": "string",
       "enum": [
-        "own_department",
         "department_tree",
         "organization",
         "none"

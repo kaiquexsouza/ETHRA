@@ -27,8 +27,7 @@
       "type": "string",
       "enum": [
         "outbound",
-        "inbound",
-        "bidirectional"
+        "inbound"
       ]
     },
     "source_entity_type": {

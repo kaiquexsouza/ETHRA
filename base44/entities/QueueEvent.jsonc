@@ -26,8 +26,7 @@
         "completed",
         "no_response",
         "cancelled",
-        "reactivated",
-        "queue_changed"
+        "reactivated"
       ]
     },
     "from_status": {

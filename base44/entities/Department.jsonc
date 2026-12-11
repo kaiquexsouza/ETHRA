@@ -32,7 +32,6 @@
       "enum": [
         "department_head",
         "parent_head",
-        "specific_user",
         "none"
       ],
       "default": "department_head"

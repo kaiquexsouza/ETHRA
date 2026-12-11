@@ -33,7 +33,6 @@
       "enum": [
         "accepted",
         "rejected",
-        "duplicate",
         "skipped"
       ],
       "default": "accepted"

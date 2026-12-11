@@ -2,7 +2,7 @@
   "name":"BillingValidationIssue","type":"object","properties":{
     "organization_id":{"type":"string"},"unit_id":{"type":"string"},"billing_event_id":{"type":"string"},"billing_batch_id":{"type":"string"},"competence":{"type":"string"},
     "severity":{"type":"string","enum":["info","warning","error","blocking"],"default":"error"},"code":{"type":"string"},"title":{"type":"string"},"message":{"type":"string"},
-    "rule_source":{"type":"string"},"reference_system":{"type":"string"},"status":{"type":"string","enum":["open","resolved","ignored"],"default":"open"},
+    "rule_source":{"type":"string"},"reference_system":{"type":"string"},"status":{"type":"string","enum":["open", "resolved"],"default":"open"},
     "resolved_by_id":{"type":"string"},"resolved_at":{"type":"string","format":"date-time"},"resolution_note":{"type":"string"},"created_at":{"type":"string","format":"date-time"}
   },"required":["organization_id","severity","code","title","message","status","created_at"],
   "rls":{"read":{"user_condition":{"role":"admin"}},"create":{"user_condition":{"role":"admin"}},"update":{"user_condition":{"role":"admin"}},"delete":{"user_condition":{"role":"admin"}}}

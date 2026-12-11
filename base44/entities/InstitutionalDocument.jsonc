@@ -78,7 +78,6 @@
         "preparation",
         "filed",
         "under_review",
-        "agency_pending",
         "completed"
       ],
       "default": "not_started"

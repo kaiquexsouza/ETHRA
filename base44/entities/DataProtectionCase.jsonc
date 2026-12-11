@@ -15,7 +15,6 @@
       "type": "string",
       "enum": [
         "data_subject_request",
-        "security_event",
         "impact_assessment",
         "data_sharing_review",
         "retention_review"

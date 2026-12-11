@@ -16,9 +16,7 @@
       "enum": [
         "demand_created",
         "demand_closed",
-        "demand_cancelled",
         "created",
-        "reassigned",
         "started",
         "blocked",
         "unblocked",
