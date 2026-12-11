@@ -60,7 +60,7 @@
       "enum": [
         "active",
         "superseded",
-        "under_review"
+        "review"
       ],
       "default": "active"
     },

@@ -1978,7 +1978,7 @@ CREATE TABLE IF NOT EXISTS ethra."legal_compliance_requirement" (
   "requirement" text NOT NULL,
   "effective_date" date,
   "review_date" date,
-  "status" text NOT NULL DEFAULT 'active' CHECK ("status" IN ('active', 'superseded', 'under_review')),
+  "status" text NOT NULL DEFAULT 'active' CHECK ("status" IN ('active', 'superseded', 'review')),
   "evidence_module" text,
   "evidence_notes" text,
   "responsible_user_id" text,

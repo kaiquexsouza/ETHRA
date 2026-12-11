@@ -116,7 +116,7 @@ export async function seedGovernance(c) {
     reference: 'DEMO-CHECKLIST-001',
     title: '[DEMO] Revisão de documentos da apresentação',
     requirement: 'Conferir marcação DEMO e ausência de dados reais nos anexos de treinamento.',
-    status: 'under_review',
+    status: 'review',
     responsible_user_id: operators.governanca.id,
     responsible_area: '[DEMO] Prestação de Contas',
     evidence_module: 'Governança',

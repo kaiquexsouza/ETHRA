@@ -350,7 +350,7 @@ export default function Compliance() {
                           {row.reference} • {JURIS_LABELS[row.jurisdiction] || row.jurisdiction}
                         </p>
                         <div className="mt-1 flex flex-wrap items-center gap-2">
-                          {row.status === 'under_review' && (
+                          {row.status === 'review' && (
                             <span className="ethra-chip status-warning rounded-full border px-2 py-0.5 text-[10px] font-semibold">
                               Em revisão de aplicabilidade
                             </span>
