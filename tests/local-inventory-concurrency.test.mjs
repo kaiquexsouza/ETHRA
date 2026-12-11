@@ -2,8 +2,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import { createGatewayHarness, seedStock, ORG, UNIT } from './local-gateway-fixture.mjs';
 
-// Estoque sob pedidos paralelos: sem a fila única do servidor, comandos que leem o saldo,
-// calculam e gravam não podem perder atualização, duplicar saldo nem repetir numeração.
+// Estoque sob pedidos paralelos: sem perder atualização, duplicar saldo nem repetir numeração.
 const YEAR = new Date().getFullYear();
 
 test('baixas paralelas nunca passam do saldo e o saldo bate com os movimentos', async (t) => {

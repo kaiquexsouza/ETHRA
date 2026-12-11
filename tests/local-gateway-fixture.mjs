@@ -3,8 +3,7 @@ import { createDataStore } from '../server/local/data.mjs';
 import { loadGateways } from '../server/local/gateways.mjs';
 
 // Gateways reais sobre o armazenamento real (SQLite em memória), sem simular o SDK.
-// Serve para testar o que o banco de mentira dos outros testes não alcança:
-// pedidos paralelos, transação e numeração. Mesmo contrato para PostgreSQL depois.
+// Para testar pedidos paralelos, transação e numeração.
 export const ORG = 'org-1';
 export const UNIT = 'unit-1';
 export const ADMIN = {
@@ -17,10 +16,8 @@ export const ADMIN = {
 };
 const BEARER = 'test-bearer';
 
-// O SQLite local responde sem ceder o controle: entre duas esperas reais, um pedido roda
-// inteiro sem ser interrompido e esconde as corridas. Num banco de rede (PostgreSQL) cada
-// consulta cede o controle. Aqui cada operação de repositório cede uma vez, como se
-// houvesse ida e volta de rede, para que o teste reproduza o que o PostgreSQL fará.
+// O SQLite não cede o controle entre consultas e esconde as corridas. Aqui cada operação
+// cede uma vez, como a ida e volta de rede do PostgreSQL.
 const roundTrip = () => new Promise((resolve) => setImmediate(resolve));
 function withNetworkLatency(store) {
   return {

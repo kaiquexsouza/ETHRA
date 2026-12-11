@@ -225,9 +225,8 @@ Deno.serve(async (req) => {
     );
     execution = begun.existing;
     if (begun.done) return Response.json(execution.result || { ok: true, idempotent: true });
-    // Saldo, lote, movimento, assinatura e conclusão do comando gravam juntos ou não gravam,
-    // e dois comandos paralelos não leem o mesmo saldo. O diário do comando (beginCommand e
-    // failCommand) fica fora, para sobreviver ao desfazer.
+    // Saldo, lote, movimento, assinatura e conclusão gravam juntos ou não gravam.
+    // O diário do comando (beginCommand e failCommand) fica fora, para sobreviver ao desfazer.
     const atomic = <T>(work: () => Promise<T>): Promise<T> =>
       base44.asServiceRole.transaction(work);
 
@@ -295,7 +294,7 @@ Deno.serve(async (req) => {
       });
 
     // Stock entry shared by the manual receipt and the purchase receipt command.
-    // Each entry is atomic; the purchase receipt keeps its own resumable journal around them.
+    // Cada entrada é atômica; o recebimento de compra mantém o próprio diário de retomada.
     const postStockEntry = (input: any) =>
       atomic(async () => {
         const location = await getLocation(db, input.locationId);

@@ -87,12 +87,9 @@ export function createDataStore({
   );
   let closed = false;
 
-  // Exclusão mútua entre comandos. Os gateways leem, calculam e gravam em várias
-  // chamadas assíncronas; sem isso, dois pedidos paralelos se intercalam nos `await`
-  // e perdem atualização (saldo) ou repetem numeração. Uma operação avulsa espera a
-  // transação em curso; dentro de `transaction`, as operações passam direto (o
-  // contexto assíncrono marca quem está dentro) e a transação é reentrante.
-  // No PostgreSQL a mesma interface vira uma conexão do pool por transação.
+  // Exclusão mútua: operação avulsa espera a transação em curso; dentro dela passa direto
+  // (marcada pelo contexto assíncrono) e a transação é reentrante.
+  // No PostgreSQL vira uma conexão do pool por transação.
   const transactionScope = new AsyncLocalStorage();
   let lockTail = Promise.resolve();
   const withLock = (task) => {
@@ -120,9 +117,8 @@ export function createDataStore({
       }
     });
   }
-  // Número seguinte de uma sequência, sem repetir mesmo com pedidos paralelos.
-  // `initial` roda só no primeiro uso e devolve o último número já emitido por
-  // outro caminho (dados anteriores à sequência), para a numeração continuar dele.
+  // Próximo número da sequência, sem repetir em pedidos paralelos.
+  // `initial` roda só no primeiro uso e devolve o último número já emitido.
   async function nextSequence(key, { initial } = {}) {
     if (typeof key !== 'string' || !key || key.length > 200) throw fail('Sequência inválida.');
     return transaction(async () => {

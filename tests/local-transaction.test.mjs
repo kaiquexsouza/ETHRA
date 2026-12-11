@@ -5,10 +5,7 @@ import os from 'node:os';
 import path from 'node:path';
 import { createDataStore } from '../server/local/data.mjs';
 
-// Contrato de transação e de sequência do armazenamento. Vale para qualquer
-// implementação (SQLite hoje, PostgreSQL depois): comandos que gravam em várias
-// tabelas são atômicos, pedidos paralelos não perdem atualização e a numeração
-// não repete.
+// Contrato de transação e sequência do armazenamento (SQLite hoje, PostgreSQL depois).
 const balance = (quantity) => ({
   organization_id: 'org-a',
   unit_id: 'unit-a',
