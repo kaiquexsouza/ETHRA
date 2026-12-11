@@ -4,6 +4,9 @@
   "generator_version": 1,
   "source_schema_count": 121,
   "source_sha256": "e0cc2981f4244a83b08099cfd0ada0c4af46121dd69dd46fb2bc11ecaee3db6a",
+  "table_catalog_file": "server/schemas/tables.jsonc",
+  "table_catalog_sha256": "36a7dff81810d119a46b54b5c2406ac93cadad40af098178b90c93d859fdda90",
+  "table_catalog_count": 121,
   "sql_file": "0001_ethra_schema.sql",
   "target_schema": "ethra",
   "id_strategy": "preserve-source-id-as-text",
@@ -12,6 +15,7 @@
   "notes": [
     "RLS original is exported separately for manual policy translation.",
     "Cross-table foreign keys are intentionally not inferred from *_id field names.",
+    "Table names come from the committed catalog (<letter><3 digits>_<entity>); the generator never computes numbers.",
     "The generated DDL is a migration baseline, not a production cutover plan."
   ]
 }

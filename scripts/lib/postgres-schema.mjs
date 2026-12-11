@@ -55,8 +55,108 @@ const indexName = (table, column) => {
   return 'idx_' + hash;
 };
 
-export function renderPostgresTable(schema) {
-  const table = snakeCase(schema.name);
+export const TABLE_NAME_PATTERN = /^[ctlsre][0-9]{3}_[a-z0-9_]+$/;
+export const TABLE_NAME_MAX_LENGTH = 63;
+const TABLE_STATUSES = new Set(['active', 'retired']);
+// Letras cujo nome depois do código não precisa repetir o snake_case da entidade.
+const FREE_NAME_LETTERS = new Set(['r', 'e']);
+
+/**
+ * Valida o catálogo de nomes de tabela (server/schemas/tables.jsonc) contra as
+ * entidades ativas e devolve um Map entidade -> nome da tabela.
+ * Junta todos os problemas e lança um único erro com uma linha por problema.
+ */
+export function buildTableNameMap(catalog, entityNames = []) {
+  const errors = [];
+  const active = new Set(entityNames);
+  const tables = Array.isArray(catalog?.tables) ? catalog.tables : null;
+  if (catalog?.version !== 1) errors.push('catálogo: "version" deve ser 1');
+  if (!tables) errors.push('catálogo: "tables" deve ser uma lista');
+
+  const byEntity = new Map();
+  const names = new Set();
+  const numbers = new Map();
+
+  for (const [index, entry] of (tables || []).entries()) {
+    const where = 'entrada ' + (index + 1) + ' (' + (entry?.entity ?? entry?.table ?? '?') + ')';
+    const table = entry?.table;
+    if (typeof table !== 'string' || !TABLE_NAME_PATTERN.test(table)) {
+      errors.push(where + ': nome "' + table + '" não bate com ' + TABLE_NAME_PATTERN);
+      continue;
+    }
+    if (table.length > TABLE_NAME_MAX_LENGTH)
+      errors.push(
+        where + ': nome "' + table + '" passa de ' + TABLE_NAME_MAX_LENGTH + ' caracteres',
+      );
+    if (!TABLE_STATUSES.has(entry.status))
+      errors.push(where + ': status "' + entry.status + '" deve ser active ou retired');
+
+    const letter = table[0];
+    const number = Number(table.slice(1, 4));
+    const rest = table.slice(5);
+    if (names.has(table)) errors.push(where + ': nome "' + table + '" repetido');
+    names.add(table);
+    const used = numbers.get(letter) || new Set();
+    if (used.has(number))
+      errors.push(
+        where +
+          ': número ' +
+          letter +
+          String(number).padStart(3, '0') +
+          ' repetido na letra ' +
+          letter,
+      );
+    used.add(number);
+    numbers.set(letter, used);
+
+    const entity = entry.entity;
+    if (entity == null || entity === '') {
+      if (!FREE_NAME_LETTERS.has(letter))
+        errors.push(where + ': só tabelas r e e podem ficar sem entidade');
+    } else if (entry.status === 'active') {
+      if (!active.has(entity))
+        errors.push(where + ': entidade "' + entity + '" inexistente ou aposentada');
+      if (byEntity.has(entity))
+        errors.push(where + ': entidade "' + entity + '" tem mais de uma entrada ativa');
+      byEntity.set(entity, table);
+    } else if (active.has(entity)) {
+      errors.push(where + ': entrada retired aponta para entidade ativa "' + entity + '"');
+    }
+    if (entity && !FREE_NAME_LETTERS.has(letter) && rest !== snakeCase(entity))
+      errors.push(
+        where + ': nome depois do código é "' + rest + '", esperado "' + snakeCase(entity) + '"',
+      );
+  }
+
+  for (const entity of active)
+    if (!byEntity.has(entity))
+      errors.push('entidade ativa "' + entity + '" sem entrada no catálogo');
+
+  for (const [letter, used] of numbers) {
+    const max = Math.max(...used);
+    for (let n = 1; n <= max; n += 1)
+      if (!used.has(n))
+        errors.push(
+          'letra ' +
+            letter +
+            ': buraco no número ' +
+            String(n).padStart(3, '0') +
+            ' (use uma entrada retired)',
+        );
+  }
+
+  if (errors.length) throw new Error('Catálogo de tabelas inválido:\n- ' + errors.join('\n- '));
+  return byEntity;
+}
+
+const tableNameFor = (schema, tableNames) => {
+  const table = tableNames?.get(schema.name);
+  if (!table) throw new Error('Sem nome de tabela no catálogo para a entidade ' + schema.name);
+  return table;
+};
+
+export function renderPostgresTable(schema, tableNames) {
+  const table = tableNameFor(schema, tableNames);
   const required = new Set(schema.required || []);
   const properties = schema.properties || {};
   const columns = ['  "id" text PRIMARY KEY'];
@@ -107,7 +207,7 @@ export function renderPostgresTable(schema) {
   return statements.join('\n');
 }
 
-export function renderPostgresSchema(schemas = []) {
+export function renderPostgresSchema(schemas = [], tableNames = new Map()) {
   const sorted = [...schemas].sort((a, b) => a.name.localeCompare(b.name));
   return [
     '-- ETHRA Hospital OS — PostgreSQL portability baseline',
@@ -117,7 +217,7 @@ export function renderPostgresSchema(schemas = []) {
     '',
     'CREATE SCHEMA IF NOT EXISTS ethra;',
     '',
-    ...sorted.map(renderPostgresTable),
+    ...sorted.map((schema) => renderPostgresTable(schema, tableNames)),
     '',
   ].join('\n\n');
 }

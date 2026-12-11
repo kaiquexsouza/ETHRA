@@ -3,7 +3,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import ts from 'typescript';
-import { renderPostgresSchema } from './lib/postgres-schema.mjs';
+import { buildTableNameMap, renderPostgresSchema } from './lib/postgres-schema.mjs';
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const entityDir = path.join(root, 'base44/entities');
@@ -11,6 +11,12 @@ const outputDir = path.join(root, 'migration/postgres');
 const retired = new Set(
   JSON.parse(fs.readFileSync(path.join(root, 'scripts/retired-artifacts.json'), 'utf8')),
 );
+
+const catalogRelative = 'server/schemas/tables.jsonc';
+const catalogSource = fs.readFileSync(path.join(root, catalogRelative), 'utf8');
+const parsedCatalog = ts.parseConfigFileTextToJson(catalogRelative, catalogSource);
+if (parsedCatalog.error) throw new Error('JSONC inválido: ' + catalogRelative);
+const catalog = parsedCatalog.config;
 
 const rows = [];
 
@@ -33,7 +39,21 @@ for (const name of fs
   });
 }
 
-const sql = renderPostgresSchema(rows.map((row) => row.schema));
+let tableNames;
+try {
+  tableNames = buildTableNameMap(
+    catalog,
+    rows.map((row) => row.schema.name),
+  );
+} catch (error) {
+  console.error('FAIL ' + error.message);
+  process.exit(1);
+}
+
+const sql = renderPostgresSchema(
+  rows.map((row) => row.schema),
+  tableNames,
+);
 const sourceHash = crypto
   .createHash('sha256')
   .update(
@@ -53,6 +73,9 @@ const manifest = {
   generator_version: 1,
   source_schema_count: rows.length,
   source_sha256: sourceHash,
+  table_catalog_file: catalogRelative,
+  table_catalog_sha256: crypto.createHash('sha256').update(catalogSource).digest('hex'),
+  table_catalog_count: catalog.tables.length,
   sql_file: '0001_ethra_schema.sql',
   target_schema: 'ethra',
   id_strategy: 'preserve-source-id-as-text',
@@ -61,6 +84,7 @@ const manifest = {
   notes: [
     'RLS original is exported separately for manual policy translation.',
     'Cross-table foreign keys are intentionally not inferred from *_id field names.',
+    'Table names come from the committed catalog (<letter><3 digits>_<entity>); the generator never computes numbers.',
     'The generated DDL is a migration baseline, not a production cutover plan.',
   ],
 };

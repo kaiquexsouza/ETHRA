@@ -88,7 +88,7 @@ O comando:
 npm run generate:postgres-model
 ```
 
-lê os schemas ativos do ETHRA e gera:
+lê os schemas ativos do ETHRA e o catálogo de nomes de tabela (`server/schemas/tables.jsonc`, regras em `docs/DESENHO_MODELO_POSTGRES.md`, seção "Nomes das tabelas") e gera:
 
 - `migration/postgres/0001_ethra_schema.sql`
 - `migration/postgres/schema-manifest.json`
@@ -200,7 +200,7 @@ A exportação de dados será outra etapa, com:
 npm run check:postgres-model
 ```
 
-falha quando os JSONC mudam e os artefatos PostgreSQL não foram regenerados.
+falha quando os JSONC (schemas ou catálogo de nomes de tabela) mudam e os artefatos PostgreSQL não foram regenerados.
 
 Isso impede que o modelo self-hosted fique silenciosamente desatualizado.
 

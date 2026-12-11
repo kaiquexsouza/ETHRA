@@ -16,6 +16,7 @@
 ```
 server/schemas/
   entities/*.jsonc     os 121 schemas, com a RLS dentro, como hoje
+  tables.jsonc         catálogo dos nomes das tabelas (ver "Nomes das tabelas")
   domains.jsonc        listas: nome, códigos, rótulo, ordem, ativo, editável
   relations.jsonc      alvo de cada *_id, ON DELETE, exceções com motivo
   constraints.jsonc    unicidade, precisão, índices, listas em tabela
@@ -29,7 +30,7 @@ server/schemas/
 ## 2. Enums como tabelas de domínio
 
 ```sql
-CREATE TABLE ethra.dom_situacao_cadastro (
+CREATE TABLE ethra.e001_registration_status (
   codigo text PRIMARY KEY,
   rotulo text NOT NULL,
   ordem  integer NOT NULL,
@@ -39,7 +40,7 @@ CREATE TABLE ethra.dom_situacao_cadastro (
 
 - Hoje são 237 campos e **182 listas distintas**. Com as uniões que você aprovou na limpeza, ficam perto de 165 (estimativa).
 - O campo vira chave estrangeira. Quando usa só parte de uma lista unida, mantém também um `CHECK` com a parte permitida.
-- Prefixo `dom_`, para não confundir com as entidades no renome.
+- Letra `e` no nome da tabela (`e001_...`, ver "Nomes das tabelas"), para não confundir com as entidades.
 - **Bloqueio das não editáveis:** gatilho que recusa incluir, apagar, desativar ou trocar o código. Só migração altera.
 - **Classificação:** 138 listas são comparadas pelo código ou são de situação e etapa. As outras 44 não aparecem em comparação, mas a busca só vê texto literal. Por isso o padrão é **bloqueada**.
 - **Candidatas a editável:** forma de pagamento da baixa, categoria de documento institucional, tipo de instrumento de parceria, tipo e modalidade de emenda, nível hierárquico do cargo, tipo de documento de fornecedor, tipo de fonte de recurso, tipo de demanda, tipo de caso LGPD, tipo de conta financeira.
@@ -146,6 +147,22 @@ O código arredonda dinheiro em 2 casas e quantidade em 6. O custo médio hoje n
 - `CHECK (col <> '')` nos textos obrigatórios, como a validação local já exige.
 - `organization_id` continua opcional em `AccessProfile`, `ProcessDeletionLog`, `User`, `UserAssignmentChange` e `UserSession`.
 - Não acrescento obrigatório que o código não preencha hoje.
+
+## Nomes das tabelas
+
+Só o nome da tabela no SQL muda. O nome da entidade no código, os nomes de coluna e o SQLite local ficam como estão. O esquema do banco continua `ethra`.
+
+- **Formato:** `<letra><3 dígitos>_<nome da entidade em snake_case, em inglês>`, tudo minúsculo, por exemplo `c005_supplier`. Expressão `^[ctlsre][0-9]{3}_[a-z0-9_]+$`, no máximo 63 caracteres.
+- **Letras:**
+  - `c` cadastro: algo que existe e é mantido ao longo do tempo.
+  - `t` transação: algo que acontece e segue fluxo de situação, com valor.
+  - `l` log e histórico: só se acrescenta.
+  - `s` sistema: acesso, sessão e configuração técnica.
+  - `r` relacionamento: só liga tabelas. O nome descreve a relação e **nunca** leva os códigos das tabelas ligadas (`r002_process_participant_user`, nunca `r002_t001_s001`).
+  - `e` lista fechada de códigos (tabela de domínio do item 2).
+- **Número:** sequência por letra, a partir de 001, sem buracos. É permanente e nunca é reaproveitado. A tabela aposentada mantém o número reservado, com status `retired`. A tabela nova recebe o próximo número da letra.
+- **Fonte:** `server/schemas/tables.jsonc` (`{ "entity", "table", "status" }`, com os números escritos no arquivo). O gerador não calcula números: lê o catálogo e **falha** se uma entidade ativa não tem entrada, se uma entrada aponta para entidade inexistente ou aposentada, se há número ou nome repetido na letra, se o nome não bate com a expressão ou passa de 63 caracteres, se o nome depois do código difere do snake_case da entidade (menos em `r` e `e`) ou se a sequência de uma letra tem buraco sem entrada `retired`.
+- **Hoje:** 121 tabelas, uma por entidade (44 `c`, 50 `t`, 17 `l`, 9 `s`, 1 `r`). As tabelas `r` novas (listas em jsonb do item 4) e as `e` (item 2) entram no catálogo quando forem criadas, com o próximo número da letra e sem entidade.
 
 ## Dúvidas
 
