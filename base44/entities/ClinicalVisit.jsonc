@@ -18,7 +18,14 @@
       "type": "string"
     },
     "status": {
-      "type": "string"
+      "type": "string",
+      "enum": [
+        "open",
+        "in_progress",
+        "completed",
+        "closed",
+        "cancelled"
+      ]
     },
     "started_at": {
       "type": "string",

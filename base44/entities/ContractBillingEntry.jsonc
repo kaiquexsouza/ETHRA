@@ -33,7 +33,16 @@
       "type": "string"
     },
     "rate_kind": {
-      "type": "string"
+      "type": "string",
+      "enum": [
+        "procedure",
+        "exam",
+        "consultation",
+        "visit",
+        "shift",
+        "monthly",
+        "other"
+      ]
     },
     "quantity": {
       "type": "number"

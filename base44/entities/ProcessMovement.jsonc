@@ -29,10 +29,60 @@
       ]
     },
     "from_stage": {
-      "type": "string"
+      "type": "string",
+      "enum": [
+        "",
+        "coordinator_approval",
+        "department_analysis",
+        "pricing",
+        "quotations",
+        "supplier_documents",
+        "purchase_completed",
+        "finance_processing",
+        "awaiting_delivery",
+        "receiving",
+        "awaiting_attestation",
+        "finance_payment",
+        "paid",
+        "market_research",
+        "contract_documents",
+        "draft",
+        "legal_review",
+        "legal_adjustment",
+        "formalization",
+        "signatures",
+        "contract_monitoring",
+        "renewal",
+        "closed"
+      ]
     },
     "to_stage": {
-      "type": "string"
+      "type": "string",
+      "enum": [
+        "",
+        "coordinator_approval",
+        "department_analysis",
+        "pricing",
+        "quotations",
+        "supplier_documents",
+        "purchase_completed",
+        "finance_processing",
+        "awaiting_delivery",
+        "receiving",
+        "awaiting_attestation",
+        "finance_payment",
+        "paid",
+        "market_research",
+        "contract_documents",
+        "draft",
+        "legal_review",
+        "legal_adjustment",
+        "formalization",
+        "signatures",
+        "contract_monitoring",
+        "renewal",
+        "closed"
+      ]
     },
     "from_department_id": {
       "type": "string"

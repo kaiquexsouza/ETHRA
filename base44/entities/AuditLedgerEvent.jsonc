@@ -52,6 +52,10 @@
     },
     "void_reason": {
       "type": "string",
+      "enum": [
+        "sequence_collision",
+        "slow_append"
+      ],
       "description": "Why a pending event was discarded: sequence_collision or slow_append."
     },
     "appended_at": {

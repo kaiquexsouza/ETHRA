@@ -12,7 +12,13 @@
       "type": "string"
     },
     "category": {
-      "type": "string"
+      "type": "string",
+      "enum": [
+        "contract_flow",
+        "contract_requirement",
+        "request_attachment",
+        "purchase_supplier_document"
+      ]
     },
     "document_type": {
       "type": "string"
