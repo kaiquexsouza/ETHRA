@@ -44,6 +44,9 @@ export function createLocalGatewayClient() {
     integrations,
     asServiceRole: {
       entities: context.store.entitiesFor(context.user, { serviceRole: true }),
+      // Só código de servidor atômico: transação reentrante e numeração sem repetição.
+      transaction: (work) => context.store.transaction(work),
+      nextSequence: (key, options) => context.store.nextSequence(key, options),
       functions,
       integrations,
     },

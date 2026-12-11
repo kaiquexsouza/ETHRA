@@ -1,5 +1,6 @@
 import { DatabaseSync } from 'node:sqlite';
 import { randomUUID } from 'node:crypto';
+import { AsyncLocalStorage } from 'node:async_hooks';
 import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
@@ -64,7 +65,11 @@ export function createDataStore({
   CREATE INDEX IF NOT EXISTS ethra_documents_user ON ethra_documents(entity, json_extract(document, '$.user_id'));
   CREATE INDEX IF NOT EXISTS ethra_documents_created ON ethra_documents(entity, json_extract(document, '$.created_date'));
   CREATE INDEX IF NOT EXISTS ethra_documents_process ON ethra_documents(entity, json_extract(document, '$.process_id'));
-  CREATE INDEX IF NOT EXISTS ethra_documents_unit_last_movement ON ethra_documents(entity, json_extract(document, '$.unit_id'), json_extract(document, '$.last_movement_at'));`);
+  CREATE INDEX IF NOT EXISTS ethra_documents_unit_last_movement ON ethra_documents(entity, json_extract(document, '$.unit_id'), json_extract(document, '$.last_movement_at'));
+  CREATE TABLE IF NOT EXISTS ethra_sequences (
+    key TEXT NOT NULL PRIMARY KEY,
+    value INTEGER NOT NULL CHECK(value >= 0)
+  );`);
   database.function('ethra_regexp', { deterministic: true }, (pattern, value) =>
     typeof value === 'string' && safeRegex(pattern).test(value.slice(0, 100000)) ? 1 : 0,
   );
@@ -76,7 +81,58 @@ export function createDataStore({
     'UPDATE ethra_documents SET document = ? WHERE entity = ? AND id = ?',
   );
   const remove = database.prepare('DELETE FROM ethra_documents WHERE entity = ? AND id = ?');
+  const sequenceGet = database.prepare('SELECT value FROM ethra_sequences WHERE key = ?');
+  const sequenceSet = database.prepare(
+    'INSERT INTO ethra_sequences(key, value) VALUES (?, ?) ON CONFLICT(key) DO UPDATE SET value = excluded.value',
+  );
   let closed = false;
+
+  // Exclusão mútua entre comandos. Os gateways leem, calculam e gravam em várias
+  // chamadas assíncronas; sem isso, dois pedidos paralelos se intercalam nos `await`
+  // e perdem atualização (saldo) ou repetem numeração. Uma operação avulsa espera a
+  // transação em curso; dentro de `transaction`, as operações passam direto (o
+  // contexto assíncrono marca quem está dentro) e a transação é reentrante.
+  // No PostgreSQL a mesma interface vira uma conexão do pool por transação.
+  const transactionScope = new AsyncLocalStorage();
+  let lockTail = Promise.resolve();
+  const withLock = (task) => {
+    const result = lockTail.then(task);
+    lockTail = result.catch(() => undefined);
+    return result;
+  };
+  const guarded =
+    (task) =>
+    async (...args) =>
+      transactionScope.getStore() ? task(...args) : withLock(() => task(...args));
+  async function transaction(work) {
+    if (typeof work !== 'function') throw fail('Transação exige uma função.');
+    if (transactionScope.getStore()) return work();
+    return withLock(async () => {
+      if (closed) throw fail('Banco local fechado.', 503);
+      database.exec('BEGIN IMMEDIATE');
+      try {
+        const result = await transactionScope.run({ id: randomUUID() }, work);
+        database.exec('COMMIT');
+        return result;
+      } catch (error) {
+        database.exec('ROLLBACK');
+        throw error;
+      }
+    });
+  }
+  // Número seguinte de uma sequência, sem repetir mesmo com pedidos paralelos.
+  // `initial` roda só no primeiro uso e devolve o último número já emitido por
+  // outro caminho (dados anteriores à sequência), para a numeração continuar dele.
+  async function nextSequence(key, { initial } = {}) {
+    if (typeof key !== 'string' || !key || key.length > 200) throw fail('Sequência inválida.');
+    return transaction(async () => {
+      const row = sequenceGet.get(key);
+      const last = row ? row.value : Math.max(0, Number((await initial?.()) || 0));
+      const value = last + 1;
+      sequenceSet.run(key, value);
+      return value;
+    });
+  }
   const readRaw = (entity, id) => {
     const row = rawGet.get(entity, id);
     return row ? JSON.parse(row.document) : null;
@@ -256,15 +312,16 @@ export function createDataStore({
         return structuredClone(row);
       }
       repositories[entityName] = Object.freeze({
-        list: async (sort, limit, skip, fields) => find({}, sort, limit, skip, fields),
-        filter: async (query, sort, limit, skip, fields) =>
+        list: guarded((sort, limit, skip, fields) => find({}, sort, limit, skip, fields)),
+        filter: guarded((query, sort, limit, skip, fields) =>
           find(query || {}, sort, limit, skip, fields),
-        get: async (id) => {
+        ),
+        get: guarded((id) => {
           if (typeof id !== 'string' || !id) throw fail('ID inválido.');
           return find({ id }, 'id', 1)[0] || null;
-        },
-        create: async (payload) => create(payload),
-        update: async (id, patch) => {
+        }),
+        create: guarded((payload) => create(payload)),
+        update: guarded((id, patch) => {
           if (typeof id !== 'string' || !id) throw fail('ID inválido.');
           const cleaned = cleanPayload(patch);
           access('update', cleaned);
@@ -278,8 +335,8 @@ export function createDataStore({
           assertRow('update', row, cleaned);
           update.run(encoded, entityName, id);
           return structuredClone(row);
-        },
-        delete: async (id) => {
+        }),
+        delete: guarded((id) => {
           if (typeof id !== 'string' || !id) throw fail('ID inválido.');
           access('delete');
           const previous = readRaw(entityName, id);
@@ -287,26 +344,31 @@ export function createDataStore({
           assertRow('delete', previous);
           remove.run(entityName, id);
           return { id, deleted: true };
-        },
-        bulkCreate: async (rows) => {
+        }),
+        bulkCreate: guarded((rows) => {
           if (!Array.isArray(rows) || !rows.length || rows.length > LOCAL_DATA_LIMITS.bulkSize)
             throw fail('Lote de criação fora do limite.');
-          database.exec('BEGIN IMMEDIATE');
+          // Dentro de uma transação o lote vira ponto de salvamento; fora, é a própria transação.
+          const nested = Boolean(transactionScope.getStore());
+          const savepoint = 'bulk_' + randomUUID().replaceAll('-', '');
+          database.exec(nested ? `SAVEPOINT ${savepoint}` : 'BEGIN IMMEDIATE');
           try {
             const created = rows.map(create);
-            database.exec('COMMIT');
+            database.exec(nested ? `RELEASE ${savepoint}` : 'COMMIT');
             return created;
           } catch (error) {
-            database.exec('ROLLBACK');
+            database.exec(nested ? `ROLLBACK TO ${savepoint}; RELEASE ${savepoint}` : 'ROLLBACK');
             throw error;
           }
-        },
+        }),
       });
     }
     return Object.freeze(repositories);
   }
   return Object.freeze({
     entitiesFor,
+    transaction,
+    nextSequence,
     schemaNames: Object.freeze([...schemas.keys()]),
     getSchema: (name) => (schemas.has(name) ? structuredClone(schemas.get(name)) : null),
     close: () => {

@@ -225,155 +225,163 @@ Deno.serve(async (req) => {
     );
     execution = begun.existing;
     if (begun.done) return Response.json(execution.result || { ok: true, idempotent: true });
+    // Saldo, lote, movimento, assinatura e conclusão do comando gravam juntos ou não gravam,
+    // e dois comandos paralelos não leem o mesmo saldo. O diário do comando (beginCommand e
+    // failCommand) fica fora, para sobreviver ao desfazer.
+    const atomic = <T>(work: () => Promise<T>): Promise<T> =>
+      base44.asServiceRole.transaction(work);
 
-    if (action === 'purchase_receipt_review') {
-      const receipt = (await db.InventoryPurchaseReceipt.filter({ id: body.receiptId }))[0];
-      if (!receipt || receipt.organization_id !== orgId || receipt.unit_id !== body.unitId)
-        throw businessError('Recebimento fiscal não localizado nesta unidade.', 404);
-      if (receipt.status !== 'posted') throw businessError('O recebimento não está ativo.', 409);
-      if (receipt.match_status !== 'divergent')
+    if (action === 'purchase_receipt_review')
+      return await atomic(async () => {
+        const receipt = (await db.InventoryPurchaseReceipt.filter({ id: body.receiptId }))[0];
+        if (!receipt || receipt.organization_id !== orgId || receipt.unit_id !== body.unitId)
+          throw businessError('Recebimento fiscal não localizado nesta unidade.', 404);
+        if (receipt.status !== 'posted') throw businessError('O recebimento não está ativo.', 409);
+        if (receipt.match_status !== 'divergent')
+          return Response.json(
+            await finishCommand(db, execution, {
+              ok: true,
+              receipt,
+              idempotent: true,
+            }),
+          );
+        if (String(body.decision || 'accepted') !== 'accepted')
+          throw businessError(
+            'A única decisão disponível nesta etapa é aceitar a divergência com justificativa.',
+            400,
+          );
+        const notes = String(body.notes || '').trim();
+        if (notes.length < 10)
+          throw businessError(
+            'Informe uma justificativa objetiva para a liberação da divergência fiscal.',
+            400,
+          );
+
+        const patch = {
+          review_status: 'accepted',
+          reviewed_by_id: user.id,
+          reviewed_by_name: user.full_name || user.email,
+          reviewed_at: nowIso(),
+          review_notes: notes,
+        };
+        await db.InventoryPurchaseReceipt.update(receipt.id, patch);
+        const reviewed = { ...receipt, ...patch };
+        const signature = await appendAudit(
+          db,
+          user,
+          orgId,
+          body.unitId,
+          'inventory_purchase_receipt',
+          receipt.id,
+          'purchase_receipt_divergence_accepted',
+          'Divergência fiscal de compra liberada com justificativa',
+          {
+            purchase_process_id: receipt.purchase_process_id || '',
+            receipt_number: receipt.receipt_number,
+            invoice_number: receipt.invoice_number || '',
+            match_status: receipt.match_status,
+            divergence_types: receipt.divergence_types || [],
+            review_notes: notes,
+          },
+          commandId,
+        );
         return Response.json(
           await finishCommand(db, execution, {
             ok: true,
-            receipt,
-            idempotent: true,
+            receipt: reviewed,
+            signature,
           }),
         );
-      if (String(body.decision || 'accepted') !== 'accepted')
-        throw businessError(
-          'A única decisão disponível nesta etapa é aceitar a divergência com justificativa.',
-          400,
-        );
-      const notes = String(body.notes || '').trim();
-      if (notes.length < 10)
-        throw businessError(
-          'Informe uma justificativa objetiva para a liberação da divergência fiscal.',
-          400,
-        );
-
-      const patch = {
-        review_status: 'accepted',
-        reviewed_by_id: user.id,
-        reviewed_by_name: user.full_name || user.email,
-        reviewed_at: nowIso(),
-        review_notes: notes,
-      };
-      await db.InventoryPurchaseReceipt.update(receipt.id, patch);
-      const reviewed = { ...receipt, ...patch };
-      const signature = await appendAudit(
-        db,
-        user,
-        orgId,
-        body.unitId,
-        'inventory_purchase_receipt',
-        receipt.id,
-        'purchase_receipt_divergence_accepted',
-        'Divergência fiscal de compra liberada com justificativa',
-        {
-          purchase_process_id: receipt.purchase_process_id || '',
-          receipt_number: receipt.receipt_number,
-          invoice_number: receipt.invoice_number || '',
-          match_status: receipt.match_status,
-          divergence_types: receipt.divergence_types || [],
-          review_notes: notes,
-        },
-        commandId,
-      );
-      return Response.json(
-        await finishCommand(db, execution, {
-          ok: true,
-          receipt: reviewed,
-          signature,
-        }),
-      );
-    }
+      });
 
     // Stock entry shared by the manual receipt and the purchase receipt command.
-    const postStockEntry = async (input: any) => {
-      const location = await getLocation(db, input.locationId);
-      const product = await getProduct(db, input.productId);
-      const qty = Number(input.quantity || 0);
-      if (!location || !product) throw new Error('Estoque ou produto não localizado.');
-      if (location.organization_id !== orgId || product.organization_id !== orgId)
-        throw new Error('Estoque/produto fora da organização.');
-      if (qty <= 0) throw new Error('A quantidade de entrada deve ser maior que zero.');
-      if (product.lot_control && !String(input.lotNumber || '').trim())
-        throw new Error('Este produto exige número de lote.');
-      if (product.expiration_control && !input.expirationDate)
-        throw new Error('Este produto exige data de validade.');
-      await changeBalance(db, {
-        orgId,
-        unitId: body.unitId,
-        locationId: location.id,
-        productId: product.id,
-        delta: qty,
-        unitCost: Number(input.unitCost || 0),
-        inbound: true,
-      });
-      let batch = null;
-      if (input.lotNumber || product.lot_control || product.expiration_control)
-        batch = await adjustBatch(db, {
+    // Each entry is atomic; the purchase receipt keeps its own resumable journal around them.
+    const postStockEntry = (input: any) =>
+      atomic(async () => {
+        const location = await getLocation(db, input.locationId);
+        const product = await getProduct(db, input.productId);
+        const qty = Number(input.quantity || 0);
+        if (!location || !product) throw new Error('Estoque ou produto não localizado.');
+        if (location.organization_id !== orgId || product.organization_id !== orgId)
+          throw new Error('Estoque/produto fora da organização.');
+        if (qty <= 0) throw new Error('A quantidade de entrada deve ser maior que zero.');
+        if (product.lot_control && !String(input.lotNumber || '').trim())
+          throw new Error('Este produto exige número de lote.');
+        if (product.expiration_control && !input.expirationDate)
+          throw new Error('Este produto exige data de validade.');
+        await changeBalance(db, {
           orgId,
           unitId: body.unitId,
           locationId: location.id,
           productId: product.id,
-          lotNumber: String(input.lotNumber || '').trim(),
-          expirationDate: input.expirationDate || '',
           delta: qty,
           unitCost: Number(input.unitCost || 0),
-          supplierId: input.supplierId || '',
-          purchaseProcessId: input.purchaseProcessId || '',
+          inbound: true,
         });
-      const movement = await db.InventoryMovement.create({
-        organization_id: orgId,
-        unit_id: body.unitId,
-        movement_group_id: makeId('ENT'),
-        movement_type: 'receipt',
-        source_location_id: '',
-        destination_location_id: location.id,
-        product_id: product.id,
-        batch_id: batch?.id || '',
-        lot_number: String(input.lotNumber || '').trim(),
-        expiration_date: input.expirationDate || undefined,
-        quantity: qty,
-        unit_cost: Number(input.unitCost || 0),
-        total_value: qty * Number(input.unitCost || 0),
-        supplier_id: input.supplierId || '',
-        purchase_process_id: input.purchaseProcessId || '',
-        invoice_number: String(input.invoiceNumber || '').trim(),
-        document_reference: String(input.documentReference || '').trim(),
-        occurred_at: nowIso(),
-        performed_by_id: user.id,
-        performed_by_name: user.full_name || user.email,
-        notes: String(input.notes || '').trim(),
-        status: 'posted',
-      });
-      const sig = await appendAudit(
-        db,
-        user,
-        orgId,
-        body.unitId,
-        'inventory_movement',
-        movement.id,
-        'inventory_receipt',
-        'Entrada de estoque',
-        {
-          movement_id: movement.id,
-          location_id: location.id,
+        let batch = null;
+        if (input.lotNumber || product.lot_control || product.expiration_control)
+          batch = await adjustBatch(db, {
+            orgId,
+            unitId: body.unitId,
+            locationId: location.id,
+            productId: product.id,
+            lotNumber: String(input.lotNumber || '').trim(),
+            expirationDate: input.expirationDate || '',
+            delta: qty,
+            unitCost: Number(input.unitCost || 0),
+            supplierId: input.supplierId || '',
+            purchaseProcessId: input.purchaseProcessId || '',
+          });
+        const movement = await db.InventoryMovement.create({
+          organization_id: orgId,
+          unit_id: body.unitId,
+          movement_group_id: makeId('ENT'),
+          movement_type: 'receipt',
+          source_location_id: '',
+          destination_location_id: location.id,
           product_id: product.id,
+          batch_id: batch?.id || '',
+          lot_number: String(input.lotNumber || '').trim(),
+          expiration_date: input.expirationDate || undefined,
           quantity: qty,
           unit_cost: Number(input.unitCost || 0),
-          lot_number: input.lotNumber || '',
-          expiration_date: input.expirationDate || '',
+          total_value: qty * Number(input.unitCost || 0),
           supplier_id: input.supplierId || '',
           purchase_process_id: input.purchaseProcessId || '',
-          invoice_number: input.invoiceNumber || '',
-        },
-        input.commandId || commandId,
-      );
-      await db.InventoryMovement.update(movement.id, { signature_id: sig.id });
-      return { ...movement, signature_id: sig.id };
-    };
+          invoice_number: String(input.invoiceNumber || '').trim(),
+          document_reference: String(input.documentReference || '').trim(),
+          occurred_at: nowIso(),
+          performed_by_id: user.id,
+          performed_by_name: user.full_name || user.email,
+          notes: String(input.notes || '').trim(),
+          status: 'posted',
+        });
+        const sig = await appendAudit(
+          db,
+          user,
+          orgId,
+          body.unitId,
+          'inventory_movement',
+          movement.id,
+          'inventory_receipt',
+          'Entrada de estoque',
+          {
+            movement_id: movement.id,
+            location_id: location.id,
+            product_id: product.id,
+            quantity: qty,
+            unit_cost: Number(input.unitCost || 0),
+            lot_number: input.lotNumber || '',
+            expiration_date: input.expirationDate || '',
+            supplier_id: input.supplierId || '',
+            purchase_process_id: input.purchaseProcessId || '',
+            invoice_number: input.invoiceNumber || '',
+          },
+          input.commandId || commandId,
+        );
+        await db.InventoryMovement.update(movement.id, { signature_id: sig.id });
+        return { ...movement, signature_id: sig.id };
+      });
 
     if (action === 'purchase_receipt_post') {
       const result = await postPurchaseReceipt({
@@ -395,315 +403,323 @@ Deno.serve(async (req) => {
       return Response.json(await finishCommand(db, execution, result));
     }
 
-    if (action === 'receipt') {
-      const movement = await postStockEntry(body);
-      return Response.json(await finishCommand(db, execution, { ok: true, movement }));
-    }
-
-    if (action === 'issue') {
-      const location = await getLocation(db, body.locationId);
-      const product = await getProduct(db, body.productId);
-      const qty = Number(body.quantity || 0);
-      if (!location || !product) throw new Error('Estoque ou produto não localizado.');
-      if (qty <= 0) throw new Error('A quantidade deve ser maior que zero.');
-      const balance = await getBalance(db, location.id, product.id);
-      if (!location.allow_negative && Number(balance?.quantity || 0) < qty)
-        throw new Error('Saldo insuficiente.');
-      let batch = null;
-      if (product.lot_control || product.expiration_control) {
-        if (!body.batchId) throw new Error('Selecione o lote para a baixa.');
-        batch = (await db.InventoryBatch.filter({ id: body.batchId }))[0];
-        if (!batch || batch.location_id !== location.id || Number(batch.quantity || 0) < qty)
-          throw new Error('Saldo insuficiente no lote selecionado.');
-      }
-      const cost = Number(batch?.unit_cost || balance?.average_cost || 0);
-      await changeBalance(db, {
-        orgId,
-        unitId: body.unitId,
-        locationId: location.id,
-        productId: product.id,
-        delta: -qty,
-        unitCost: cost,
+    if (action === 'receipt')
+      return await atomic(async () => {
+        const movement = await postStockEntry(body);
+        return Response.json(await finishCommand(db, execution, { ok: true, movement }));
       });
-      if (batch)
-        await adjustBatch(db, {
+
+    if (action === 'issue')
+      return await atomic(async () => {
+        const location = await getLocation(db, body.locationId);
+        const product = await getProduct(db, body.productId);
+        const qty = Number(body.quantity || 0);
+        if (!location || !product) throw new Error('Estoque ou produto não localizado.');
+        if (qty <= 0) throw new Error('A quantidade deve ser maior que zero.');
+        const balance = await getBalance(db, location.id, product.id);
+        if (!location.allow_negative && Number(balance?.quantity || 0) < qty)
+          throw new Error('Saldo insuficiente.');
+        let batch = null;
+        if (product.lot_control || product.expiration_control) {
+          if (!body.batchId) throw new Error('Selecione o lote para a baixa.');
+          batch = (await db.InventoryBatch.filter({ id: body.batchId }))[0];
+          if (!batch || batch.location_id !== location.id || Number(batch.quantity || 0) < qty)
+            throw new Error('Saldo insuficiente no lote selecionado.');
+        }
+        const cost = Number(batch?.unit_cost || balance?.average_cost || 0);
+        await changeBalance(db, {
           orgId,
           unitId: body.unitId,
           locationId: location.id,
           productId: product.id,
-          batchId: batch.id,
           delta: -qty,
           unitCost: cost,
         });
-      const movement = await db.InventoryMovement.create({
-        organization_id: orgId,
-        unit_id: body.unitId,
-        movement_group_id: makeId('BAI'),
-        movement_type: 'issue',
-        source_location_id: location.id,
-        destination_location_id: '',
-        product_id: product.id,
-        batch_id: batch?.id || '',
-        lot_number: batch?.lot_number || '',
-        expiration_date: batch?.expiration_date || undefined,
-        quantity: qty,
-        unit_cost: cost,
-        total_value: qty * cost,
-        occurred_at: nowIso(),
-        performed_by_id: user.id,
-        performed_by_name: user.full_name || user.email,
-        notes: String(body.notes || '').trim(),
-        status: 'posted',
-      });
-      const sig = await appendAudit(
-        db,
-        user,
-        orgId,
-        body.unitId,
-        'inventory_movement',
-        movement.id,
-        'inventory_issue',
-        'Baixa de estoque',
-        {
-          movement_id: movement.id,
-          location_id: location.id,
+        if (batch)
+          await adjustBatch(db, {
+            orgId,
+            unitId: body.unitId,
+            locationId: location.id,
+            productId: product.id,
+            batchId: batch.id,
+            delta: -qty,
+            unitCost: cost,
+          });
+        const movement = await db.InventoryMovement.create({
+          organization_id: orgId,
+          unit_id: body.unitId,
+          movement_group_id: makeId('BAI'),
+          movement_type: 'issue',
+          source_location_id: location.id,
+          destination_location_id: '',
           product_id: product.id,
-          quantity: qty,
+          batch_id: batch?.id || '',
           lot_number: batch?.lot_number || '',
-        },
-        commandId,
-      );
-      await db.InventoryMovement.update(movement.id, { signature_id: sig.id });
-      return Response.json(
-        await finishCommand(db, execution, {
-          ok: true,
-          movement: { ...movement, signature_id: sig.id },
-        }),
-      );
-    }
-
-    if (action === 'adjustment') {
-      const location = await getLocation(db, body.locationId);
-      const product = await getProduct(db, body.productId);
-      const delta = Number(body.difference || 0);
-      if (!location || !product) throw new Error('Estoque ou produto não localizado.');
-      if (!delta)
-        return Response.json(await finishCommand(db, execution, { ok: true, movement: null }));
-      const balance = await getBalance(db, location.id, product.id);
-      if (!location.allow_negative && delta < 0 && Number(balance?.quantity || 0) < Math.abs(delta))
-        throw new Error('O ajuste deixaria o saldo negativo.');
-      await changeBalance(db, {
-        orgId,
-        unitId: body.unitId,
-        locationId: location.id,
-        productId: product.id,
-        delta,
-        unitCost: Number(balance?.average_cost || 0),
-        inbound: delta > 0,
-      });
-      const movement = await db.InventoryMovement.create({
-        organization_id: orgId,
-        unit_id: body.unitId,
-        movement_group_id: makeId('AJU'),
-        movement_type: delta > 0 ? 'adjustment_plus' : 'adjustment_minus',
-        source_location_id: delta < 0 ? location.id : '',
-        destination_location_id: delta > 0 ? location.id : '',
-        product_id: product.id,
-        quantity: Math.abs(delta),
-        unit_cost: Number(balance?.average_cost || 0),
-        total_value: Math.abs(delta) * Number(balance?.average_cost || 0),
-        occurred_at: nowIso(),
-        performed_by_id: user.id,
-        performed_by_name: user.full_name || user.email,
-        notes: `${body.reason ? `${body.reason}. ` : ''}${body.notes || ''}`.trim(),
-        status: 'posted',
-      });
-      const sig = await appendAudit(
-        db,
-        user,
-        orgId,
-        body.unitId,
-        'inventory_movement',
-        movement.id,
-        'inventory_adjustment',
-        'Ajuste de estoque',
-        {
-          movement_id: movement.id,
-          location_id: location.id,
-          product_id: product.id,
-          difference: delta,
-          reason: body.reason || '',
-        },
-        commandId,
-      );
-      await db.InventoryMovement.update(movement.id, { signature_id: sig.id });
-      return Response.json(
-        await finishCommand(db, execution, {
-          ok: true,
-          movement: { ...movement, signature_id: sig.id },
-        }),
-      );
-    }
-
-    if (action === 'transfer') {
-      const source = await getLocation(db, body.sourceLocationId);
-      const dest = await getLocation(db, body.destinationLocationId);
-      const product = await getProduct(db, body.productId);
-      const qty = Number(body.quantity || 0);
-      if (!source || !dest || !product) throw new Error('Estoque ou produto não localizado.');
-      if (source.id === dest.id)
-        throw new Error('Informe estoques de origem e destino diferentes.');
-      if (qty <= 0) throw new Error('A quantidade deve ser maior que zero.');
-      if (body.requestId) {
-        const already = await db.InventoryMovement.filter({
-          request_id: body.requestId,
-          product_id: product.id,
-          movement_type: 'transfer_out',
+          expiration_date: batch?.expiration_date || undefined,
+          quantity: qty,
+          unit_cost: cost,
+          total_value: qty * cost,
+          occurred_at: nowIso(),
+          performed_by_id: user.id,
+          performed_by_name: user.full_name || user.email,
+          notes: String(body.notes || '').trim(),
           status: 'posted',
         });
-        if (already.length) {
-          const outMovement = already[0];
-          const incoming =
-            (
-              await db.InventoryMovement.filter({
-                movement_group_id: outMovement.movement_group_id,
-                movement_type: 'transfer_in',
-                status: 'posted',
-              })
-            )[0] || null;
-          return Response.json(
-            await finishCommand(db, execution, {
-              ok: true,
-              idempotent: true,
-              groupId: outMovement.movement_group_id,
-              outMovement,
-              inMovement: incoming,
-            }),
-          );
-        }
-      }
-      const sourceBalance = await getBalance(db, source.id, product.id);
-      if (!source.allow_negative && Number(sourceBalance?.quantity || 0) < qty)
-        throw new Error('Saldo insuficiente no estoque de origem.');
-      let sourceBatch = null;
-      if (product.lot_control || product.expiration_control) {
-        if (!body.batchId) throw new Error('Selecione o lote para esta transferência.');
-        sourceBatch = (await db.InventoryBatch.filter({ id: body.batchId }))[0];
+        const sig = await appendAudit(
+          db,
+          user,
+          orgId,
+          body.unitId,
+          'inventory_movement',
+          movement.id,
+          'inventory_issue',
+          'Baixa de estoque',
+          {
+            movement_id: movement.id,
+            location_id: location.id,
+            product_id: product.id,
+            quantity: qty,
+            lot_number: batch?.lot_number || '',
+          },
+          commandId,
+        );
+        await db.InventoryMovement.update(movement.id, { signature_id: sig.id });
+        return Response.json(
+          await finishCommand(db, execution, {
+            ok: true,
+            movement: { ...movement, signature_id: sig.id },
+          }),
+        );
+      });
+
+    if (action === 'adjustment')
+      return await atomic(async () => {
+        const location = await getLocation(db, body.locationId);
+        const product = await getProduct(db, body.productId);
+        const delta = Number(body.difference || 0);
+        if (!location || !product) throw new Error('Estoque ou produto não localizado.');
+        if (!delta)
+          return Response.json(await finishCommand(db, execution, { ok: true, movement: null }));
+        const balance = await getBalance(db, location.id, product.id);
         if (
-          !sourceBatch ||
-          sourceBatch.location_id !== source.id ||
-          Number(sourceBatch.quantity || 0) < qty
+          !location.allow_negative &&
+          delta < 0 &&
+          Number(balance?.quantity || 0) < Math.abs(delta)
         )
-          throw new Error('Saldo insuficiente no lote selecionado.');
-      }
-      const cost = Number(sourceBatch?.unit_cost || sourceBalance?.average_cost || 0);
-      await changeBalance(db, {
-        orgId,
-        unitId: body.unitId,
-        locationId: source.id,
-        productId: product.id,
-        delta: -qty,
-        unitCost: cost,
+          throw new Error('O ajuste deixaria o saldo negativo.');
+        await changeBalance(db, {
+          orgId,
+          unitId: body.unitId,
+          locationId: location.id,
+          productId: product.id,
+          delta,
+          unitCost: Number(balance?.average_cost || 0),
+          inbound: delta > 0,
+        });
+        const movement = await db.InventoryMovement.create({
+          organization_id: orgId,
+          unit_id: body.unitId,
+          movement_group_id: makeId('AJU'),
+          movement_type: delta > 0 ? 'adjustment_plus' : 'adjustment_minus',
+          source_location_id: delta < 0 ? location.id : '',
+          destination_location_id: delta > 0 ? location.id : '',
+          product_id: product.id,
+          quantity: Math.abs(delta),
+          unit_cost: Number(balance?.average_cost || 0),
+          total_value: Math.abs(delta) * Number(balance?.average_cost || 0),
+          occurred_at: nowIso(),
+          performed_by_id: user.id,
+          performed_by_name: user.full_name || user.email,
+          notes: `${body.reason ? `${body.reason}. ` : ''}${body.notes || ''}`.trim(),
+          status: 'posted',
+        });
+        const sig = await appendAudit(
+          db,
+          user,
+          orgId,
+          body.unitId,
+          'inventory_movement',
+          movement.id,
+          'inventory_adjustment',
+          'Ajuste de estoque',
+          {
+            movement_id: movement.id,
+            location_id: location.id,
+            product_id: product.id,
+            difference: delta,
+            reason: body.reason || '',
+          },
+          commandId,
+        );
+        await db.InventoryMovement.update(movement.id, { signature_id: sig.id });
+        return Response.json(
+          await finishCommand(db, execution, {
+            ok: true,
+            movement: { ...movement, signature_id: sig.id },
+          }),
+        );
       });
-      await changeBalance(db, {
-        orgId,
-        unitId: body.unitId,
-        locationId: dest.id,
-        productId: product.id,
-        delta: qty,
-        unitCost: cost,
-        inbound: true,
-      });
-      let destBatch = null;
-      if (sourceBatch) {
-        await adjustBatch(db, {
+
+    if (action === 'transfer')
+      return await atomic(async () => {
+        const source = await getLocation(db, body.sourceLocationId);
+        const dest = await getLocation(db, body.destinationLocationId);
+        const product = await getProduct(db, body.productId);
+        const qty = Number(body.quantity || 0);
+        if (!source || !dest || !product) throw new Error('Estoque ou produto não localizado.');
+        if (source.id === dest.id)
+          throw new Error('Informe estoques de origem e destino diferentes.');
+        if (qty <= 0) throw new Error('A quantidade deve ser maior que zero.');
+        if (body.requestId) {
+          const already = await db.InventoryMovement.filter({
+            request_id: body.requestId,
+            product_id: product.id,
+            movement_type: 'transfer_out',
+            status: 'posted',
+          });
+          if (already.length) {
+            const outMovement = already[0];
+            const incoming =
+              (
+                await db.InventoryMovement.filter({
+                  movement_group_id: outMovement.movement_group_id,
+                  movement_type: 'transfer_in',
+                  status: 'posted',
+                })
+              )[0] || null;
+            return Response.json(
+              await finishCommand(db, execution, {
+                ok: true,
+                idempotent: true,
+                groupId: outMovement.movement_group_id,
+                outMovement,
+                inMovement: incoming,
+              }),
+            );
+          }
+        }
+        const sourceBalance = await getBalance(db, source.id, product.id);
+        if (!source.allow_negative && Number(sourceBalance?.quantity || 0) < qty)
+          throw new Error('Saldo insuficiente no estoque de origem.');
+        let sourceBatch = null;
+        if (product.lot_control || product.expiration_control) {
+          if (!body.batchId) throw new Error('Selecione o lote para esta transferência.');
+          sourceBatch = (await db.InventoryBatch.filter({ id: body.batchId }))[0];
+          if (
+            !sourceBatch ||
+            sourceBatch.location_id !== source.id ||
+            Number(sourceBatch.quantity || 0) < qty
+          )
+            throw new Error('Saldo insuficiente no lote selecionado.');
+        }
+        const cost = Number(sourceBatch?.unit_cost || sourceBalance?.average_cost || 0);
+        await changeBalance(db, {
           orgId,
           unitId: body.unitId,
           locationId: source.id,
           productId: product.id,
-          batchId: sourceBatch.id,
           delta: -qty,
           unitCost: cost,
         });
-        destBatch = await adjustBatch(db, {
+        await changeBalance(db, {
           orgId,
           unitId: body.unitId,
           locationId: dest.id,
           productId: product.id,
-          lotNumber: sourceBatch.lot_number || '',
-          expirationDate: sourceBatch.expiration_date || '',
           delta: qty,
           unitCost: cost,
-          supplierId: sourceBatch.supplier_id || '',
-          purchaseProcessId: sourceBatch.purchase_process_id || '',
+          inbound: true,
         });
-      }
-      const groupId = makeId('TRF');
-      const occurredAt = nowIso();
-      const common = {
-        organization_id: orgId,
-        unit_id: body.unitId,
-        movement_group_id: groupId,
-        product_id: product.id,
-        lot_number: sourceBatch?.lot_number || '',
-        expiration_date: sourceBatch?.expiration_date || undefined,
-        quantity: qty,
-        unit_cost: cost,
-        total_value: qty * cost,
-        request_id: body.requestId || '',
-        occurred_at: occurredAt,
-        performed_by_id: user.id,
-        performed_by_name: user.full_name || user.email,
-        notes: String(body.notes || '').trim(),
-        status: 'posted',
-      };
-      const outMovement = await db.InventoryMovement.create({
-        ...common,
-        movement_type: 'transfer_out',
-        source_location_id: source.id,
-        destination_location_id: dest.id,
-        batch_id: sourceBatch?.id || '',
-      });
-      const inMovement = await db.InventoryMovement.create({
-        ...common,
-        movement_type: 'transfer_in',
-        source_location_id: source.id,
-        destination_location_id: dest.id,
-        batch_id: destBatch?.id || '',
-      });
-      const sig = await appendAudit(
-        db,
-        user,
-        orgId,
-        body.unitId,
-        'inventory_transfer',
-        groupId,
-        'inventory_transfer',
-        'Transferência entre estoques',
-        {
+        let destBatch = null;
+        if (sourceBatch) {
+          await adjustBatch(db, {
+            orgId,
+            unitId: body.unitId,
+            locationId: source.id,
+            productId: product.id,
+            batchId: sourceBatch.id,
+            delta: -qty,
+            unitCost: cost,
+          });
+          destBatch = await adjustBatch(db, {
+            orgId,
+            unitId: body.unitId,
+            locationId: dest.id,
+            productId: product.id,
+            lotNumber: sourceBatch.lot_number || '',
+            expirationDate: sourceBatch.expiration_date || '',
+            delta: qty,
+            unitCost: cost,
+            supplierId: sourceBatch.supplier_id || '',
+            purchaseProcessId: sourceBatch.purchase_process_id || '',
+          });
+        }
+        const groupId = makeId('TRF');
+        const occurredAt = nowIso();
+        const common = {
+          organization_id: orgId,
+          unit_id: body.unitId,
           movement_group_id: groupId,
+          product_id: product.id,
+          lot_number: sourceBatch?.lot_number || '',
+          expiration_date: sourceBatch?.expiration_date || undefined,
+          quantity: qty,
+          unit_cost: cost,
+          total_value: qty * cost,
+          request_id: body.requestId || '',
+          occurred_at: occurredAt,
+          performed_by_id: user.id,
+          performed_by_name: user.full_name || user.email,
+          notes: String(body.notes || '').trim(),
+          status: 'posted',
+        };
+        const outMovement = await db.InventoryMovement.create({
+          ...common,
+          movement_type: 'transfer_out',
           source_location_id: source.id,
           destination_location_id: dest.id,
-          product_id: product.id,
-          quantity: qty,
-          lot_number: sourceBatch?.lot_number || '',
-          request_id: body.requestId || '',
-        },
-        commandId,
-      );
-      await Promise.all([
-        db.InventoryMovement.update(outMovement.id, { signature_id: sig.id }),
-        db.InventoryMovement.update(inMovement.id, { signature_id: sig.id }),
-      ]);
-      return Response.json(
-        await finishCommand(db, execution, {
-          ok: true,
+          batch_id: sourceBatch?.id || '',
+        });
+        const inMovement = await db.InventoryMovement.create({
+          ...common,
+          movement_type: 'transfer_in',
+          source_location_id: source.id,
+          destination_location_id: dest.id,
+          batch_id: destBatch?.id || '',
+        });
+        const sig = await appendAudit(
+          db,
+          user,
+          orgId,
+          body.unitId,
+          'inventory_transfer',
           groupId,
-          outMovement: { ...outMovement, signature_id: sig.id },
-          inMovement: { ...inMovement, signature_id: sig.id },
-        }),
-      );
-    }
+          'inventory_transfer',
+          'Transferência entre estoques',
+          {
+            movement_group_id: groupId,
+            source_location_id: source.id,
+            destination_location_id: dest.id,
+            product_id: product.id,
+            quantity: qty,
+            lot_number: sourceBatch?.lot_number || '',
+            request_id: body.requestId || '',
+          },
+          commandId,
+        );
+        await Promise.all([
+          db.InventoryMovement.update(outMovement.id, { signature_id: sig.id }),
+          db.InventoryMovement.update(inMovement.id, { signature_id: sig.id }),
+        ]);
+        return Response.json(
+          await finishCommand(db, execution, {
+            ok: true,
+            groupId,
+            outMovement: { ...outMovement, signature_id: sig.id },
+            inMovement: { ...inMovement, signature_id: sig.id },
+          }),
+        );
+      });
 
     throw businessError('Ação de estoque não suportada.', 400);
   } catch (error) {

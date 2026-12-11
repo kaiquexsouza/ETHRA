@@ -193,54 +193,85 @@ Deno.serve(async (req) => {
       const begun = await beginCommand(db, user, orgId, commandId, action, location.id);
       execution = begun.existing;
       if (begun.done) return Response.json(execution.result || { ok: true, idempotent: true });
-      const existing = await db.InventoryCount.filter({ unit_id: unit.id });
-      const countNumber = `INV-${new Date().getFullYear()}-${String(existing.length + 1).padStart(4, '0')}`;
-      const openedAt = nowIso();
-      const count = await db.InventoryCount.create({
-        organization_id: orgId,
-        unit_id: unit.id,
-        location_id: location.id,
-        count_number: countNumber,
-        status: 'open',
-        opened_by_id: user.id,
-        opened_by_name: user.full_name || user.email,
-        opened_at: openedAt,
-        notes: String(body.notes || '').trim(),
-      });
-      const balances = await db.InventoryBalance.filter({ location_id: location.id });
-      if (balances.length)
-        await db.InventoryCountItem.bulkCreate(
-          balances.map((b: any) => ({
-            organization_id: orgId,
-            unit_id: unit.id,
-            count_id: count.id,
-            location_id: location.id,
-            product_id: b.product_id,
-            system_quantity: Number(b.quantity || 0),
-            counted_quantity: Number(b.quantity || 0),
-            difference: 0,
-            notes: '',
-          })),
+      return await base44.asServiceRole.transaction(async () => {
+        // Dois pedidos paralelos passavam pela checagem acima juntos: confere de novo dentro da transação.
+        const concurrentOpen = (
+          await db.InventoryCount.filter({ location_id: location.id, status: 'open' })
+        )[0];
+        if (concurrentOpen)
+          throw Object.assign(
+            new Error(
+              `Já existe inventário aberto para este estoque (${concurrentOpen.count_number}).`,
+            ),
+            { status: 409 },
+          );
+        const year = new Date().getFullYear();
+        const sequence = await base44.asServiceRole.nextSequence(
+          `inventory_count:${unit.id}:${year}`,
+          {
+            // Contagens anteriores à sequência: continua do maior número do ano nesta unidade.
+            initial: async () =>
+              (
+                await db.InventoryCount.filter(
+                  { unit_id: unit.id, count_number: { $regex: `^INV-${year}-` } },
+                  '-count_number',
+                  20,
+                )
+              ).reduce(
+                (highest: number, row: any) =>
+                  Math.max(highest, Number(String(row.count_number).split('-')[2]) || 0),
+                0,
+              ),
+          },
         );
-      await appendAudit(
-        db,
-        user,
-        orgId,
-        unit.id,
-        count.id,
-        'inventory_count_opened',
-        'Inventário físico aberto',
-        {
-          count_number: count.count_number,
+        const countNumber = `INV-${year}-${String(sequence).padStart(4, '0')}`;
+        const openedAt = nowIso();
+        const count = await db.InventoryCount.create({
+          organization_id: orgId,
+          unit_id: unit.id,
           location_id: location.id,
-          products: balances.length,
+          count_number: countNumber,
+          status: 'open',
+          opened_by_id: user.id,
+          opened_by_name: user.full_name || user.email,
           opened_at: openedAt,
-        },
-        commandId,
-      );
-      return Response.json(
-        await finishCommand(db, execution, { ok: true, count, items: balances.length }),
-      );
+          notes: String(body.notes || '').trim(),
+        });
+        const balances = await db.InventoryBalance.filter({ location_id: location.id });
+        if (balances.length)
+          await db.InventoryCountItem.bulkCreate(
+            balances.map((b: any) => ({
+              organization_id: orgId,
+              unit_id: unit.id,
+              count_id: count.id,
+              location_id: location.id,
+              product_id: b.product_id,
+              system_quantity: Number(b.quantity || 0),
+              counted_quantity: Number(b.quantity || 0),
+              difference: 0,
+              notes: '',
+            })),
+          );
+        await appendAudit(
+          db,
+          user,
+          orgId,
+          unit.id,
+          count.id,
+          'inventory_count_opened',
+          'Inventário físico aberto',
+          {
+            count_number: count.count_number,
+            location_id: location.id,
+            products: balances.length,
+            opened_at: openedAt,
+          },
+          commandId,
+        );
+        return Response.json(
+          await finishCommand(db, execution, { ok: true, count, items: balances.length }),
+        );
+      });
     }
 
     if (action === 'post') {
@@ -258,126 +289,138 @@ Deno.serve(async (req) => {
       const begun = await beginCommand(db, user, orgId, commandId, action, count.id);
       execution = begun.existing;
       if (begun.done) return Response.json(execution.result || { ok: true, idempotent: true });
-      const location = (await db.InventoryLocation.filter({ id: count.location_id }))[0];
-      if (!location) throw new Error('Estoque do inventário não localizado.');
-      const currentItems = await db.InventoryCountItem.filter({ count_id: count.id });
-      const supplied = Array.isArray(body.items) ? body.items : [];
-      if (!supplied.length) throw new Error('Informe as quantidades contadas.');
-      const byId = new Map(supplied.map((x: any) => [x.id, x]));
-      const differences: any[] = [];
-      const movements: any[] = [];
-      for (const item of currentItems) {
-        const input = byId.get(item.id);
-        if (!input) continue;
-        const counted = Number(input.counted_quantity);
-        if (!Number.isFinite(counted) || counted < 0)
-          throw new Error('Quantidade contada inválida.');
-        const balance =
-          (
-            await db.InventoryBalance.filter({
+      return await base44.asServiceRole.transaction(async () => {
+        // Dois fechamentos paralelos viam o inventário aberto: relê o estado dentro da transação.
+        const latest = (await db.InventoryCount.filter({ id: count.id }))[0];
+        if (latest?.status === 'posted')
+          return Response.json(
+            await finishCommand(db, execution, { ok: true, idempotent: true, count: latest }),
+          );
+        if (latest?.status !== 'open' && latest?.status !== 'counted')
+          throw Object.assign(new Error('Este inventário não está disponível para fechamento.'), {
+            status: 409,
+          });
+        const location = (await db.InventoryLocation.filter({ id: count.location_id }))[0];
+        if (!location) throw new Error('Estoque do inventário não localizado.');
+        const currentItems = await db.InventoryCountItem.filter({ count_id: count.id });
+        const supplied = Array.isArray(body.items) ? body.items : [];
+        if (!supplied.length) throw new Error('Informe as quantidades contadas.');
+        const byId = new Map(supplied.map((x: any) => [x.id, x]));
+        const differences: any[] = [];
+        const movements: any[] = [];
+        for (const item of currentItems) {
+          const input = byId.get(item.id);
+          if (!input) continue;
+          const counted = Number(input.counted_quantity);
+          if (!Number.isFinite(counted) || counted < 0)
+            throw new Error('Quantidade contada inválida.');
+          const balance =
+            (
+              await db.InventoryBalance.filter({
+                location_id: count.location_id,
+                product_id: item.product_id,
+              })
+            )[0] || null;
+          const lastMovement = balance?.last_movement_at
+            ? new Date(balance.last_movement_at).getTime()
+            : 0;
+          const openedAt = new Date(count.opened_at).getTime();
+          if (lastMovement > openedAt + 1000)
+            throw new Error(
+              'Houve movimentação de estoque após a abertura deste inventário. Reabra a contagem para evitar ajuste sobre saldo desatualizado.',
+            );
+          const systemQuantity = Number(item.system_quantity || 0);
+          const diff = counted - systemQuantity;
+          await db.InventoryCountItem.update(item.id, {
+            counted_quantity: counted,
+            difference: diff,
+            notes: String(input.notes || item.notes || ''),
+          });
+          if (Math.abs(diff) < 0.000001) continue;
+          const currentQty = Number(balance?.quantity || 0);
+          const nextQty = currentQty + diff;
+          if (!location.allow_negative && nextQty < -0.000001)
+            throw new Error('O ajuste do inventário deixaria saldo negativo.');
+          const averageCost = Number(balance?.average_cost || 0);
+          if (balance)
+            await db.InventoryBalance.update(balance.id, {
+              quantity: nextQty,
+              last_movement_at: nowIso(),
+            });
+          else
+            await db.InventoryBalance.create({
+              organization_id: orgId,
+              unit_id: count.unit_id,
               location_id: count.location_id,
               product_id: item.product_id,
-            })
-          )[0] || null;
-        const lastMovement = balance?.last_movement_at
-          ? new Date(balance.last_movement_at).getTime()
-          : 0;
-        const openedAt = new Date(count.opened_at).getTime();
-        if (lastMovement > openedAt + 1000)
-          throw new Error(
-            'Houve movimentação de estoque após a abertura deste inventário. Reabra a contagem para evitar ajuste sobre saldo desatualizado.',
-          );
-        const systemQuantity = Number(item.system_quantity || 0);
-        const diff = counted - systemQuantity;
-        await db.InventoryCountItem.update(item.id, {
-          counted_quantity: counted,
-          difference: diff,
-          notes: String(input.notes || item.notes || ''),
-        });
-        if (Math.abs(diff) < 0.000001) continue;
-        const currentQty = Number(balance?.quantity || 0);
-        const nextQty = currentQty + diff;
-        if (!location.allow_negative && nextQty < -0.000001)
-          throw new Error('O ajuste do inventário deixaria saldo negativo.');
-        const averageCost = Number(balance?.average_cost || 0);
-        if (balance)
-          await db.InventoryBalance.update(balance.id, {
-            quantity: nextQty,
-            last_movement_at: nowIso(),
-          });
-        else
-          await db.InventoryBalance.create({
+              quantity: nextQty,
+              average_cost: averageCost,
+              last_movement_at: nowIso(),
+            });
+          const movement = await db.InventoryMovement.create({
             organization_id: orgId,
             unit_id: count.unit_id,
-            location_id: count.location_id,
+            movement_group_id: `CNT-${count.id}`,
+            movement_type: diff > 0 ? 'adjustment_plus' : 'adjustment_minus',
+            source_location_id: diff < 0 ? count.location_id : '',
+            destination_location_id: diff > 0 ? count.location_id : '',
             product_id: item.product_id,
-            quantity: nextQty,
-            average_cost: averageCost,
-            last_movement_at: nowIso(),
+            quantity: Math.abs(diff),
+            unit_cost: averageCost,
+            total_value: Math.abs(diff) * averageCost,
+            occurred_at: nowIso(),
+            performed_by_id: user.id,
+            performed_by_name: user.full_name || user.email,
+            notes: `Ajuste do inventário ${count.count_number}.`,
+            status: 'posted',
           });
-        const movement = await db.InventoryMovement.create({
-          organization_id: orgId,
-          unit_id: count.unit_id,
-          movement_group_id: `CNT-${count.id}`,
-          movement_type: diff > 0 ? 'adjustment_plus' : 'adjustment_minus',
-          source_location_id: diff < 0 ? count.location_id : '',
-          destination_location_id: diff > 0 ? count.location_id : '',
-          product_id: item.product_id,
-          quantity: Math.abs(diff),
-          unit_cost: averageCost,
-          total_value: Math.abs(diff) * averageCost,
-          occurred_at: nowIso(),
-          performed_by_id: user.id,
-          performed_by_name: user.full_name || user.email,
-          notes: `Ajuste do inventário ${count.count_number}.`,
-          status: 'posted',
-        });
-        movements.push(movement);
-        differences.push({
-          product_id: item.product_id,
-          system_quantity: systemQuantity,
-          counted_quantity: counted,
-          difference: diff,
-          movement_id: movement.id,
-        });
-      }
-      const postedAt = nowIso();
-      await db.InventoryCount.update(count.id, {
-        status: 'posted',
-        posted_by_id: user.id,
-        posted_by_name: user.full_name || user.email,
-        posted_at: postedAt,
-      });
-      const signature = await appendAudit(
-        db,
-        user,
-        orgId,
-        count.unit_id,
-        count.id,
-        'inventory_count_posted',
-        'Inventário físico concluído e ajustado',
-        {
-          count_number: count.count_number,
-          location_id: count.location_id,
-          posted_at: postedAt,
-          differences,
-        },
-        commandId,
-      );
-      for (const movement of movements)
-        await db.InventoryMovement.update(movement.id, { signature_id: signature.id });
-      const result = {
-        ok: true,
-        count: {
-          ...count,
+          movements.push(movement);
+          differences.push({
+            product_id: item.product_id,
+            system_quantity: systemQuantity,
+            counted_quantity: counted,
+            difference: diff,
+            movement_id: movement.id,
+          });
+        }
+        const postedAt = nowIso();
+        await db.InventoryCount.update(count.id, {
           status: 'posted',
           posted_by_id: user.id,
           posted_by_name: user.full_name || user.email,
           posted_at: postedAt,
-        },
-        differences,
-      };
-      return Response.json(await finishCommand(db, execution, result));
+        });
+        const signature = await appendAudit(
+          db,
+          user,
+          orgId,
+          count.unit_id,
+          count.id,
+          'inventory_count_posted',
+          'Inventário físico concluído e ajustado',
+          {
+            count_number: count.count_number,
+            location_id: count.location_id,
+            posted_at: postedAt,
+            differences,
+          },
+          commandId,
+        );
+        for (const movement of movements)
+          await db.InventoryMovement.update(movement.id, { signature_id: signature.id });
+        const result = {
+          ok: true,
+          count: {
+            ...count,
+            status: 'posted',
+            posted_by_id: user.id,
+            posted_by_name: user.full_name || user.email,
+            posted_at: postedAt,
+          },
+          differences,
+        };
+        return Response.json(await finishCommand(db, execution, result));
+      });
     }
 
     return Response.json({ error: 'Ação de inventário não suportada.' }, { status: 400 });
@@ -389,7 +432,7 @@ Deno.serve(async (req) => {
     } catch {}
     return Response.json(
       { error: error?.message || 'Falha no gateway de inventário.' },
-      { status: 500 },
+      { status: Number(error?.status) || 500 },
     );
   }
 });

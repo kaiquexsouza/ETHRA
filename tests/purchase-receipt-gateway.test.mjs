@@ -1,7 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { build } from 'esbuild';
-import { storage } from './hospital-operations-fixture.mjs';
+import { storage, serviceRoleOf } from './hospital-operations-fixture.mjs';
 
 // TEST ONLY: the purchase receipt is ONE server command (stock + header + lines +
 // signature + stage). A failure in the middle is resumed by the same commandId
@@ -55,7 +55,7 @@ const buyer = { ...warehouse, id: 'buyer', access_profile_id: 'P-BUY', departmen
 function client(store, actor, stageCalls, failStage = { count: 0 }) {
   return {
     auth: { me: async () => actor },
-    asServiceRole: { entities: store.db },
+    asServiceRole: serviceRoleOf(store),
     functions: {
       async invoke(name, payload) {
         stageCalls.push({ name, payload });

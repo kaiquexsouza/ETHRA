@@ -177,7 +177,7 @@ test('ordinary inventory viewer cannot release purchase fiscal divergence', asyn
   const store = storage(seed(['inventory.view']));
   globalThis.__inventoryFiscalTestClient = {
     auth: { me: async () => operator },
-    asServiceRole: { entities: store.db },
+    asServiceRole: { entities: store.db, transaction: (work) => work() },
   };
 
   const response = await gatewayHandler(
@@ -198,7 +198,7 @@ test('authorized fiscal divergence release is justified audited and idempotent',
   const store = storage(seed(['purchase.manage']));
   globalThis.__inventoryFiscalTestClient = {
     auth: { me: async () => operator },
-    asServiceRole: { entities: store.db },
+    asServiceRole: { entities: store.db, transaction: (work) => work() },
   };
 
   const command = {
@@ -232,7 +232,7 @@ test('fiscal divergence release requires an objective justification', async () =
   const store = storage(seed(['finance.manage']));
   globalThis.__inventoryFiscalTestClient = {
     auth: { me: async () => operator },
-    asServiceRole: { entities: store.db },
+    asServiceRole: { entities: store.db, transaction: (work) => work() },
   };
 
   const response = await gatewayHandler(

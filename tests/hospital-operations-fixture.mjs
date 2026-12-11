@@ -85,8 +85,35 @@ export function storage(initial = {}) {
       },
     },
   );
-  return { state, db, writes, failNext };
+  // Mesma garantia do banco real: falha dentro da transação desfaz tudo o que ela gravou.
+  const sequences = new Map();
+  const transaction = async (work) => {
+    const snapshot = copy(state);
+    const writeCount = writes.length;
+    const sequenceSnapshot = new Map(sequences);
+    try {
+      return await work();
+    } catch (error) {
+      for (const key of Object.keys(state)) state[key].splice(0, state[key].length);
+      for (const [key, rows] of Object.entries(snapshot)) (state[key] ||= []).push(...rows);
+      writes.length = writeCount;
+      sequences.clear();
+      for (const [key, value] of sequenceSnapshot) sequences.set(key, value);
+      throw error;
+    }
+  };
+  const nextSequence = async (key, { initial } = {}) => {
+    const last = sequences.has(key) ? sequences.get(key) : Number((await initial?.()) || 0);
+    sequences.set(key, last + 1);
+    return last + 1;
+  };
+  return { state, db, writes, failNext, transaction, nextSequence };
 }
+export const serviceRoleOf = (store) => ({
+  entities: store.db,
+  transaction: store.transaction,
+  nextSequence: store.nextSequence,
+});
 const handlers = {};
 for (const [name, gateway] of Object.entries({
   care: 'careOperationsGateway',
