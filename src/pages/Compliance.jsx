@@ -31,7 +31,7 @@ const DOMAIN_LABELS = {
 };
 const JURIS_LABELS = {
   federal: 'Federal',
-  goias: 'Goiás',
+  state: 'Estadual',
   municipal: 'Municipal',
   internal: 'Interno',
 };
@@ -50,7 +50,7 @@ export default function Compliance() {
     [error, setError] = useState(''),
     [notice, setNotice] = useState('');
   const [form, setForm] = useState({
-    jurisdiction: 'goias',
+    jurisdiction: 'state',
     domain: 'OSC',
     reference: '',
     source_url: '',
@@ -101,7 +101,7 @@ export default function Compliance() {
       setNotice('Requisito de conformidade cadastrado.');
       setShow(false);
       setForm({
-        jurisdiction: 'goias',
+        jurisdiction: 'state',
         domain: 'OSC',
         reference: '',
         source_url: '',

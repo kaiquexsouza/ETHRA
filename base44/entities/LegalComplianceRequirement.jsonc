@@ -9,7 +9,7 @@
       "type": "string",
       "enum": [
         "federal",
-        "goias",
+        "state",
         "municipal",
         "internal"
       ]

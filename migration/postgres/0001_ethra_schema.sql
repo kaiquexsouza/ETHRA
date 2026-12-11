@@ -1970,7 +1970,7 @@ CREATE INDEX IF NOT EXISTS "idx_05603d1624" ON ethra."inventory_request_item" ("
 CREATE TABLE IF NOT EXISTS ethra."legal_compliance_requirement" (
   "id" text PRIMARY KEY,
   "organization_id" text NOT NULL,
-  "jurisdiction" text NOT NULL CHECK ("jurisdiction" IN ('federal', 'goias', 'municipal', 'internal')),
+  "jurisdiction" text NOT NULL CHECK ("jurisdiction" IN ('federal', 'state', 'municipal', 'internal')),
   "domain" text NOT NULL CHECK ("domain" IN ('OSC', 'OSS', 'LGPD', 'ANPD', 'CFM', 'COFEN', 'SBIS', 'RNDS', 'TCE_GO', 'SES_GO', 'SMS_RIO_VERDE', 'clinical', 'billing', 'regulation', 'transparency', 'other')),
   "reference" text NOT NULL,
   "source_url" text,
