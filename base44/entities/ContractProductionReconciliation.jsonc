@@ -104,10 +104,6 @@
     "monthly_limit_id": {
       "type": "string"
     },
-    "planned_value": {
-      "type": "number",
-      "default": 0
-    },
     "overage_percent": {
       "type": "number",
       "default": 0

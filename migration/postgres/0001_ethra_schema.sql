@@ -1138,7 +1138,6 @@ CREATE TABLE IF NOT EXISTS ethra."contract_production_reconciliation" (
   "summary" text,
   "procedure_breakdown" jsonb,
   "monthly_limit_id" text,
-  "planned_value" numeric DEFAULT 0,
   "overage_percent" numeric DEFAULT 0,
   "source_process_number" text,
   "invoice_number" text,
