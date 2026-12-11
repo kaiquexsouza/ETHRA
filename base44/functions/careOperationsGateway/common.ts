@@ -182,7 +182,7 @@ export async function engagementFor(db: any, unit: any, id: string, instant: str
   if (row.contract_id) {
     const contract = await record(db, 'Contract', row.contract_id, unit);
     if (
-      ['cancelled', 'terminated', 'closed', 'inactive'].includes(contract.status) ||
+      contract.status === 'terminated' ||
       (contract.start_date && day < contract.start_date) ||
       (contract.end_date && day > contract.end_date)
     )

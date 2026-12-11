@@ -61,7 +61,7 @@ CREATE TABLE IF NOT EXISTS ethra."action_signature" (
   "id" text PRIMARY KEY,
   "organization_id" text NOT NULL,
   "unit_id" text NOT NULL,
-  "entity_type" text NOT NULL CHECK ("entity_type" IN ('process', 'purchase', 'purchase_item', 'contract', 'financial', 'document', 'institutional_document', 'supplier', 'inventory_movement', 'inventory_transfer', 'inventory_request', 'inventory_count', 'inventory_location', 'inventory_product', 'inventory_product_group', 'inventory_product_subgroup', 'inventory_purchase_receipt', 'governance', 'privacy', 'clinical', 'regulation', 'billing', 'work_task', 'other')),
+  "entity_type" text NOT NULL CHECK ("entity_type" IN ('process', 'purchase', 'purchase_item', 'contract', 'financial', 'document', 'institutional_document', 'supplier', 'inventory_movement', 'inventory_transfer', 'inventory_request', 'inventory_count', 'inventory_location', 'inventory_product', 'inventory_product_group', 'inventory_product_subgroup', 'inventory_purchase_receipt', 'governance', 'privacy', 'clinical', 'regulation', 'billing', 'work_task', 'inventory_material_type', 'unit_of_measure', 'other')),
   "entity_id" text NOT NULL,
   "process_id" text,
   "movement_id" text,
