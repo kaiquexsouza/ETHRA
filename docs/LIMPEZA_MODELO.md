@@ -1,6 +1,6 @@
 # ETHRA — Limpeza do modelo antes das tabelas de enum
 
-**Data:** 11/12/2026 · **Status:** itens marcados como APROVADO pelo dono; nenhum schema, código ou dado foi alterado.
+**Data:** 11/12/2026 · **Status:** executado em parte (ver "Execução"). As tabelas abaixo são o levantamento de antes da execução.
 **Dados:** o dono informou que o Base44 não tem mais nada a preservar. A limpeza não precisa converter registro antigo.
 **Escopo:** os 134 schemas de `base44/entities/` (241 campos com enum em 118 entidades, 1094 valores no total), cruzados com `src/`, `base44/functions/`, `server/local/` e `scripts/`.
 
@@ -14,6 +14,38 @@ Em 11/12/2026 o dono pediu para marcar todos os itens como aprovados. Regras de 
 - **Falta definir:** a parte em aberto não deve ser executada até o dono escolher.
 - O resumo, a ordem sugerida e o anexo não são itens de ação.
 - "Unir" listas iguais só muda algo quando existirem as tabelas de enum (etapa M2 do plano). Antes disso não há o que alterar no schema.
+
+## Execução
+
+### Feito (11/12/2026)
+
+- Item 4: `inventory_material_type` e `unit_of_measure` no enum de assinatura; teste de status de contrato sem os três valores inexistentes.
+- Item 6a: nove entidades sem uso removidas e registradas em `scripts/retired-artifacts.json` (134 para 125 schemas).
+- Item 6b: 17 campos sem nenhum gravador removidos.
+- Itens 3a, 3b e `MIRA`/`RIRA`: valores removidos dos schemas, as opções correspondentes do filtro do Financeiro e a função sem chamador `markProductForTaxonomyReview`.
+- Item 5: viraram enum `ClinicalVisit.status`, `ProcessDocument.category`, `ContractBillingEntry.rate_kind`, `ProcessMovement.from_stage`/`to_stage` (com vazio) e `AuditLedgerEvent.void_reason`.
+
+### Parado: pode existir em dado gravado
+
+| Item                                                        | Quem grava                                                                                            |
+| ----------------------------------------------------------- | ----------------------------------------------------------------------------------------------------- |
+| `done` vira `completed` (`WorkTask`, `WorkDemand`)          | `workTasksGateway` (`entry.ts`, `taskRules.ts`) e a demonstração                                      |
+| `under_review` vira `review` (`LegalComplianceRequirement`) | demonstração (`server/local/demo/governance.mjs`)                                                     |
+| `goias` vira `state` (`LegalComplianceRequirement`)         | padrão do formulário em `src/pages/Compliance.jsx`                                                    |
+| `entity_type` em minúsculas com sublinhado                  | gateways gravam `BillingEvent`, `BedOccupancy` e outros; a demonstração grava `Contract` e `WorkPlan` |
+| `FinancialTitle.document_type` vira enum, sem o instrumento | `financialCoreGateway/entry.ts` grava o `billing_type` do lote                                        |
+| Campo `ContractProductionReconciliation.planned_value`      | padrão `0` do schema; o servidor local recusa campo desconhecido ao atualizar                         |
+| Campo `InventoryProduct.category`                           | `catalogService.js` e `inventoryService.js` gravam vazio                                              |
+| Entidades `ApprovalPolicy` e `CurrentRoleHolder`            | demonstração; nada lê                                                                                 |
+| Unir `QuotationMap` e `ContractQuotationMap`                | compras, contratação e demonstração                                                                   |
+| `AuditLog` no ledger                                        | `billingGateway` grava e lê; depende da padronização de `entity_type`                                 |
+
+### Não executado por outro motivo
+
+- Unir listas, `Department.workflow_scope` e `InstitutionalDocument.periodicity`: dependem das tabelas de enum.
+- Falta definir: `GovernanceAllocation`, `IntegrationJob`, se `suspended` bloqueia e o vocabulário de `ClinicalVisit.visit_type`.
+- Fora da rodada: certidões de fornecedor.
+- Código que só lê ou rotula valor removido (avisos de `legacy`, rótulos de etapa e de título) ficou como estava.
 
 ## Resumo
 
