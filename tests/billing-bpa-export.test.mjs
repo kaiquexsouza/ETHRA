@@ -241,7 +241,7 @@ test('pending required data produces a checklist and no file at all', async () =
   assert.equal(result.official_submission, false);
   assert.equal(result.pending[0].event_id, 'EV');
   assert.ok(result.pending[0].missing.some((item) => /raça\/cor/.test(item)));
-  assert.equal(store.state.AuditLog?.length || 0, 0);
+  assert.equal(store.state.AuditLedgerEvent?.length || 0, 0);
   assert.equal(result.layout.published_at, '2026-07-09');
 });
 
@@ -257,9 +257,10 @@ test('complete data generates the audited file without any transmission', async 
   assert.equal(headerLine.slice(119, 120), 'M');
   assert.equal(record.slice(150, 152), '03');
   assert.equal(record.slice(328, 338), '0000012345');
-  assert.equal(store.state.AuditLog.length, 1);
-  assert.equal(store.state.AuditLog[0].action, 'billing_bpa_file_generated');
-  assert.equal(store.state.AuditLog[0].new_data.official_submission, false);
+  assert.equal(store.state.AuditLedgerEvent.length, 1);
+  assert.equal(store.state.AuditLedgerEvent[0].event_type, 'billing_bpa_file_generated');
+  assert.equal(store.state.AuditLedgerEvent[0].chain_status, 'valid');
+  assert.equal(store.state.AuditLedgerEvent[0].snapshot.new_data.official_submission, false);
   // The batch is not marked as submitted: generating a file is not a transmission.
   assert.equal(store.state.BillingBatch[0].status, 'ready');
   assert.equal(store.state.BillingBatch[0].submitted_at, undefined);

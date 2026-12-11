@@ -235,7 +235,7 @@ const seed = (billingEvents = [], records = [procedureRecord]) => ({
       status: 'active',
     },
   ],
-  AuditLog: [],
+  AuditLedgerEvent: [],
 });
 
 test('billing clinical candidate exposes minimum administrative context but no clinical narrative', async () => {
@@ -328,7 +328,7 @@ test('clinical candidate with one explicit contract rate is captured through nor
   assert.equal(first.event.professional_engagement_id, 'engagement-1');
   assert.equal(first.event.status, 'ready');
   assert.equal(store.state.BillingEvent.length, 1);
-  assert.equal(store.state.AuditLog.length, 1);
+  assert.equal(store.state.AuditLedgerEvent.length, 1);
 
   const retry = await captureClinicalCandidate(store.db, access, {
     organizationId: 'org',
@@ -573,7 +573,9 @@ test('signed clinical production reaches contract obligation, finance settlement
   assert.equal(report.data.titles[0].settled_value, 25);
   assert.equal(report.data.settlements[0].amount, 25);
   assert.equal(JSON.stringify(report.data).includes('sensitive clinical narrative'), false);
-  assert.ok(store.state.AuditLog.some((row) => row.action === 'billing_event_captured'));
+  assert.ok(
+    store.state.AuditLedgerEvent.some((row) => row.event_type === 'billing_event_captured'),
+  );
   assert.ok(store.state.AuditLedgerEvent.some((row) => row.command_id === 'TEST-E2E-SETTLEMENT'));
 });
 
@@ -586,13 +588,26 @@ test('retry repairs missing capture audit without duplicating clinical productio
     status: 'ready',
   };
   const store = storage(seed([existing]));
+  // Tentativa descartada pelo protocolo do livro não vale como auditoria da captura.
+  store.state.AuditLedgerEvent.push({
+    id: 'discarded-attempt',
+    organization_id: 'org',
+    sequence: 1,
+    entity_type: 'billing_event',
+    entity_id: existing.id,
+    event_type: 'billing_event_captured',
+    chain_status: 'void',
+  });
   const body = { unitId: unit.id, clinicalRecordId: procedureRecord.id };
   await captureClinicalCandidate(store.db, access, body);
   await captureClinicalCandidate(store.db, access, body);
   assert.equal(store.state.BillingEvent.length, 1);
   assert.equal(
-    store.state.AuditLog.filter(
-      (row) => row.entity_id === existing.id && row.action === 'billing_event_captured',
+    store.state.AuditLedgerEvent.filter(
+      (row) =>
+        row.entity_id === existing.id &&
+        row.event_type === 'billing_event_captured' &&
+        row.chain_status === 'valid',
     ).length,
     1,
   );

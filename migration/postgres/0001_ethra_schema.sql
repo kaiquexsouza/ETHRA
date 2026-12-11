@@ -113,21 +113,6 @@ CREATE INDEX IF NOT EXISTS "idx_326317d194" ON ethra."audit_ledger_event" ("unit
 CREATE INDEX IF NOT EXISTS "idx_443b3f55b0" ON ethra."audit_ledger_event" ("process_id");
 CREATE INDEX IF NOT EXISTS "idx_945904401d" ON ethra."audit_ledger_event" ("occurred_at");
 
-CREATE TABLE IF NOT EXISTS ethra."audit_log" (
-  "id" text PRIMARY KEY,
-  "organization_id" text NOT NULL,
-  "user_id" text NOT NULL,
-  "user_name" text,
-  "action" text NOT NULL,
-  "entity_type" text NOT NULL,
-  "entity_id" text NOT NULL,
-  "previous_data" jsonb,
-  "new_data" jsonb,
-  "occurred_at" timestamptz NOT NULL
-);
-CREATE INDEX IF NOT EXISTS "idx_ecdfb234a1" ON ethra."audit_log" ("organization_id");
-CREATE INDEX IF NOT EXISTS "idx_493a92a039" ON ethra."audit_log" ("occurred_at");
-
 CREATE TABLE IF NOT EXISTS ethra."bed_occupancy" (
   "id" text PRIMARY KEY,
   "organization_id" text NOT NULL,

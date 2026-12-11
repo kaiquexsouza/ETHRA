@@ -1,4 +1,5 @@
 import { unitFor, readAll } from './access.ts';
+import { appendBillingAudit } from '../billingAudit.ts';
 import { BillingError, text, validCompetence } from './policy.ts';
 import { nowIso } from './production.ts';
 
@@ -75,24 +76,24 @@ function summaryText(
 }
 
 async function audit(db: any, user: any, unit: any, competence: string, obligations: any[]) {
-  await db.AuditLog.create({
+  await appendBillingAudit(db, user, {
     organization_id: unit.organization_id,
-    user_id: user.id,
-    user_name: user.full_name || user.email || '',
-    action: 'billing_contract_competence_forwarded',
+    unit_id: unit.id,
+    event_type: 'billing_contract_competence_forwarded',
     entity_type: 'billing_competence',
     entity_id: `${unit.id}:${competence}`,
-    new_data: {
-      unit_id: unit.id,
-      competence,
-      contracts: obligations.map((row) => ({
-        contract_id: row.contract_id,
-        reconciliation_id: row.reconciliation_id,
-        finance_payment_id: row.finance_payment_id,
-        amount: row.amount,
-      })),
+    snapshot: {
+      new_data: {
+        unit_id: unit.id,
+        competence,
+        contracts: obligations.map((row) => ({
+          contract_id: row.contract_id,
+          reconciliation_id: row.reconciliation_id,
+          finance_payment_id: row.finance_payment_id,
+          amount: row.amount,
+        })),
+      },
     },
-    occurred_at: nowIso(),
   });
 }
 

@@ -49,7 +49,8 @@ function storage(initial = {}) {
             return copy(state[name].filter((row) => matches(row, query)).slice(skip, skip + limit));
           },
           async create(data) {
-            if (name === 'AuditLog' && failAudit) throw new Error('offline injected audit failure');
+            if (name === 'AuditLedgerEvent' && failAudit)
+              throw new Error('offline injected audit failure');
             const row = { ...copy(data), id: `fixture-${name}-${state[name].length}` };
             state[name].push(row);
             writes.push(name);
@@ -249,7 +250,8 @@ test('same council registration in same UF is a duplicate despite changed CNS', 
 test('saving registry does not provision login or grant clinical access', async () => {
   const store = storage(seed({ HealthProfessional: [] }));
   await professionals.saveProfessional(store.db, actor, { organizationId: org, record: person });
-  assert.deepEqual(store.writes, ['HealthProfessional', 'AuditLog']);
+  // O livro grava o elo como pendente e depois o valida.
+  assert.deepEqual(store.writes, ['HealthProfessional', 'AuditLedgerEvent', 'AuditLedgerEvent']);
 });
 test('registry write warns of saved record if subsequent audit fails', async () => {
   const store = storage(seed({ HealthProfessional: [] }));

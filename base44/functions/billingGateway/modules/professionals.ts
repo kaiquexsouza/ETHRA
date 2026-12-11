@@ -1,5 +1,6 @@
 import { BillingError, text } from './policy.ts';
 import { readAll, unitFor } from './access.ts';
+import { appendBillingAudit } from '../billingAudit.ts';
 
 const UFS = new Set(
   'AC AL AP AM BA CE DF ES GO MA MT MS MG PA PB PR PE PI RJ RN RS RO RR SC SP SE TO'.split(' '),
@@ -68,16 +69,14 @@ async function persist(db: any, access: any, entity: string, id: string, payload
     ? (await db[entity].update(id, data), { ...previous, ...data })
     : await db[entity].create({ ...data, created_at: now });
   try {
-    await db.AuditLog.create({
+    await appendBillingAudit(db, access.user, {
       organization_id: payload.organization_id,
-      user_id: access.user.id,
-      user_name: access.user.full_name || access.user.email || '',
-      action: previous ? 'billing_registry_updated' : 'billing_registry_created',
+      unit_id: row.unit_id,
+      event_type: previous ? 'billing_registry_updated' : 'billing_registry_created',
       entity_type: entityTypeOf(entity),
       entity_id: row.id,
       occurred_at: now,
-      previous_data: previous || {},
-      new_data: data,
+      snapshot: { previous_data: previous || {}, new_data: data },
     });
   } catch {
     throw new BillingError(
@@ -260,20 +259,21 @@ export async function saveProfessionalDocument(db: any, access: any, body: any) 
     status: 'active',
     notes: text(p.notes),
   });
-  await db.AuditLog.create({
+  await appendBillingAudit(db, access.user, {
     organization_id: org.id,
-    user_id: access.user.id,
-    user_name: access.user.full_name || access.user.email || '',
-    action: 'professional_document_uploaded',
+    unit_id: row.unit_id,
+    event_type: 'professional_document_uploaded',
     entity_type: 'supplier_document',
     entity_id: row.id,
     occurred_at: now,
-    previous_data: {},
-    new_data: {
-      health_professional_id: professional.id,
-      document_type: documentType,
-      expiry_date: row.expiry_date || '',
-      file_name: row.file_name,
+    snapshot: {
+      previous_data: {},
+      new_data: {
+        health_professional_id: professional.id,
+        document_type: documentType,
+        expiry_date: row.expiry_date || '',
+        file_name: row.file_name,
+      },
     },
   });
   return { document: row };

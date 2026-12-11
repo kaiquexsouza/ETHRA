@@ -2,7 +2,7 @@
 
 Este documento agrupa as entities por domínio. Os schemas efetivos ficam em `base44/entities/*.jsonc` e continuam sendo a fonte definitiva de campos/RLS.
 
-O catálogo do produto contém 122 schemas ativos no inventário desta revisão. Metadados aposentados que a plataforma rematerializa estão identificados em `docs/RETIRED_ARTIFACTS.md` e são excluídos do pacote de revisão. A lista abaixo descreve a organização, não atesta integridade referencial do banco.
+O catálogo do produto contém 121 schemas ativos no inventário desta revisão. Metadados aposentados que a plataforma rematerializa estão identificados em `docs/RETIRED_ARTIFACTS.md` e são excluídos do pacote de revisão. A lista abaixo descreve a organização, não atesta integridade referencial do banco.
 
 ## 1. Identidade, organização e acesso
 
@@ -25,8 +25,7 @@ O catálogo do produto contém 122 schemas ativos no inventário desta revisão.
 - `ActionSignature` — assinatura eletrônica interna de ações.
 - `ProcessDocument` — documento vinculado ao processo.
 - `ProcessDeletionLog` — log mínimo de exclusão administrativa.
-- `AuditLog` — auditoria genérica legada/auxiliar.
-- `AuditLedgerEvent` — eventos de ledger/auditoria encadeada quando aplicável.
+- `AuditLedgerEvent` — livro de auditoria encadeado, inclusive os comandos do faturamento.
 - `CommandExecution` — idempotência/controle de comandos críticos.
 
 ## 3. Compras

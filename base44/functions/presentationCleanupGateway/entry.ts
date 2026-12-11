@@ -124,7 +124,6 @@ Deno.serve(async (req) => {
       // Historical audit references may remain; their records are never rewritten.
       const historical = new Set([
         'AuditLedgerEvent',
-        'AuditLog',
         'ActionSignature',
         'ProcessDeletionLog',
         'CommandExecution',

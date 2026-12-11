@@ -1,5 +1,6 @@
 [
   "base44/entities/ApprovalPolicy.jsonc",
+  "base44/entities/AuditLog.jsonc",
   "base44/entities/BrandingNote.jsonc",
   "base44/entities/ContractFinanceInsight.jsonc",
   "base44/entities/ContractImportSource.jsonc",

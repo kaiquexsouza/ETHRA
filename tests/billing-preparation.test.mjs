@@ -557,7 +557,7 @@ test('capture separates SUS reference from contract remuneration and never trust
   assert.equal(result.event.contract_unit_value, 75);
   assert.equal(result.event.contract_total_value, 75);
   assert.equal(result.event.provider_contract_id, contract.id);
-  assert.equal(state.AuditLog.length, 1);
+  assert.equal(state.AuditLedgerEvent.length, 1);
   assert.equal(result.official_submission, false);
   assert.equal(result.event.professional_cns, '123456789012345');
   assert.equal(result.event.supplier_id, 'test-provider');
@@ -707,7 +707,7 @@ test('allowed event correction is persisted and audited', async () => {
   });
   assert.equal(result.event.cbo, '225125');
   assert.equal(result.event.status, 'ready');
-  assert.equal(state.AuditLog.length, 1);
+  assert.equal(state.AuditLedgerEvent.length, 1);
 });
 const zipStub = {
   name: 'unused-reference-provider',

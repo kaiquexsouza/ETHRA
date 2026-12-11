@@ -34,10 +34,7 @@ Liberados depois pelo dono, por mexerem em dado gravado. Nenhum registro antigo 
 - Campos `ContractProductionReconciliation.planned_value` e `InventoryProduct.category` removidos.
 - Entidades `ApprovalPolicy` e `CurrentRoleHolder` removidas (125 para 123 schemas).
 - `QuotationMap` e `ContractQuotationMap` unidas em `QuotationMap`, com `process_type` (`purchase`, `contracting`) obrigatório e filtrado em toda leitura (123 para 122 schemas). `criterion` continua obrigatório: a contratação passou a gravar `lowest_global_price`, o critério que a tela dela já aplica.
-
-### Pendente
-
-- Levar `AuditLog` para o ledger.
+- Item 6c: a trilha do faturamento passou para o livro encadeado `AuditLedgerEvent` e a entidade `AuditLog` foi removida (122 para 121 schemas). `action`, `user_id` e `user_name` viraram `event_type`, `actor_user_id` e `actor_name` (sem nome nem e-mail, o id do usuário); `previous_data` e `new_data` vão dentro de `snapshot`; `unit_id` é gravado quando o registro tem. A captura só não é repetida se já houver elo `valid`. A leitura continua restrita a `admin`.
 
 ### Não executado por outro motivo
 

@@ -44,7 +44,7 @@ Limites do piloto: até 100 eventos por montagem, até 20.000 registros por leit
 
 As verificações incluem formato da competência, data de execução, quantidade inteira positiva para SUS, CNES da unidade, código SIGTAP, referência exata, metadados de instrumento, CBO/CNS e autorizações quando aplicáveis. CNS/CBO são checagens de formato e compatibilidade carregada, não validação nacional de identidade ou vínculo profissional. BPA-I aceita procedimentos elegíveis para apresentação consolidada, conforme o manual BPA. O conflito de BPA-C e BPA-I no mesmo procedimento/competência/estabelecimento é apontado.
 
-`AuditLog` registra os comandos implementados. Não foi convertida a auditoria genérica em ledger imutável, nem certificado todo o controle de acesso assistencial. As pendências de Regulação e de outros gateways permanecem em `REVIEW_FINDINGS.md`.
+O livro encadeado `AuditLedgerEvent` registra os comandos implementados. Não foi certificado todo o controle de acesso assistencial. As pendências de Regulação e de outros gateways permanecem em `REVIEW_FINDINGS.md`.
 
 ## Remessa e legado técnico
 

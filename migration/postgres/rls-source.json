@@ -159,26 +159,6 @@
       ]
     }
   },
-  "AuditLog": {
-    "read": {
-      "user_condition": {
-        "role": "admin"
-      }
-    },
-    "create": {
-      "data.organization_id": "{{user.data.organization_id}}"
-    },
-    "update": {
-      "user_condition": {
-        "role": "admin"
-      }
-    },
-    "delete": {
-      "user_condition": {
-        "role": "admin"
-      }
-    }
-  },
   "BedOccupancy": {
     "read": {
       "user_condition": {

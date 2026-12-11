@@ -1,6 +1,7 @@
 import { resolveEngagement, normalizedCbo, serviceDay } from './professionals.ts';
 import { verifyCareAuthorization } from './careAuthorizations.ts';
 import { readAll, scopedRecord, unitFor } from './access.ts';
+import { appendBillingAudit, hasBillingAudit } from '../billingAudit.ts';
 import {
   BillingError,
   assessEvent,
@@ -172,29 +173,23 @@ export async function auditBilling(
   action: string,
   snapshot: any,
 ) {
-  return db.AuditLog.create({
+  return appendBillingAudit(db, user, {
     organization_id: row.organization_id,
-    user_id: user.id,
-    user_name: user.full_name || user.email || '',
-    action,
+    unit_id: row.unit_id,
+    event_type: action,
     entity_type: entity,
     entity_id: row.id,
-    new_data: snapshot,
-    occurred_at: nowIso(),
+    snapshot: { new_data: snapshot },
   });
 }
 export async function ensureCaptureAudit(db: any, user: any, event: any) {
-  const existing = await db.AuditLog.filter(
-    {
-      organization_id: event.organization_id,
-      entity_type: 'billing_event',
-      entity_id: event.id,
-      action: 'billing_event_captured',
-    },
-    'id',
-    1,
-  );
-  if (existing.length) return;
+  const captured = await hasBillingAudit(db, {
+    organization_id: event.organization_id,
+    entity_type: 'billing_event',
+    entity_id: event.id,
+    event_type: 'billing_event_captured',
+  });
+  if (captured) return;
   await auditBilling(db, user, event, 'billing_event', 'billing_event_captured', {
     competence: event.competence,
     reference_competence: event.reference_competence,

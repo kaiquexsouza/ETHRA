@@ -75,7 +75,7 @@ const seed = (overrides = {}) => ({
   Organization: [org],
   HealthProfessional: [professional],
   SupplierDocument: [],
-  AuditLog: [],
+  AuditLedgerEvent: [],
   ...overrides,
 });
 
@@ -134,7 +134,7 @@ test('professional document stays private and linked to existing HealthProfessio
   assert.equal(result.document.file_uri, 'private://rqe.pdf');
   assert.equal(result.document.document_type, 'rqe');
   assert.equal(store.state.SupplierDocument.length, 1);
-  assert.equal(store.state.AuditLog.length, 1);
+  assert.equal(store.state.AuditLedgerEvent.length, 1);
 });
 
 test('new council clearance supersedes prior active clearance without deleting history', async () => {

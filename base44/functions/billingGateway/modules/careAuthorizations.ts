@@ -1,4 +1,5 @@
 import { readAll, scopedRecord, unitFor } from './access.ts';
+import { appendBillingAudit } from '../billingAudit.ts';
 import { BillingError, text, EDITABLE_EVENT_STATUSES, validCompetence } from './policy.ts';
 
 export async function verifyCareAuthorization(db: any, event: any, authorizationId: string) {
@@ -168,19 +169,19 @@ export async function bindCareAuthorization(db: any, access: any, body: any) {
     ],
   });
   await db.CareAuthorizationUsage.update(usage.id, { status: 'active' });
-  await db.AuditLog.create({
+  await appendBillingAudit(db, access.user, {
     organization_id: unit.organization_id,
-    user_id: access.user.id,
-    user_name: access.user.full_name || '',
+    unit_id: unit.id,
     entity_type: 'billing_event',
     entity_id: row.id,
-    action: 'care_authorization_bound',
-    occurred_at: new Date().toISOString(),
-    new_data: {
-      authorization_id: guide.id,
-      usage_id: usage.id,
-      quantity,
-      official_submission: false,
+    event_type: 'care_authorization_bound',
+    snapshot: {
+      new_data: {
+        authorization_id: guide.id,
+        usage_id: usage.id,
+        quantity,
+        official_submission: false,
+      },
     },
   });
   return {

@@ -1,4 +1,5 @@
 import { unitFor } from './access.ts';
+import { appendBillingAudit } from '../billingAudit.ts';
 import { BillingError, text, validCompetence } from './policy.ts';
 import { nowIso } from './production.ts';
 import { serviceDay } from './professionals.ts';
@@ -190,23 +191,23 @@ export async function createContractEntry(db: any, access: any, body: any) {
     created_by_id: access.user.id,
     created_by_name: access.user.full_name || access.user.email,
   });
-  await db.AuditLog.create({
+  await appendBillingAudit(db, access.user, {
     organization_id: unit.organization_id,
-    user_id: access.user.id,
-    user_name: access.user.full_name || access.user.email || '',
-    action: 'contract_billing_entry_created',
+    unit_id: unit.id,
+    event_type: 'contract_billing_entry_created',
     entity_type: 'contract_billing_entry',
     entity_id: entry.id,
-    new_data: {
-      contract_id: contract.id,
-      competence,
-      service_rate_id: rate.id,
-      service_name: rate.service_name,
-      quantity,
-      unit_value: unitValue,
-      total_value: totalValue,
+    snapshot: {
+      new_data: {
+        contract_id: contract.id,
+        competence,
+        service_rate_id: rate.id,
+        service_name: rate.service_name,
+        quantity,
+        unit_value: unitValue,
+        total_value: totalValue,
+      },
     },
-    occurred_at: nowIso(),
   });
   return { entry };
 }
@@ -232,15 +233,13 @@ export async function cancelContractEntry(db: any, access: any, body: any) {
       .filter(Boolean)
       .join(' '),
   });
-  await db.AuditLog.create({
+  await appendBillingAudit(db, access.user, {
     organization_id: unit.organization_id,
-    user_id: access.user.id,
-    user_name: access.user.full_name || access.user.email || '',
-    action: 'contract_billing_entry_cancelled',
+    unit_id: unit.id,
+    event_type: 'contract_billing_entry_cancelled',
     entity_type: 'contract_billing_entry',
     entity_id: entry.id,
-    new_data: { reason: text(body.reason) },
-    occurred_at: nowIso(),
+    snapshot: { new_data: { reason: text(body.reason) } },
   });
   return { ok: true };
 }
