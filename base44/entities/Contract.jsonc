@@ -140,16 +140,6 @@
     "source_last_instrument": {
       "type": "string"
     },
-    "source_checked_at": {
-      "type": "string",
-      "format": "date"
-    },
-    "source_file_name": {
-      "type": "string"
-    },
-    "source_sheet": {
-      "type": "string"
-    },
     "responsible_user_id": {
       "type": "string"
     },

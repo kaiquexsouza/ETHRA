@@ -76,9 +76,6 @@
     "source_instrument": {
       "type": "string"
     },
-    "source_file_name": {
-      "type": "string"
-    },
     "notes": {
       "type": "string"
     },

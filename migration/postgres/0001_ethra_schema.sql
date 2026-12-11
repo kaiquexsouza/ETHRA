@@ -606,7 +606,6 @@ CREATE TABLE IF NOT EXISTS ethra."care_authorization" (
   "requested_quantity" numeric,
   "authorized_quantity" numeric,
   "evidence_reference" text,
-  "evidence_file_uri" text,
   "payer_name" text,
   "decision_note" text
 );
@@ -908,9 +907,6 @@ CREATE TABLE IF NOT EXISTS ethra."contract" (
   "allow_overage" boolean DEFAULT true,
   "source_addenda_count" bigint DEFAULT 0,
   "source_last_instrument" text,
-  "source_checked_at" date,
-  "source_file_name" text,
-  "source_sheet" text,
   "responsible_user_id" text,
   "status" text NOT NULL DEFAULT 'active' CHECK ("status" IN ('active', 'expired', 'terminated', 'suspended', 'renewal')),
   "notes" text,
@@ -1054,7 +1050,6 @@ CREATE TABLE IF NOT EXISTS ethra."contract_monthly_limit" (
   "ceiling_amount" numeric NOT NULL,
   "allow_overage" boolean DEFAULT true,
   "source_instrument" text,
-  "source_file_name" text,
   "notes" text,
   "status" text NOT NULL DEFAULT 'active' CHECK ("status" IN ('active', 'cancelled'))
 );
@@ -1094,7 +1089,6 @@ CREATE TABLE IF NOT EXISTS ethra."contract_payment" (
   "created_at" timestamptz NOT NULL,
   "notes" text,
   "source_process_number" text,
-  "source_document_name" text,
   "source_as_of_date" date,
   "is_estimated" boolean DEFAULT false,
   "billing_event_ids" jsonb,
@@ -1146,10 +1140,8 @@ CREATE TABLE IF NOT EXISTS ethra."contract_production_reconciliation" (
   "monthly_limit_id" text,
   "planned_value" numeric DEFAULT 0,
   "overage_percent" numeric DEFAULT 0,
-  "balance_after" numeric,
   "source_process_number" text,
   "invoice_number" text,
-  "source_document_name" text,
   "source_as_of_date" date,
   "is_estimated" boolean DEFAULT false
 );
@@ -1228,7 +1220,6 @@ CREATE TABLE IF NOT EXISTS ethra."contract_service_rate" (
   "effective_from" date,
   "effective_to" date,
   "source_instrument" text,
-  "source_file_name" text,
   "notes" text,
   "status" text NOT NULL DEFAULT 'active' CHECK ("status" IN ('active', 'cancelled'))
 );
@@ -1334,7 +1325,6 @@ CREATE TABLE IF NOT EXISTS ethra."department" (
   "code" text,
   "parent_department_id" text,
   "responsible_position_id" text,
-  "responsible_name" text,
   "coordinator_user_id" text,
   "coordinator_name" text,
   "approval_required" boolean DEFAULT true,
@@ -2039,7 +2029,6 @@ CREATE TABLE IF NOT EXISTS ethra."maintenance_work_order" (
   "completed_at" timestamptz,
   "supplier_id" text,
   "contract_id" text,
-  "cost" numeric,
   "created_at" timestamptz NOT NULL,
   "updated_at" timestamptz,
   "notes" text,
@@ -2062,7 +2051,6 @@ CREATE TABLE IF NOT EXISTS ethra."organization" (
   "name" text NOT NULL,
   "legal_name" text,
   "cnpj" text,
-  "logo_url" text,
   "status" text NOT NULL DEFAULT 'active' CHECK ("status" IN ('active', 'inactive'))
 );
 CREATE INDEX IF NOT EXISTS "idx_87c5e9256f" ON ethra."organization" ("status");
@@ -2151,7 +2139,6 @@ CREATE TABLE IF NOT EXISTS ethra."partnership" (
   "transparency_required" boolean DEFAULT true,
   "tcehub_required" boolean DEFAULT true,
   "sgh_required" boolean DEFAULT false,
-  "retention_until" date,
   "responsible_user_id" text,
   "notes" text
 );
@@ -2425,7 +2412,6 @@ CREATE TABLE IF NOT EXISTS ethra."purchase_item" (
   "specification" text,
   "quantity" numeric NOT NULL,
   "unit" text NOT NULL,
-  "estimated_unit_value" numeric,
   "status" text NOT NULL DEFAULT 'active' CHECK ("status" IN ('active', 'cancelled'))
 );
 CREATE INDEX IF NOT EXISTS "idx_62c854cf5b" ON ethra."purchase_item" ("organization_id");
@@ -2597,7 +2583,6 @@ CREATE TABLE IF NOT EXISTS ethra."quotation" (
   "discount_value" numeric DEFAULT 0,
   "subtotal_value" numeric DEFAULT 0,
   "total_value" numeric NOT NULL DEFAULT 0,
-  "attachment_url" text,
   "notes" text,
   "status" text NOT NULL DEFAULT 'received' CHECK ("status" IN ('draft', 'received', 'validated', 'disqualified', 'selected'))
 );
@@ -2938,7 +2923,6 @@ CREATE TABLE IF NOT EXISTS ethra."unit" (
   "organization_id" text NOT NULL,
   "code" text NOT NULL,
   "name" text NOT NULL,
-  "logo_url" text,
   "cnes" text,
   "municipality_ibge" text,
   "sus_enabled" boolean DEFAULT false,
@@ -2968,8 +2952,7 @@ CREATE TABLE IF NOT EXISTS ethra."user" (
   "position_id" text,
   "job_title" text,
   "access_profile_id" text,
-  "phone" text,
-  "last_access_at" timestamptz
+  "phone" text
 );
 CREATE INDEX IF NOT EXISTS "idx_30e42b0819" ON ethra."user" ("organization_id");
 CREATE INDEX IF NOT EXISTS "idx_ce71ec89f8" ON ethra."user" ("status");

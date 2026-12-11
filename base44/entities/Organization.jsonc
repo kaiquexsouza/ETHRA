@@ -11,9 +11,6 @@
     "cnpj": {
       "type": "string"
     },
-    "logo_url": {
-      "type": "string"
-    },
     "status": {
       "type": "string",
       "enum": [

@@ -121,9 +121,6 @@
     "evidence_reference": {
       "type": "string"
     },
-    "evidence_file_uri": {
-      "type": "string"
-    },
     "payer_name": {
       "type": "string"
     },

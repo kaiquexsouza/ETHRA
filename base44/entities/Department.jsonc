@@ -17,9 +17,6 @@
     "responsible_position_id": {
       "type": "string"
     },
-    "responsible_name": {
-      "type": "string"
-    },
     "coordinator_user_id": {
       "type": "string"
     },

@@ -55,7 +55,7 @@ const gatewayOnlyWrites = new Set([
   'PublicationQueue',
 ]);
 
-const selfEditableUserFields = new Set(['full_name', 'phone', 'last_access_at']);
+const selfEditableUserFields = new Set(['full_name', 'phone']);
 const administratorEditableUserFields = new Set([
   ...selfEditableUserFields,
   'status',

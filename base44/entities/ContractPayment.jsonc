@@ -109,9 +109,6 @@
     "source_process_number": {
       "type": "string"
     },
-    "source_document_name": {
-      "type": "string"
-    },
     "source_as_of_date": {
       "type": "string",
       "format": "date"

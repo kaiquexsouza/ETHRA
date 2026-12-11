@@ -11,9 +11,6 @@
     "name": {
       "type": "string"
     },
-    "logo_url": {
-      "type": "string"
-    },
     "cnes": {
       "type": "string"
     },

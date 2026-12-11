@@ -68,10 +68,6 @@
       "type": "boolean",
       "default": false
     },
-    "retention_until": {
-      "type": "string",
-      "format": "date"
-    },
     "responsible_user_id": {
       "type": "string"
     },

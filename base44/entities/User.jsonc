@@ -27,10 +27,6 @@
     },
     "phone": {
       "type": "string"
-    },
-    "last_access_at": {
-      "type": "string",
-      "format": "date-time"
     }
   },
   "required": []

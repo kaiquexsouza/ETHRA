@@ -29,9 +29,6 @@
     "unit": {
       "type": "string"
     },
-    "estimated_unit_value": {
-      "type": "number"
-    },
     "status": {
       "type": "string",
       "enum": [

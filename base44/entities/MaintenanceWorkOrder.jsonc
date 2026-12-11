@@ -80,9 +80,6 @@
     "contract_id": {
       "type": "string"
     },
-    "cost": {
-      "type": "number"
-    },
     "created_at": {
       "type": "string",
       "format": "date-time"
