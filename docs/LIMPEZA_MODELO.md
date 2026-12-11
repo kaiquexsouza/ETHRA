@@ -25,20 +25,19 @@ Em 11/12/2026 o dono pediu para marcar todos os itens como aprovados. Regras de 
 - Itens 3a, 3b e `MIRA`/`RIRA`: valores removidos dos schemas, as opções correspondentes do filtro do Financeiro e a função sem chamador `markProductForTaxonomyReview`.
 - Item 5: viraram enum `ClinicalVisit.status`, `ProcessDocument.category`, `ContractBillingEntry.rate_kind`, `ProcessMovement.from_stage`/`to_stage` (com vazio) e `AuditLedgerEvent.void_reason`.
 
-### Parado: pode existir em dado gravado
+Liberados depois pelo dono, por mexerem em dado gravado. Nenhum registro antigo foi convertido: base local criada antes deve ser recriada.
 
-| Item                                                        | Quem grava                                                                                            |
-| ----------------------------------------------------------- | ----------------------------------------------------------------------------------------------------- |
-| `done` vira `completed` (`WorkTask`, `WorkDemand`)          | `workTasksGateway` (`entry.ts`, `taskRules.ts`) e a demonstração                                      |
-| `under_review` vira `review` (`LegalComplianceRequirement`) | demonstração (`server/local/demo/governance.mjs`)                                                     |
-| `goias` vira `state` (`LegalComplianceRequirement`)         | padrão do formulário em `src/pages/Compliance.jsx`                                                    |
-| `entity_type` em minúsculas com sublinhado                  | gateways gravam `BillingEvent`, `BedOccupancy` e outros; a demonstração grava `Contract` e `WorkPlan` |
-| `FinancialTitle.document_type` vira enum, sem o instrumento | `financialCoreGateway/entry.ts` grava o `billing_type` do lote                                        |
-| Campo `ContractProductionReconciliation.planned_value`      | padrão `0` do schema; o servidor local recusa campo desconhecido ao atualizar                         |
-| Campo `InventoryProduct.category`                           | `catalogService.js` e `inventoryService.js` gravam vazio                                              |
-| Entidades `ApprovalPolicy` e `CurrentRoleHolder`            | demonstração; nada lê                                                                                 |
-| Unir `QuotationMap` e `ContractQuotationMap`                | compras, contratação e demonstração                                                                   |
-| `AuditLog` no ledger                                        | `billingGateway` grava e lê; depende da padronização de `entity_type`                                 |
+- `done` virou `completed` em `WorkTask` e `WorkDemand`.
+- Em `LegalComplianceRequirement`, `under_review` virou `review` e `goias` virou `state` ("Estadual").
+- `entity_type` gravado em minúsculas com sublinhado (os nomes de tabela e o parâmetro do histórico assistencial não mudaram).
+- `FinancialTitle.document_type` virou enum; o instrumento SUS passou para `billing_instrument`.
+- Campos `ContractProductionReconciliation.planned_value` e `InventoryProduct.category` removidos.
+- Entidades `ApprovalPolicy` e `CurrentRoleHolder` removidas (125 para 123 schemas).
+
+### Pendente
+
+- Unir `QuotationMap` e `ContractQuotationMap`.
+- Levar `AuditLog` para o ledger.
 
 ### Não executado por outro motivo
 
