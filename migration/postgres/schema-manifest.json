@@ -3,7 +3,7 @@
   "target": "postgresql",
   "generator_version": 1,
   "source_schema_count": 125,
-  "source_sha256": "470857d41abf7af85a44fc9bc9e801b0a3df857fe6dc161b524698d567f819bd",
+  "source_sha256": "9909fb9c5acddf0ba49d37aaefb37a2a98ddf2539e588b773ef1cd08ec860fb0",
   "sql_file": "0001_ethra_schema.sql",
   "target_schema": "ethra",
   "id_strategy": "preserve-source-id-as-text",

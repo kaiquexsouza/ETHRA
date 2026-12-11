@@ -1778,7 +1778,6 @@ CREATE TABLE IF NOT EXISTS ethra."inventory_product" (
   "code" text NOT NULL,
   "description" text NOT NULL,
   "specification" text,
-  "category" text,
   "material_type_id" text,
   "group_id" text,
   "subgroup_id" text,

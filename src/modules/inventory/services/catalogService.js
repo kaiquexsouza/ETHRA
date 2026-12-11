@@ -119,7 +119,6 @@ export async function createInventoryProduct({ organizationId, data, user }) {
     code,
     description,
     specification: String(data.specification || '').trim(),
-    category: '',
     material_type_id: materialType.id,
     group_id: data.group_id,
     subgroup_id: data.subgroup_id,

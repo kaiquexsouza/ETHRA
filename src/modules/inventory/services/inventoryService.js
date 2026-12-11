@@ -225,7 +225,6 @@ export async function ensureProductFromPurchaseItem({
     code: `AUTO-${String(purchaseItem.id).slice(-8).toUpperCase()}`,
     description: purchaseItem.description,
     specification: purchaseItem.specification || '',
-    category: '',
     group_id: '',
     subgroup_id: '',
     classification_status: 'pending',

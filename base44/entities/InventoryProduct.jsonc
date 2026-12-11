@@ -14,9 +14,6 @@
     "specification": {
       "type": "string"
     },
-    "category": {
-      "type": "string"
-    },
     "material_type_id": {
       "type": "string"
     },

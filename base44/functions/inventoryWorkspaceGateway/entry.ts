@@ -76,7 +76,6 @@ Deno.serve(async (req) => {
       'lot_control',
       'expiration_control',
       'classification_status',
-      'category',
       'manufacturer',
       'barcode',
     ]);
