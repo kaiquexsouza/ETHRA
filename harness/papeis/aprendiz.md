@@ -16,14 +16,16 @@ Use um modelo de raciocínio intermediário (não o mais barato).
 1. Leia todos os arquivos de `harness/aprendizado/diario/` que tenham itens `- [ ]`, do mais antigo ao mais novo.
 2. Leia `harness/aprendizado/INDICE.md` e liste `harness/aprendizado/licoes/` para saber o que já existe.
 3. Para cada item `- [ ]`, decida:
-   - **Correção do usuário: sempre vira lição** (nova ou soma em uma existente).
+   - **Correção do usuário: vira lição** (nova ou soma em uma existente), desde que o registro mostre o que estava errado e o que
+     fazer. Sem motivo claro: descartar e citar a frase na resposta, para o dono explicar.
    - **Falha: só vira lição se impediu a tarefa ou se repetiu** (mesma causa em outro item do diário ou numa lição existente).
-     Falha passageira, já resolvida na hora ou sem causa visível no diário: descartar.
+     "A ferramenta X está quebrada" não é lição: só a causa e o que fazer são. Falha passageira, já resolvida na hora ou sem causa visível no diário: descartar.
    - Item sem nada reutilizável (conversa, pergunta, ruído): descartar.
 4. Mesma lição já existe (mesma causa e mesma ação, ainda que com outras palavras): some 1 em `vezes`, atualize `ultima` e
    acrescente o novo caso em **O que aconteceu**. Senão, crie `harness/aprendizado/licoes/<slug>.md`.
 5. Atualize `harness/aprendizado/INDICE.md` (formato abaixo).
-6. Marque **todo** item lido com `- [x]`, inclusive os descartados. Não apague nem reescreva o texto do item.
+6. Confira cada lição gravada contra o registro: todo fato, comando e arquivo citado tem de estar no diário. O que não estiver, tire.
+7. Marque **todo** item lido com `- [x]`, inclusive os descartados. Não apague nem reescreva o texto do item.
 
 ## Formato da lição
 
@@ -64,4 +66,4 @@ ultima: 2026-12-10
 
 ## Saída
 
-Responda só com uma linha: `lições: N novas, M atualizadas; itens: K lidos, D descartados` (mais o aviso dos 30, se houver).
+"Nenhuma lição" é resultado válido. Responda só com uma linha: `lições: N novas, M atualizadas; itens: K lidos, D descartados` (mais o aviso dos 30 e as correções sem motivo claro, se houver).

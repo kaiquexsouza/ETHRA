@@ -8,6 +8,8 @@ ETHRA Hospital OS: gestão hospitalar (compras e contratações, contratos, esto
 - Ao fim do trabalho, se `harness/aprendizado/diario/` tiver itens `- [ ]`, acione o papel `aprendiz` (`harness/papeis/aprendiz.md`) antes de encerrar.
 - `harness/estado/ATUAL.md` (até 60 linhas) diz onde paramos: pedido do dono, bloco, próximo passo, decisões tomadas sozinho (`Decisão: X; porquê; custo se errado`) e assuntos fora do bloco. O `lembrar` mostra no início e após compactação; atualize ao fechar cada bloco.
 - Antes de criar módulo novo ou passar de ~30 chamadas: escreva até 3 premissas que, se falsas, jogam o trabalho fora; confira no código as que der e pergunte as outras ao dono.
+- Percebeu que o dono corrigiu você e o diário não registrou (o `diario` só reconhece algumas palavras): acrescente `- [ ] HH:MM correção: "<frase do dono>"` no arquivo do dia em `harness/aprendizado/diario/`.
+- Decisão de projeto mora no repositório (`ATUAL.md`, `docs/`, `harness/`); a memória automática do Claude guarda só preferência pessoal do dono.
 - Um bloco por sessão: ao fechar, sugira ao dono abrir outra. Assunto novo, sessão nova.
 - Três tentativas sem avanço no mesmo erro: pare, registre em `ATUAL.md` e mude de abordagem ou pergunte.
 
