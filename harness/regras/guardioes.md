@@ -28,6 +28,9 @@ Legenda do mecanismo:
 | 12 | Não commitar `harness/aprendizado/diario/` (nem com `git add -f`); escrita livre só em `harness/aprendizado/` | O diário guarda o texto bruto que o usuário digitou. | G (`git add -f`), P (escrita livre só em `harness/aprendizado/`) | `guarda` (`git add -f`), escrita livre em `harness/aprendizado/` (`settings.json`), `.gitignore:55` |
 | 13 | Não incluir agente de IA como autor ou coautor de commit (`Co-Authored-By`, `Signed-off-by`, `--author`, "Generated with") | Pedido do dono (2026-12-11): a autoria do histórico é de pessoas. | G (padrão na mensagem e `--author`) | `guarda` (comando `git commit`) e hook `commit-msg` (mensagem e autor) |
 
+Além da lista: mudança de alto risco (caminhos em `harness/hooks/revisao.py`) só é commitada com parecer do `revisor` em
+`harness/revisoes/`, mais novo que a mudança e sem BLOQUEIA (`guarda` no `git commit`, `cobrar` no fim do turno).
+
 ## Arquivos gerados (item 5)
 
 | Arquivo | Fonte | Gerador |

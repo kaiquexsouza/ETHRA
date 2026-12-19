@@ -11,6 +11,7 @@ import os  # noqa: E402
 import re  # noqa: E402
 
 from evento import bloquear, git, ler_evento, raiz, relativo, seguir  # noqa: E402
+from revisao import pendencia  # noqa: E402
 
 GERADO = 'item 5: arquivo gerado, a edição à mão some na próxima geração'
 # ------------------------------------------------------------------ caminhos (entrada.file_path, relativo à raiz)
@@ -121,14 +122,14 @@ def npx_desconhecido(comando):
     return None
 
 
-def commit_na_main(comando):
-    """item 7: commitar na main."""
+def commit_barrado(comando):
+    """item 7: commitar na main. Alto risco: commitar sem parecer do revisor."""
     if not re.search(r'\bgit\b' + SEG + r'\scommit\b', comando, re.I):
         return None
     codigo, ramo = git('rev-parse', '--abbrev-ref', 'HEAD', timeout=10)
     if codigo == 0 and ramo.strip() in ('main', 'master'):
         return f'item 7: commit na {ramo.strip()}; crie um ramo antes'
-    return None
+    return pendencia()
 
 
 def motivo_do_bloqueio(ev):
@@ -144,7 +145,7 @@ def motivo_do_bloqueio(ev):
         for rx, motivo in COMANDOS:
             if rx.search(comando) or rx.search(com_barra):
                 return motivo
-        return npx_desconhecido(comando) or commit_na_main(comando)
+        return npx_desconhecido(comando) or commit_barrado(comando)
     return None
 
 

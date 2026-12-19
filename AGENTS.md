@@ -14,7 +14,7 @@ ETHRA Hospital OS: gestão hospitalar (compras e contratações, contratos, esto
 ## Não mexer sem pedido explícito
 
 - Projeto legado: duplicação e código morto existentes são conhecidos. Não corrigir nada fora do pedido.
-- Alto risco (exige commit de checkpoint e `npm run check`): RLS, auth, exclusão, assinaturas, schemas em `base44/entities/`, `migration/postgres/`.
+- Alto risco (exige commit de checkpoint e `npm run check`): RLS, auth, exclusão, assinaturas, schemas em `base44/entities/`, `migration/postgres/`, `server/local/data*`. Só commite com o `revisor` aprovando (parecer em `harness/revisoes/`; até 2 novas revisões, depois o dono decide). Ao pedir a revisão, diga o que revisar, nunca a sua conclusão.
 - Base44 será substituído (fases em `docs/PORTABILITY_ARCHITECTURE.md:123-186`): código novo não amplia o acoplamento; SDK só em `src/platform/adapters/base44/` e `base44/functions/*/runtime.ts` (`npm run check:portability`).
 - Mudança de estado de processo só via `signedProcessMovement` (`src/lib/signedActions.js:70`), nunca `Process.update` direto.
 - Nunca alterar código-fonte ao caracterizar: diferença é mudança pedida (regenerar e revisar o diff) ou regressão (consertar o código).

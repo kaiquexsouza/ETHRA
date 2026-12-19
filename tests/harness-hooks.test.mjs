@@ -162,3 +162,40 @@ test('referência arquivo:linha quebrada é acusada', async () => {
   assert.equal(conferir('`a.js:1` (:9)'), 1);
   assert.equal(conferir('`b.js:1`'), 1);
 });
+
+test('lembrar mostra o estado do trabalho, inclusive após compactação', opcoes, async () => {
+  const alvo = gravar('harness/estado/ATUAL.md', `bloco em andamento: X\n${'linha\n'.repeat(80)}`);
+  const inicio = await rodar('lembrar.py', { source: 'startup' });
+  assert.match(inicio.saida, /bloco em andamento: X/);
+  assert.match(inicio.saida, /encurte-o/);
+  assert.doesNotMatch(inicio.saida, /compactado/);
+  assert.match((await rodar('lembrar.py', { source: 'compact' })).saida, /compactado[\s\S]*bloco/);
+  fs.rmSync(alvo);
+});
+
+test('alto risco sem parecer do revisor não encerra o turno nem vira commit', opcoes, async () => {
+  const entidade = gravar('base44/entities/Teste.jsonc', '{}\n');
+  const conferir = async (codigo, motivo) => {
+    const rs = await Promise.all([
+      rodar('cobrar.py'),
+      rodar('guarda.py', comando('git commit -m x')),
+    ]);
+    for (const r of rs) {
+      assert.equal(r.codigo, codigo, r.erro);
+      if (motivo) assert.match(r.erro, motivo);
+    }
+  };
+  const hora = (alvo, segundos) =>
+    fs.utimesSync(alvo, new Date(), new Date(Date.now() + segundos * 1000));
+  await conferir(2, /sem revisão: base44\/entities\/Teste\.jsonc/);
+  const parecer = gravar('harness/revisoes/2026-01-01-teste.md', 'BLOQUEIA a:1 — x\n');
+  hora(parecer, 10);
+  await conferir(2, /tem BLOQUEIA/);
+  fs.writeFileSync(parecer, 'aprovado\nNão julguei: nada\n');
+  hora(parecer, 10);
+  await conferir(0);
+  hora(entidade, 20);
+  await conferir(2, /sem revisão/);
+  fs.rmSync(path.join(repo, 'base44'), { recursive: true });
+  await conferir(0);
+});
