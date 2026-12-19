@@ -266,3 +266,66 @@ test('Origem gateway pagina, soma a contagem e repassa o erro do servidor', asyn
   await assert.rejects(source.count('Falha'), /respondeu 403: negado/);
   assert.deepEqual(source.describe(), { kind: 'base44-export-gateway', host: 'exemplo.invalid' });
 });
+
+test('Data, hora e número só passam em formato estrito; o que é cortado fica anotado', () => {
+  const dateTime = { type: 'string', format: 'date-time' };
+  const date = { type: 'string', format: 'date' };
+  for (const value of ['1', '01/02/2024', '2024/01/15 10:00', '2024-02-30T00:00:00Z'])
+    assert.equal(normalizeValue('t', dateTime, value).invalid, true, value);
+  assert.deepEqual(normalizeValue('t', dateTime, '2026-01-02T03:04:05-03'), {
+    value: '2026-01-02T06:04:05.000Z',
+  });
+  assert.deepEqual(normalizeValue('t', dateTime, '2026-01-02T03:04:05.123456Z'), {
+    value: '2026-01-02T03:04:05.123Z',
+    truncated: true,
+  });
+  for (const value of ['2024-02-30', '2024-01-15lixo', '15/01/2024'])
+    assert.equal(normalizeValue('d', date, value).invalid, true, value);
+  assert.deepEqual(normalizeValue('d', date, '2024-01-16T02:00:00Z'), {
+    value: '2024-01-16',
+    truncated: true,
+  });
+  for (const value of ['0x10', '0b11', '1_000', 'Infinity'])
+    assert.equal(normalizeValue('n', { type: 'number' }, value).invalid, true, value);
+  assert.deepEqual(normalizeValue('n', { type: 'number' }, '-1.5e2'), { value: -150 });
+});
+
+test('Origem não para em página curta: o provedor pode devolver menos que o pedido', async () => {
+  const records = Array.from({ length: 7 }, (_, index) => ({ id: 'r' + index }));
+  const fetchImpl = async (_url, init) => {
+    const body = JSON.parse(init.body);
+    // Provedor que limita a 3 por chamada, abaixo do pedido de 5.
+    return {
+      ok: true,
+      json: async () => ({
+        records: records.slice(body.skip, body.skip + Math.min(body.limit, 3)),
+      }),
+    };
+  };
+  const source = gatewaySource({
+    url: 'https://exemplo.invalid/x',
+    token: 't',
+    fetchImpl,
+    pageSize: 5,
+  });
+  const ids = [];
+  for await (const page of source.pages('Unit')) ids.push(...page.map((row) => row.id));
+  assert.deepEqual(
+    ids,
+    records.map((row) => row.id),
+  );
+});
+
+test('Ensaio exige ao menos uma rodada', async () => {
+  const { rehearse } = await import('../scripts/lib/data-migration/postgres.mjs');
+  for (const runs of [0, NaN, 1.5])
+    await assert.rejects(rehearse({ pool: null, dir: '.', model, runs }), /ao menos 1 rodada/);
+});
+
+test('Linha ilegível na exportação não expõe o conteúdo no erro', async (t) => {
+  const dir = tempDir(t);
+  await exportData({ source: arraySource(validData()), model, dir, entities: ['Unit'] });
+  fs.writeFileSync(path.join(dir, 'entities', 'Unit.ndjson'), '{"cpf":"52998224725",\n');
+  const { problems } = await verifyExport(dir, model);
+  assert.deepEqual(problems, ['Unit: Unit: linha 1 ilegível.']);
+});

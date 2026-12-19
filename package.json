@@ -15,6 +15,7 @@
     "generate:postgres-model": "node scripts/generate-postgres-model.mjs",
     "check:postgres-model": "node scripts/generate-postgres-model.mjs --check",
     "check:functions": "node scripts/check-functions.mjs",
+    "migracao": "node scripts/data-migration.mjs",
     "check": "npm run format:check && npm run check:architecture && npm run check:portability && npm run check:postgres-model && npm run typecheck && npm run lint && npm run check:functions && npm test && npm run build",
     "format:check": "prettier --check \"src/**/*.{js,jsx,ts,tsx,css}\" \"base44/functions/**/*.ts\" \"scripts/*.{mjs,json}\" \"tests/*.mjs\" \"docs/*.md\" README.md AGENTS.md \"*.config.js\" jsconfig.json package.json .prettierrc.json \"server/local/**/*.mjs\"",
     "format": "prettier --write \"src/**/*.{js,jsx,ts,tsx,css}\" \"base44/functions/**/*.ts\" \"scripts/*.{mjs,json}\" \"tests/*.mjs\" \"docs/*.md\" README.md AGENTS.md \"*.config.js\" jsconfig.json package.json .prettierrc.json \"server/local/**/*.mjs\"",

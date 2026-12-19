@@ -1,6 +1,16 @@
 // Origens da exportação: todas devolvem páginas ordenadas por id e a contagem por entidade.
 export const PAGE_SIZE = 500;
 
+// Avança pelo que veio e só para em página vazia: página curta não quer dizer fim.
+async function* paginate(fetchPage) {
+  for (let skip = 0; ; ) {
+    const page = await fetchPage(skip);
+    if (!page.length) return;
+    yield page;
+    skip += page.length;
+  }
+}
+
 // Armazenamento local (SQLite): usado no ensaio com dados sintéticos.
 export function localStoreSource(store, { pageSize = PAGE_SIZE } = {}) {
   const db = store.entitiesFor(null, { serviceRole: true });
@@ -11,13 +21,7 @@ export function localStoreSource(store, { pageSize = PAGE_SIZE } = {}) {
       for await (const page of this.pages(entity)) total += page.length;
       return total;
     },
-    async *pages(entity) {
-      for (let skip = 0; ; skip += pageSize) {
-        const page = await db[entity].filter({}, 'id', pageSize, skip);
-        if (page.length) yield page;
-        if (page.length < pageSize) return;
-      }
-    },
+    pages: (entity) => paginate((skip) => db[entity].filter({}, 'id', pageSize, skip)),
   };
 }
 
@@ -49,12 +53,9 @@ export function gatewaySource({ url, token, fetchImpl = fetch, pageSize = PAGE_S
         skip = result.next_skip;
       }
     },
-    async *pages(entity) {
-      for (let skip = 0; ; skip += pageSize) {
-        const { records } = await call({ action: 'page', entity, skip, limit: pageSize });
-        if (records.length) yield records;
-        if (records.length < pageSize) return;
-      }
-    },
+    pages: (entity) =>
+      paginate(
+        async (skip) => (await call({ action: 'page', entity, skip, limit: pageSize })).records,
+      ),
   };
 }

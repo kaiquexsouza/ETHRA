@@ -56,7 +56,7 @@ test('independent local server exercises real HTTP, SQLite, files and Cortex gat
     await t.test('unauthenticated data is denied and gateway inventory is available', async () => {
       const health = await request('health', { method: 'GET' });
       ok(health);
-      assert.equal(health.data.gateways, 29);
+      assert.equal(health.data.gateways, 30);
       assert.equal((await request('auth/me', { method: 'GET' })).status, 401);
       assert.equal((await entity('InstitutionalDocument', 'list')).status, 401);
       const bad = await request('auth/login', {

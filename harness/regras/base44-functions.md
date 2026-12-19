@@ -4,7 +4,7 @@ Aplica-se a: `base44/functions/**`
 
 - Cada gateway é uma pasta com `entry.ts` (handler `Deno.serve`) e `runtime.ts` (adaptador do provider).
   Modelo: `base44/functions/transparencyGateway/entry.ts:2` (importa o runtime) e `:247` (`Deno.serve`).
-- `runtime.ts` é idêntico nos 29 gateways (mesmo hash); `npm run check:portability` confere. Não editar um só.
+- `runtime.ts` é idêntico nos 30 gateways (mesmo hash); `npm run check:portability` confere. Não editar um só.
 - Gateway grande se divide em `modules/`, sem concentrar fluxo novo em `entry.ts`.
   Modelo: `base44/functions/susBillingGateway/modules/` (`src/modules/README.md`, seção "Backend SUS").
 - `entry.ts` e módulos não importam SDK de provider; só `runtime.ts` importa `npm:@base44/sdk` (`scripts/check-portability.mjs:53-56`).

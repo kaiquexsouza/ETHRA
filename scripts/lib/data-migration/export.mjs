@@ -111,7 +111,19 @@ export async function* readEntity(dir, entity) {
     input: fs.createReadStream(file, 'utf8'),
     crlfDelay: Infinity,
   });
-  for await (const line of lines) if (line) yield JSON.parse(line);
+  let number = 0;
+  for await (const line of lines) {
+    number += 1;
+    if (!line) continue;
+    let document;
+    try {
+      document = JSON.parse(line);
+    } catch {
+      // A mensagem do JSON.parse cita um trecho da linha, que tem dado pessoal.
+      throw new Error(`${entity}: linha ${number} ilegível.`);
+    }
+    yield document;
+  }
 }
 
 // Recalcula contagem e hashes de cada entidade e compara com o manifesto.

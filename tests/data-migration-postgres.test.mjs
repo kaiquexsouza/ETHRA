@@ -96,3 +96,26 @@ test('Importação recusa tabela de destino com dados', options, async (t) => {
   await importExport({ pool, schema, dir, model });
   await assert.rejects(importExport({ pool, schema, dir, model }), /não está vazia/);
 });
+
+test('Recusa do PostgreSQL vira mensagem sem o valor do registro', options, async (t) => {
+  const pool = openPool(t);
+  const schema = await freshSchema(t, pool);
+  const data = validData();
+  // Passa na normalização, mas não cabe em bigint: só o banco recusa.
+  data.InventoryProductGroup = [
+    {
+      id: 'grp-1',
+      created_date: '2026-01-01T00:00:00Z',
+      updated_date: '2026-01-01T00:00:00Z',
+      organization_id: 'org-1',
+      code: 'G1',
+      name: 'G',
+      status: 'active',
+      sort_order: 1e20,
+    },
+  ];
+  const dir = await exported(t, data);
+  const error = await importExport({ pool, schema, dir, model }).catch((caught) => caught);
+  assert.match(error.message, /InventoryProductGroup: PostgreSQL recusou o lote a partir de grp-1/);
+  assert.doesNotMatch(error.message, /100000000000000000000|1e\+?20/);
+});

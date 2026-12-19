@@ -1,5 +1,5 @@
 {
-  "administration": ["sessionGateway", "presentationCleanupGateway"],
+  "administration": ["sessionGateway", "presentationCleanupGateway", "exportGateway"],
   "processes": ["secureProcessAction", "processInboxGateway", "secureAudit", "workTasksGateway"],
   "purchases": ["purchaseFinanceGateway"],
   "suppliers": ["cnpjLookup", "supplierComplianceGateway"],

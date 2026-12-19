@@ -9,7 +9,7 @@
 - O SDK do Base44 está bem confinado no código. A operação, não: banco, sessão, convite e recuperação de senha, arquivos privados, execução das functions, IA do Cortex e deploy ainda são dele. A pasta `base44/` também é a casa dos 134 schemas e dos 29 gateways.
 - `server/local` serve de esqueleto do backend definitivo, mas não serve como está.
 - O grosso do trabalho é armazenamento em PostgreSQL, autenticação completa, arquivos e, se houver, migração de dados.
-- **Respondido:** o Base44 não tem mais nada a preservar. Não há exportação nem migração de dados: as etapas 12 e 13 caem, e vale a ordem "sem dados reais" da seção 5.
+- **Em conferência (18/12/2026):** estava registrado que o Base44 não tem nada a preservar, mas o painel nunca foi consultado. A contagem do `docs/PLANO_MIGRACAO_DADOS.md` (passo 1) responde. Se der zero, as etapas 12 e 13 caem e vale a ordem "sem dados reais" da seção 5.
 - **Decidido:** o trabalho é feito na branch `refatoração`, tirando tudo do Base44. A remoção vem no começo (etapas 2 a 4), sem convivência entre os dois na branch.
 - **Incluído:** parte do sistema pressupõe Goiás, Rio Verde e as unidades CEMAB e HMIAB. A etapa C1 trata disso, para atender outros clientes. Não faz parte da saída do Base44.
 
@@ -133,7 +133,7 @@ Volume de dados e arquivos, usuários, segredos configurados, automações agend
 
 | #   | Decisão                   | Recomendação                                                                       |
 | --- | ------------------------- | ---------------------------------------------------------------------------------- |
-| D0  | Há dados reais no Base44? | **Respondido: não há nada a preservar.**                                           |
+| D0  | Há dados reais no Base44? | **Em conferência:** contagem do `PLANO_MIGRACAO_DADOS.md`, passo 1.                |
 | D1  | Framework do backend      | Node 24 com `node:http`, como já está, mais o driver `pg`.                         |
 | D2  | Autenticação              | Própria, evoluindo `server/local/auth.mjs`.                                        |
 | D3  | Arquivos                  | Disco privado do servidor, atrás de uma interface; bucket S3 se for para a nuvem.  |
@@ -255,12 +255,14 @@ Novas dependências (`pg`, envio de e-mail e, na nuvem, cliente S3) precisam do 
 - **Entrega:** exportador (na branch com o SDK) e importador (aqui) versionados para registros, usuários e arquivos, com contagem por entidade, checksum e conversão de `file_uri`. Segue os passos de `ETHRA_SELF_HOSTED_ROADMAP.md:116-125`. Nada de script improvisado com dado de paciente.
 - **Pronto quando:** dois ensaios completos seguidos terminam com diferença zero.
 - **Risco:** **alto:** perda de dado, exposição de dado pessoal, limites de exportação do Base44.
+- **Andamento:** exportação, relatório, importação, reconciliação e ensaio prontos; procedimento e pendências em `docs/PLANO_MIGRACAO_DADOS.md`.
 
 ### 13. Homologação comparada e corte (só com dados reais)
 
 - **Entrega:** usuários-chave repetem a matriz de paridade sobre os dados migrados; corte em janela com o Base44 congelado, sem escrita dupla; plano de volta.
 - **Pronto quando:** aceite por área, reconciliação final zerada e volta ensaiada. O Base44 fica somente leitura por um prazo combinado, e a conta só é cancelada depois de um backup verificado.
 - **Risco:** **alto.** Depois que houver escrita no ambiente novo, voltar custa caro.
+- **Andamento:** roteiro de corte e plano de retorno em `docs/PLANO_MIGRACAO_DADOS.md`, seções 4 e 5.
 
 ### M1. Limpeza de enums
 

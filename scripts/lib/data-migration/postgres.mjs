@@ -80,10 +80,17 @@ export async function importExport({ pool, schema, dir, model }) {
               .join(',') +
             ')',
         );
-        await client.query(
-          `INSERT INTO ${table} (${columns.map(quote).join(',')}) VALUES ${values.join(',')}`,
-          params,
-        );
+        try {
+          await client.query(
+            `INSERT INTO ${table} (${columns.map(quote).join(',')}) VALUES ${values.join(',')}`,
+            params,
+          );
+        } catch (error) {
+          // A mensagem do PostgreSQL pode citar o valor do registro: sai só código e coluna.
+          throw new Error(
+            `${entity}: PostgreSQL recusou o lote a partir de ${batch[0].id} (código ${error.code || '?'}, coluna ${error.column || '?'}).`,
+          );
+        }
         counts[entity] += batch.length;
         batch = [];
       };
@@ -159,6 +166,8 @@ export async function reconcilePostgres({ pool, schema, dir, model }) {
  * Pronto quando todas as rodadas terminam com diferença zero.
  */
 export async function rehearse({ pool, dir, model, runs = 2, keepSchema = false }) {
+  if (!Number.isSafeInteger(runs) || runs < 1)
+    throw new Error('O ensaio precisa de ao menos 1 rodada.');
   const results = [];
   for (let run = 1; run <= runs; run += 1) {
     const schema = `ethra_ensaio_${Date.now()}_${run}`;

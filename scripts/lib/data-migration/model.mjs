@@ -75,6 +75,15 @@ export function modelIssues(model) {
     ...Object.keys(model.relations.exceptions || {}),
   ])
     if (!used.has(key)) issues.push(`relations.jsonc: "${key}" não corresponde a coluna existente`);
+  const onDelete = model.relations.on_delete || {};
+  for (const key of [...(onDelete.cascade || []), ...(onDelete.set_null || [])]) {
+    const [entity, column] = key.split('.');
+    if (!resolveRelation(model.relations, entity, column)?.targets || !used.has(key))
+      issues.push(`relations.jsonc: on_delete "${key}" não é coluna com chave estrangeira`);
+  }
+  for (const key of onDelete.set_null || [])
+    if (model.schemas.get(key.split('.')[0])?.required?.includes(key.split('.')[1]))
+      issues.push(`relations.jsonc: on_delete "${key}" anula coluna obrigatória`);
   for (const rule of model.constraints.unique || []) {
     const schema = model.schemas.get(rule.entity);
     if (!schema) {

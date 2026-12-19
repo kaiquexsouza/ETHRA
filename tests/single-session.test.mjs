@@ -397,7 +397,7 @@ test('all backend provider adapters carry the same single-session guard', () => 
       (entry) => entry.isDirectory() && fs.existsSync(path.join(root, entry.name, 'entry.ts')),
     )
     .map((entry) => fs.readFileSync(path.join(root, entry.name, 'runtime.ts'), 'utf8'));
-  assert.equal(runtimes.length, 29);
+  assert.equal(runtimes.length, 30);
   assert.equal(new Set(runtimes).size, 1);
   assert.match(runtimes[0], /assertSingleSession/);
   assert.match(runtimes[0], /UserSession\.filter/);

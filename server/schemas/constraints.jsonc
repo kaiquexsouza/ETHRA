@@ -1,6 +1,7 @@
 // Restrições do esquema PostgreSQL de produção (docs/DESENHO_MODELO_POSTGRES.md, itens 5 e 6).
 // Fonte única: o relatório de migração lê daqui agora; o gerador da etapa 6 lerá depois.
 // unique: linha com coluna vazia fica fora; "except_status" libera o valor; "only_status" restringe.
+// Falta o e-mail do usuário (único no sistema): a coluna só existe depois do item 0 do desenho.
 {
   "version": 1,
   "unique": [

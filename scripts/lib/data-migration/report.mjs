@@ -68,6 +68,8 @@ export async function buildConstraintReport({ dir, model }) {
         out.add('campo_fora_do_schema', SEVERITY.warning, entity, name, id);
       for (const name of notes.emptied)
         out.add('vazio_vira_nulo', SEVERITY.warning, entity, name, id);
+      for (const name of notes.truncated)
+        out.add('valor_cortado', SEVERITY.warning, entity, name, id);
       for (const name of notes.defaulted)
         out.add('padrao_aplicado', SEVERITY.warning, entity, name, id);
       if (!row.created_date || !row.updated_date)

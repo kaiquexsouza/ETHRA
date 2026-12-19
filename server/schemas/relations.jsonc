@@ -174,4 +174,36 @@
     "AuditLedgerEvent.unit_id": "histórico que sobrevive ao registro apagado",
     "ActionSignature.movement_id": "histórico que sobrevive ao registro apagado",
   },
+  // ON DELETE (desenho, item 3). Padrão recusar; usado pelo gerador da etapa 6.
+  "on_delete": {
+    "default": "no_action",
+    // Filhos que a exclusão de processo apaga (src/lib/processDeletion.js) e o recibo da caixa.
+    "cascade": [
+      "QuotationItem.process_id",
+      "QuotationMap.process_id",
+      "Quotation.process_id",
+      "ContractPayment.process_id",
+      "ContractAddendum.process_id",
+      "ContractDocument.process_id",
+      "Contract.process_id",
+      "ContractQuotation.process_id",
+      "PurchaseItemChange.process_id",
+      "PurchaseItem.process_id",
+      "ProcessDocument.process_id",
+      "ProcessMovement.process_id",
+      "ProcessInboxReceipt.process_id",
+      // Coluna gerada não pode ser anulada: o vínculo sai junto com a cotação.
+      "SupplierLink.quotation_id",
+    ],
+    // Cadastros que só lembram a origem.
+    "set_null": [
+      "Supplier.created_from_process_id",
+      "SupplierLink.process_id",
+      "SupplierLink.contract_id",
+      "SupplierLink.quotation_map_id",
+      "SupplierDocument.process_id",
+      "SupplierDocument.contract_id",
+      "InventoryProduct.source_purchase_item_id",
+    ],
+  },
 }
