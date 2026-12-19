@@ -2,7 +2,7 @@
 
 Lista aprovada pelo dono em 2026-12-10 (camada 5). A seção **Nunca** do `AGENTS.md` é o resumo desta tabela.
 Ligada na camada 8 (2026-12-10): scripts em `harness/hooks/`, eventos e permissões em `.claude/settings.json`, `.gitattributes`
-e hook `pre-push` (`harness/git-hooks/`). A coluna "Já vale hoje" diz o que barra cada item; um bloqueio nunca autoriza contornar.
+e hooks `pre-commit`, `commit-msg` e `pre-push` (`harness/git-hooks/`). A coluna "Já vale hoje" diz o que barra cada item; um bloqueio nunca autoriza contornar.
 
 Legenda do mecanismo:
 - **G** = `guarda` (antes de editar ou rodar comando: bloqueia).
@@ -16,7 +16,7 @@ Legenda do mecanismo:
 |---|---|---|---|---|
 | 1 | Não ler, editar nem commitar `.env`, `.env.*` (exceto `*.example`) e `base44/.app.jsonc` | Chaves e IDs do app. Não existem no disco hoje, mas aparecem ao configurar. | P (leitura negada), G (Edit/Write e comando citando o caminho) | `guarda` (Edit/Write e comando citando o caminho), leitura negada (`settings.json`), `.gitignore:2-3`, `:37` (commit) |
 | 2 | Não ler nem commitar `.ethra-local*/` (`data.sqlite`, `auth.sqlite`, `ACESSO-*.txt`) | Banco local e senhas (`scripts/local-cli.mjs:17`, `:33`, `:36`, `:86`). Recebe dado real quando sair da demo. | P (leitura negada), G | `guarda`, leitura negada (`settings.json`), `.gitignore:44` (commit) |
-| 3 | Não escrever chave, token, senha ou CPF real em código, seed, teste ou doc | LGPD e vazamento. Hoje não há nenhum (só fixture em `tests/local-demo.test.mjs:18`). | V (padrões no diff: `sk-`, `AKIA`, `ghp_`, `PRIVATE KEY`, CPF `000.000.000-00`), git hook pre-commit | `verificar` (linhas novas: `sk-`, `AKIA`, `ghp_`, chave privada, CPF com dígito verificador válido). Sem pre-commit. |
+| 3 | Não escrever chave, token, senha ou CPF real em código, seed, teste ou doc | LGPD e vazamento. Hoje não há nenhum (só fixture em `tests/local-demo.test.mjs:18`). | V (padrões no diff: `sk-`, `AKIA`, `ghp_`, `PRIVATE KEY`, CPF `000.000.000-00`), git hook pre-commit | `verificar` (linhas novas: `sk-`, `AKIA`, `ghp_`, chave privada, CPF com dígito verificador válido) e hook `pre-commit` (o mesmo, em tudo que entra no commit) |
 | 4 | Não editar, apagar nem regravar `harness/caracterizacao/esperado.txt` sem pedido | Foto congelada da camada 4. Editar para passar esconde regressão. Regenerar é o dono apagar e rodar `npm run caracterizar` (`rodar.mjs:64-68`, `README.md:28`). | G (caminho), V (diff do arquivo), T (`npm run caracterizar`) | `guarda` (caminho e escrita pelo shell), `testar` (arquivo diferente do commit; `npm test` roda a caracterização) |
 | 5 | Não editar arquivo gerado (lista abaixo) | A edição à mão some na próxima geração ou vira divergência. | G (lista de caminhos), T (`npm run check:architecture`, `npm run check:postgres-model`) | `guarda` (caminhos e escrita pelo shell), `testar` (`check:architecture`, `check:postgres-model`); `npm run check` |
 | 6 | Não rodar `local:demo:reset`, `REINICIAR-DEMONSTRACAO.cmd`, `seed-local-demo --fresh`, `local:demo`, `local:user` sem pedido | Trocam a pasta de dados local (`seed-local-demo.mjs:70-74`) ou a senha e encerram sessões (`local-cli.mjs:86`). | G (padrão de comando) | `guarda`; `--fresh` exige `--confirm` (`seed-local-demo.mjs:36-41`) |
@@ -26,7 +26,7 @@ Legenda do mecanismo:
 | 10 | Não contornar a proteção: `sed -i`, `>`/`>>`, `tee`, `Set-Content`/`Out-File`, `cp`/`mv`, `node -e`/`python` gravando em arquivo protegido | O bloqueio por ferramenta vaza pelo shell. | G (caminho protegido citado no comando Bash/PowerShell). Rede final: V/T comparam o diff dos protegidos, porque padrão de comando nunca cobre tudo. | `guarda` (`sed -i`, `>`, `tee`, `Set-Content`, `cp`/`mv`/`rm`, script de linguagem citando o protegido); rede final no `testar` (`esperado.txt`, `.cmd`) |
 | 11 | Não regravar os `.cmd` da raiz com LF nem gravar BOM ou Latin-1 | `INICIAR-ETHRA.cmd`, `INICIAR-DEMONSTRACAO.cmd` e `REINICIAR-DEMONSTRACAO.cmd` precisam de CRLF (o `cmd.exe` quebra com LF); o repositório guarda LF e quem entrega CRLF é o `.gitattributes`. O resto é UTF-8 sem BOM (verificado). | V (CRLF nos `.cmd`, ausência de BOM) | `.gitattributes` (LF; `.cmd` CRLF), `verificar` (BOM, não UTF-8, LF nos `.cmd`), `testar` (`.cmd`) |
 | 12 | Não commitar `harness/aprendizado/diario/` (nem com `git add -f`); escrita livre só em `harness/aprendizado/` | O diário guarda o texto bruto que o usuário digitou. | G (`git add -f`), P (escrita livre só em `harness/aprendizado/`) | `guarda` (`git add -f`), escrita livre em `harness/aprendizado/` (`settings.json`), `.gitignore:55` |
-| 13 | Não incluir agente de IA como autor ou coautor de commit (`Co-Authored-By`, `Signed-off-by`, `--author`, "Generated with") | Pedido do dono (2026-12-11): a autoria do histórico é de pessoas. | G (padrão na mensagem e `--author`) | Só o texto desta regra; nenhum hook barra. |
+| 13 | Não incluir agente de IA como autor ou coautor de commit (`Co-Authored-By`, `Signed-off-by`, `--author`, "Generated with") | Pedido do dono (2026-12-11): a autoria do histórico é de pessoas. | G (padrão na mensagem e `--author`) | `guarda` (comando `git commit`) e hook `commit-msg` (mensagem e autor) |
 
 ## Arquivos gerados (item 5)
 

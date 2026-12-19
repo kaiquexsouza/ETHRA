@@ -107,3 +107,58 @@ test('sem Python, o guardião bloqueia e os demais só avisam', async () => {
   assert.equal(diario.codigo, 0);
   assert.match(diario.saida, /systemMessage/);
 });
+
+test(
+  'commit com coautor, autor de IA ou segredo é barrado pelos hooks do git',
+  opcoes,
+  async () => {
+    // Assinaturas montadas em partes: o próprio commit deste arquivo passa pelos hooks.
+    const coautor = `${'Co-Authored' + '-By'}: Robô <robo@example.com>`;
+    const r = await rodar('guarda.py', comando(`git commit -m "x" -m "${coautor}"`));
+    assert.equal(r.codigo, 2);
+    assert.match(r.erro, /item 13/);
+
+    fs.cpSync('harness/hooks', path.join(repo, 'harness/hooks'), { recursive: true });
+    fs.cpSync('harness/git-hooks', path.join(repo, 'harness/git-hooks'), { recursive: true });
+    for (const nome of fs.readdirSync(path.join(repo, 'harness/git-hooks')))
+      fs.chmodSync(path.join(repo, 'harness/git-hooks', nome), 0o755);
+    git('config', 'core.hooksPath', 'harness/git-hooks');
+    const commitar = (mensagem, ...args) =>
+      spawnSync('git', ['-C', repo, 'commit', '-q', '-m', mensagem, ...args], {
+        encoding: 'utf8',
+        env: { ...process.env, CLAUDE_PROJECT_DIR: repo },
+      });
+
+    gravar('novo.md', 'texto comum\n');
+    git('add', 'novo.md');
+    for (const [mensagem, ...args] of [
+      [`x\n\n${coautor}`],
+      [`x\n\n🤖 ${'Generated' + ' with'} Ferramenta`],
+      ['x', '--author', 'Claude <noreply@anthropic.com>'],
+    ]) {
+      const barrado = commitar(mensagem, ...args);
+      assert.notEqual(barrado.status, 0, mensagem);
+      assert.match(barrado.stderr, /item 13/);
+    }
+    assert.equal(commitar('mensagem comum').status, 0);
+
+    gravar('chave.md', `a\nx = "${'AKIA' + 'ABCDEFGHIJKLMNOP'}"\n`);
+    git('add', 'chave.md');
+    const segredo = commitar('com chave');
+    assert.notEqual(segredo.status, 0);
+    assert.match(segredo.stderr, /chave\.md:2 .*item 3/);
+    assert.doesNotMatch(segredo.stderr, /AKIAABC/);
+    git('rm', '-q', '--cached', 'chave.md');
+  },
+);
+
+test('referência arquivo:linha quebrada é acusada', async () => {
+  const { referenceIssues } = await import('../scripts/check-harness-references.mjs');
+  const ler = () => ['a', '', 'c'];
+  const conferir = (texto) => referenceIssues(texto, ['src/a.js'], ler).issues.length;
+  assert.equal(conferir('`src/a.js:1` e `a.js:1-3` (:3)'), 0);
+  assert.equal(conferir('`a.js:2`'), 1);
+  assert.equal(conferir('`a.js:1-9`'), 1);
+  assert.equal(conferir('`a.js:1` (:9)'), 1);
+  assert.equal(conferir('`b.js:1`'), 1);
+});

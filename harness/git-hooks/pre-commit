@@ -1,0 +1,3 @@
+#!/bin/sh
+# pre-commit (harness/regras/guardioes.md, itens 1, 2, 3 e 12): barra segredo, CPF válido e arquivo proibido no commit.
+exec node harness/hooks/rodar.mjs verificar.py --staged

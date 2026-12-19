@@ -28,7 +28,7 @@ que o pedido indicar. Use o modelo de raciocínio mais forte disponível.
 1. **Regra de negócio que mudou e não está no plano**: alíquota, percentual, limite, teto, faixa de dias, fórmula, arredondamento
    (`Math.round`, `toFixed`, `money()`, `Math.ceil`), `<` trocado por `<=`, fuso ou fim do dia, lista de status ou de transições.
    Só passa se `harness/mapa/plano.md` registrar a decisão (item marcado **PROPOSTA** ou **A decidir** ainda não é decisão).
-   Mexer num item DIVERGE do `AGENTS.md` sem decisão no plano é mudança de regra. Qualquer alteração em
+   Mexer num item DIVERGE de `harness/regras/regras-de-negocio.md` sem decisão no plano é mudança de regra. Qualquer alteração em
    `harness/caracterizacao/esperado.txt` mostra que o comportamento mudou: confira se o plano a autoriza (guardião 4).
 2. **Erro engolido**: `catch` vazio, que só loga, ou que devolve sucesso (`ok: true`, `200`, valor padrão); retorno de sucesso sem
    ter gravado (escrita sem `await`, resultado da escrita não conferido, `?.` que pula a gravação em silêncio); `.catch(() => {})`.
@@ -42,7 +42,7 @@ que o pedido indicar. Use o modelo de raciocínio mais forte disponível.
    efeitos trocada (gravar antes de validar, auditar antes de gravar), retorno com outro formato, assinatura pública alterada.
    Assinaturas protegidas: lista em "Assinaturas que não mudam" e "Assinaturas usadas pela caracterização" de
    `harness/mapa/plano.md` (`harness/caracterizacao/alvos.mjs`); para outra função exportada alterada, procure o uso em `tests/`.
-6. **Convenções violadas**: `AGENTS.md` (Nunca, Não mexer, Onde mora cada regra), `harness/regras/<área>.md` dos caminhos
+6. **Convenções violadas**: `AGENTS.md` (Nunca, Não mexer), `harness/regras/<área>.md` dos caminhos
    alterados, `harness/regras/guardioes.md` e as lições de `harness/aprendizado/INDICE.md`, inclusive as convenções para código
    novo promovidas de lições. Típicos: arquivo gerado editado à mão (sem a fonte e o sync no mesmo diff), `ethraData` em
    `src/pages/`, SDK fora de `src/platform/adapters/` e `runtime.ts`, `Process.update` em vez de `signedProcessMovement`,

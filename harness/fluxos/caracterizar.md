@@ -8,7 +8,7 @@ Congela o comportamento atual de UMA regra antes de mexer nela. Contrato e peça
 1. **Ler a regra de verdade**: delegue ao `explorador` (`harness/papeis/explorador.md`), um assunto por vez, até 3 em paralelo.
    Anote: fórmula, faixas, `<` vs `<=`, arredondamento ou truncamento (`Math.round`, `toFixed`, `money()`, `Math.ceil`),
    fuso e fim do dia, cada lugar afetado (gravação no gateway, tela, relatório, estoque, limite, Cortex, documento) e as cópias
-   divergentes (ver "Onde mora cada regra" no `AGENTS.md`). Prefira caracterizar quem grava (gateway) e cada cópia que exibe.
+   divergentes (ver `harness/regras/regras-de-negocio.md`). Prefira caracterizar quem grava (gateway) e cada cópia que exibe.
 2. **Conferir os dados de partida**: seeds (`scripts/seed-local-demo.mjs`), fixtures de `tests/*-fixture.mjs`, banco em memória
    dos testes de gateway (`harness/regras/tests.md`). Anote valores, tipos (texto × número, data `AAAA-MM-DD` × ISO) e limites.
    Os casos rodam em sequência no mesmo processo: estado acumulado (estoque, saldo, limite) depende da ordem.

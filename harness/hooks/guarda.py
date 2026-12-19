@@ -98,6 +98,9 @@ COMANDOS = [
     (r'\b(yarn|pnpm|bun)\s+(add|remove|rm|uninstall)\b', 'item 9: instalar/remover dependência exige pedido'),
     # item 12: o diário não vai para o git
     (r'\bgit\s+add\b' + SEG + r'(\s-[a-z]*f|--force)', 'item 12: git add -f pode levar harness/aprendizado/diario/'),
+    # item 13: mensagem passada por arquivo (-F) é conferida pelo hook commit-msg do git
+    (r'\bgit\b' + SEG + r'\scommit\b[\s\S]*(co-authored-by|signed-off-by|\s--author\b|\s--signoff\b|generated with)',
+     'item 13: agente de IA não assina commit (Co-Authored-By, Signed-off-by, --author, "Generated with")'),
 ]
 for _alvo, _motivo in PROTEGIDOS:
     COMANDOS += [(forma.format(alvo='(' + _alvo + ')'), _motivo) for forma in FORMAS_DE_ESCRITA]

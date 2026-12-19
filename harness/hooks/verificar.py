@@ -5,6 +5,8 @@ O original vigiava código Latin-1 regravado em UTF-8. Aqui tudo é UTF-8 sem BO
 inverso, e a lista aprovada pede:
 - item 11: BOM ou codificação não UTF-8 em arquivo de texto; LF nos .cmd da raiz (o cmd.exe quebra);
 - item 3: chave, token ou CPF válido nas linhas acrescentadas.
+
+Com `--staged` (hook pre-commit do git) confere tudo o que entra no commit, inclusive o que veio pelo shell.
 """
 import sys
 sys.dont_write_bytecode = True
@@ -44,6 +46,10 @@ def linhas_acrescentadas(rel, texto):
     if codigo != 0:
         return list(enumerate(texto.splitlines(), 1))
     _, diff = git('diff', '--no-color', '--no-ext-diff', '-U0', 'HEAD', '--', rel, timeout=15)
+    return linhas_novas(diff)
+
+
+def linhas_novas(diff):
     novas, numero = [], 0
     for linha in diff.splitlines():
         m = re.match(r'@@ -\S+ \+(\d+)', linha)
@@ -74,7 +80,11 @@ def problema(caminho):
     if CMD_DA_RAIZ.match(rel) and re.search(rb'(?<!\r)\n', dados):
         return (f'BLOQUEADO: {rel} tem linha terminada só em LF (item 11). Os .cmd da raiz são CRLF e o cmd.exe '
                 'quebra com LF: regrave com CRLF em todas as linhas.')
-    for numero, linha in linhas_acrescentadas(rel, texto):
+    return segredo(rel, linhas_acrescentadas(rel, texto))
+
+
+def segredo(rel, linhas):
+    for numero, linha in linhas:
         for rx, tipo in SEGREDOS:
             if rx.search(linha):
                 return (f'BLOQUEADO: {rel}:{numero} recebeu {tipo} (item 3). Remova o valor; '
@@ -84,6 +94,28 @@ def problema(caminho):
                 return (f'BLOQUEADO: {rel}:{numero} recebeu um CPF válido (item 3, LGPD). '
                         'Use fixture fictícia (ex.: 000.000.000-00).')
     return None
+
+
+def conferir_commit():
+    # itens 1, 2 e 12: caminhos que nunca entram num commit, mesmo forçados (padrões do guarda).
+    from guarda import CAMINHOS
+    proibidos = [(rx, m) for rx, m in CAMINHOS if m.startswith(('item 1:', 'item 2:'))]
+    proibidos.append((re.compile(r'^harness/aprendizado/diario/'), 'item 12: o diário não vai para o git'))
+    codigo, nomes = git('diff', '--cached', '--name-only', '--diff-filter=ACMR', '-z')
+    if codigo != 0:
+        raise RuntimeError('git diff --cached falhou')
+    for rel in filter(None, nomes.split('\0')):
+        for rx, motivo in proibidos:
+            if rx.search(rel):
+                bloquear(f'BLOQUEADO pelo pre-commit: {rel} ({motivo}).')
+    codigo, diff = git('diff', '--cached', '--no-color', '--no-ext-diff', '-U0')
+    if codigo != 0:
+        raise RuntimeError('git diff --cached falhou')
+    for parte in re.split(r'^diff --git ', diff, flags=re.M)[1:]:
+        alvo = re.search(r'^\+\+\+ "?b/(.+?)"?$', parte, re.M)
+        motivo = segredo(alvo.group(1), linhas_novas(parte)) if alvo else None
+        if motivo:
+            bloquear(motivo)
 
 
 def principal():
@@ -97,4 +129,10 @@ def principal():
 
 
 if __name__ == '__main__':
+    if '--staged' in sys.argv[1:]:
+        try:
+            conferir_commit()
+        except Exception as erro:  # noqa: BLE001 - sem conferir, não commita
+            bloquear(f'BLOQUEADO: o pre-commit não conseguiu conferir segredos ({type(erro).__name__}: {erro}).')
+        sys.exit(0)
     executar('verificar', principal)

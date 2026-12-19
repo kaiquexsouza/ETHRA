@@ -1,0 +1,13 @@
+#!/bin/sh
+# commit-msg (harness/regras/guardioes.md, item 13): a autoria do histórico é de pessoas, nunca de agente de IA.
+achado=$(LC_ALL=C grep -inE '^[^[:alpha:]]*((co-authored-by|signed-off-by)[[:space:]]*:|generated with)' "$1")
+if [ -n "$achado" ]; then
+  echo "BLOQUEADO pelo commit-msg (item 13): tire da mensagem a assinatura de coautor ou de ferramenta:" >&2
+  echo "$achado" >&2
+  exit 1
+fi
+if printf '%s %s' "$GIT_AUTHOR_NAME" "$GIT_AUTHOR_EMAIL" |
+  LC_ALL=C grep -qiE 'anthropic|claude|openai|codex|copilot|gemini|cursor'; then
+  echo "BLOQUEADO pelo commit-msg (item 13): o autor do commit é um agente de IA." >&2
+  exit 1
+fi

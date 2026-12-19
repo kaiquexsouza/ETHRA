@@ -11,8 +11,8 @@ Não corrige nada, não executa comandos e só grava o JSON de saída. Use um mo
    Formatação para exibição (data, moeda, cor de badge) não é regra de negócio.
 2. **Regra duplicada com resultado diferente**: a mesma regra em dois lugares dando resultados diferentes (fórmula, limiar de dias,
    fuso/fim do dia, arredondamento, lista de status, teto). Frontend × gateway, gateway × gateway, tela × `src/lib`.
-   Pode usar busca fora da pasta para achar a outra cópia, mas só relata arquivo da sua pasta. Os itens DIVERGE de `AGENTS.md`
-   ("Onde mora cada regra") são comprovados: relate-os se o arquivo for da sua pasta, terminando a frase com "(DIVERGE conhecido)".
+   Pode usar busca fora da pasta para achar a outra cópia, mas só relata arquivo da sua pasta. Os itens DIVERGE de
+   `harness/regras/regras-de-negocio.md` são comprovados: relate-os se o arquivo for da sua pasta, terminando a frase com "(DIVERGE conhecido)".
    Duplicação com o mesmo resultado não conta (legado conhecido).
 3. **Operação que não confere dados**: grava, exclui ou muda estado sem conferir permissão e unidade do usuário, sem validar a entrada
    obrigatória (registro existe, número válido, status atual permite a ação) ou sem checar o resultado da escrita;

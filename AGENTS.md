@@ -19,21 +19,18 @@ ETHRA Hospital OS: gestão hospitalar (compras e contratações, contratos, esto
 
 ## Nunca
 
-Lista, motivos e mecanismos: `harness/regras/guardioes.md`. Barrados por hooks (`.claude/settings.json` → `harness/hooks/`), permissões, `.gitattributes` e hook `pre-push` (ligar com `git config core.hooksPath harness/git-hooks`). Bloqueio é para respeitar, nunca para contornar.
+Motivos e mecanismos: `harness/regras/guardioes.md`. Barrados por hooks do Claude (`.claude/settings.json`), permissões, `.gitattributes` e hooks do git (ligar em cada clone: `git config core.hooksPath harness/git-hooks`). Bloqueio é para respeitar, nunca para contornar pelo shell (`sed -i`, `>`/`>>`, `tee`, `Set-Content`/`Out-File`, `cp`/`mv`, `node -e`/`python` gravando em arquivo protegido).
 
-- Nunca ler, editar nem commitar `.env`, `.env.*` (exceto `*.example`) ou `base44/.app.jsonc`.
-- Nunca ler nem commitar `.ethra-local*/` (`data.sqlite`, `auth.sqlite`, `ACESSO-*.txt`).
-- Nunca escrever chave, token, senha ou CPF real em código, seed, teste ou doc.
-- Nunca editar, apagar nem regravar `harness/caracterizacao/esperado.txt` sem pedido; regenerar é o dono apagar e rodar `npm run caracterizar`.
-- Nunca editar arquivo gerado (`migration/postgres/`, cópias em `base44/functions/`, `harness/mapa/dados.js`, `package-lock.json`, `dist*/`, `.build/`, `node_modules/`): edite a fonte e rode o gerador.
-- Nunca rodar `local:demo:reset`, `REINICIAR-DEMONSTRACAO.cmd`, `seed-local-demo --fresh`, `local:demo` ou `local:user` sem pedido.
-- Nunca rodar `git push`, `push --force`, `reset --hard`, `clean -f`, `checkout --`/`restore` sobre trabalho não commitado, `branch -D`, nem commitar na `main`; nunca usar `--no-verify`.
-- Nunca rodar CLI de deploy ou de banco (`base44`, `vercel`, `psql`, `DROP`/`TRUNCATE`, aplicar `migration/postgres/*.sql`).
-- Nunca instalar nem remover dependência sem pedido (`npm ci` é livre).
-- Nunca contornar a proteção: `sed -i`, `>`/`>>`, `tee`, `Set-Content`/`Out-File`, `cp`/`mv` ou `node -e`/`python` gravando em arquivo protegido.
-- Nunca regravar os `.cmd` da raiz com LF (saem CRLF pelo `.gitattributes`) nem gravar BOM ou Latin-1 em arquivo do projeto.
-- Nunca commitar `harness/aprendizado/diario/` (nem com `git add -f`); escrita livre só em `harness/aprendizado/`.
-- Nunca incluir agente de IA como autor ou coautor de commit: nada de `Co-Authored-By`, `Signed-off-by`, `--author` ou assinatura "Generated with" na mensagem, mesmo que a ferramenta sugira por padrão.
+- Ler, editar ou commitar `.env`, `.env.*` (exceto `*.example`), `base44/.app.jsonc` ou `.ethra-local*/` (`data.sqlite`, `auth.sqlite`, `ACESSO-*.txt`).
+- Escrever chave, token, senha ou CPF real em código, seed, teste ou doc.
+- Editar, apagar ou regravar `harness/caracterizacao/esperado.txt` sem pedido; regenerar é o dono apagar e rodar `npm run caracterizar`.
+- Editar arquivo gerado (`migration/postgres/`, cópias em `base44/functions/`, `harness/mapa/dados.js`, `package-lock.json`, `dist*/`, `.build/`, `node_modules/`): edite a fonte e rode o gerador.
+- Sem pedido: `local:demo:reset`, `REINICIAR-DEMONSTRACAO.cmd`, `seed-local-demo --fresh`, `local:demo`, `local:user`; instalar ou remover dependência (`npm ci` é livre).
+- `git push` (com ou sem `--force`), `reset --hard`, `clean -f`, `checkout --`/`restore` sobre trabalho não commitado, `branch -D`, `--no-verify`, commit na `main`.
+- CLI de deploy ou de banco: `base44`, `vercel`, `psql`, `DROP`/`TRUNCATE`, aplicar `migration/postgres/*.sql`.
+- Regravar os `.cmd` da raiz com LF (são CRLF) ou gravar BOM ou Latin-1 em qualquer arquivo (tudo é UTF-8 sem BOM).
+- Commitar `harness/aprendizado/diario/` (nem com `git add -f`); escrita livre só em `harness/aprendizado/`.
+- Agente de IA como autor ou coautor de commit: nada de `Co-Authored-By`, `Signed-off-by`, `--author` ou assinatura "Generated with", mesmo que a ferramenta sugira por padrão.
 
 ## Mapa
 
@@ -43,30 +40,17 @@ Lista, motivos e mecanismos: `harness/regras/guardioes.md`. Barrados por hooks (
 - `src/lib/`: utilidades compartilhadas (prazos, assinatura, arquivos privados). `src/cortex/`: UI do assistente Cortex.
 - `base44/functions/<gateway>/`: 29 gateways (`entry.ts` + `runtime.ts`). `base44/entities/`: 121 schemas JSONC, SQL gerado em `migration/postgres/`.
 - `server/local/`: servidor local sem Base44. `scripts/`: checks, syncs, CLI local, seed demo. `tests/`: `node:test`. `docs/`: arquitetura.
-- `harness/`: papéis e regras por área (`harness/regras/`: `src-modules`, `src-pages`, `src-platform`, `base44-functions`, `base44-entities`, `migration-postgres`, `tests`; guardiões em `guardioes.md`). Tudo é UTF-8 sem BOM (verificado): sem regra de codificação.
-- Mapa de qualidade: fluxo `harness/fluxos/mapa.md` (`/mapa`), papel `avaliador`, nota por arquivo em `node harness/hooks/rodar.mjs medir.py`
-  (`harness/mapa/dados.js`, abra `harness/mapa/visualizador.html`); plano do ciclo em `harness/mapa/plano.md` (decisões só do dono).
-- Aprendizado: diário `harness/aprendizado/diario/AAAA-MM-DD.md` (fora do git; formato em `harness/papeis/aprendiz.md`) → papel `aprendiz`
-  → `harness/aprendizado/licoes/` e `INDICE.md` → fluxo `harness/fluxos/promover.md` (`/promover`: regra, guardião ou teste, só com aprovação).
-- Hooks (`.claude/settings.json`, scripts em `harness/hooks/`): `lembrar` (início), `diario` (mensagem e falha), `guarda` (antes de editar ou rodar comando),
-  `verificar` (depois de editar), `cobrar` e `testar` (fim do turno). Sem hooks, siga "Como começar toda sessão" à mão.
-- Revisão: papel `revisor` (`harness/papeis/revisor.md`), contexto limpo, lê só o diff e `harness/mapa/plano.md`; devolve BLOQUEIA/ATENÇÃO ou "aprovado".
+- `harness/regras/`: regra por área, carregada ao abrir arquivo da pasta (`.claude/rules/`); sem essa carga, leia a da área antes de editar. Guardiões em `guardioes.md`.
+- Regras de negócio (etapas de processo, teto de contrato, vencimentos, certidão de fornecedor, documentos obrigatórios): quem grava e quem só exibe está em `harness/regras/regras-de-negocio.md`. Itens marcados DIVERGE são bugs conhecidos, com correção planejada: não corrigir sem pedido.
+- Papéis em `harness/papeis/`, fluxos em `harness/fluxos/`: mapa de qualidade (`/mapa`; plano do ciclo em `harness/mapa/plano.md`, decisões só do dono), promoção de lições (`/promover`, só com aprovação), caracterização.
+- Hooks em `harness/hooks/`, chamados por `rodar.mjs`: `lembrar` (início), `diario` (mensagem e falha), `guarda` (antes de editar ou rodar comando), `verificar` (depois de editar), `cobrar` e `testar` (fim do turno). Sem hooks, siga "Como começar toda sessão" à mão.
 
 ## Comandos (Node 24)
 
 - `npm ci`; `npm run dev` (local); `npm run local:setup` e `npm run local:start`; demo: `npm run local:demo`; `npm run build` (`dist-local/`); `npm run build:base44` (`dist/`, Vercel).
-- Caracterização (foto do comportamento atual, inclusive o errado): `npm run caracterizar` (também roda em `npm test`); contrato em `harness/caracterizacao/README.md`, novos casos pelo fluxo `harness/fluxos/caracterizar.md`.
-- `npm test`; `npm run local:check`; `npm run check` (formato, arquitetura, portabilidade, tipos, lint, functions, testes, build).
-
-## Onde mora cada regra
-
-- Itens marcados DIVERGE são bugs conhecidos, com correção planejada para depois do harness: não corrigir sem pedido.
-- Etapas de processo: transições e permissões gravadas em `base44/functions/secureProcessAction/processTransitionPolicy.ts:44`; ordem e labels só exibidos em `src/modules/processes/config/processConfig.js:53` (mapa de etapas em :206).
-- Teto de contrato: excedente gravado em `base44/functions/billingGateway/modules/contractFlow.ts:222` e `base44/functions/contractFinanceGateway/entry.ts:507` (mesma fórmula: `ContractMonthlyLimit` ou `monthly_ceiling`).
-  - DIVERGE: `src/modules/contracts/services/contractFinancials.js:20` (só exibe) ignora `ContractMonthlyLimit` e soma todos os pagamentos em `ContractDetail.jsx:194` e `ContractsRegistry.jsx:1056`; o Cortex soma só os do mês (`cortexGateway/contractBalance.ts:9`). Uso limitado a 100% (`contractFinancials.js:26`) vs 130% (`ContractFinanceDashboard.jsx:467`).
-- Vencimentos: faixas 30/60/90 em `src/lib/deadlines.js:9`; recopiadas em `src/pages/Dashboard.jsx:413`. DIVERGE: Cortex lista contrato vencendo em ≤60 dias (`cortexGateway/overviewTools.ts:125`); o alerta crítico usa ≤30 (`src/components/app/CriticalAlerts.jsx:35`).
-- Certidão de fornecedor: status gravado em `base44/functions/supplierComplianceGateway/entry.ts:11`, fim do dia em UTC (:8). DIVERGE: `src/modules/suppliers/services/supplierComplianceService.js:44` usa fim do dia local (:40) e `Dashboard.jsx:142` usa meia-noite local (`deadlines.js:1`): pode diferir 1 dia.
-- Documentos obrigatórios de contrato: `src/modules/contracts/config/contractConfig.js:84`. Modelo financeiro sugerido por código de unidade: `contractConfig.js:33`.
+- `npm run testar:resumo`: os mesmos testes do `npm test` com saída curta; prefira este. `npm run local:check`: só os do servidor local.
+- `npm run check`: formato, referências, arquitetura, portabilidade, tipos, lint, functions, testes e build.
+- Caracterização (foto do comportamento atual, inclusive o errado): `npm run caracterizar` (também roda nos testes); contrato em `harness/caracterizacao/README.md`, novos casos pelo fluxo `harness/fluxos/caracterizar.md`.
 
 ## Como investigar (obrigatório)
 
