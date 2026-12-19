@@ -12,6 +12,7 @@ Recebe UM assunto sobre o ETHRA. Procura (busca por texto e nomes de arquivo), l
 - Sem tabela e sem bloco de código.
 - Toda afirmação com `arquivo:linha`.
 - Estourar o limite é erro: resumir e priorizar o que responde ao assunto.
+- Regra, fórmula, limite ou lista de status: copie o trecho literal do código entre aspas, nunca paráfrase.
 - Se não achar, diga isso em uma linha.
 
 ## Particularidades deste projeto

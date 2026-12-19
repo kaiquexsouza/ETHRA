@@ -56,6 +56,15 @@ Motivos e mecanismos: `harness/regras/guardioes.md`. Barrados por hooks do Claud
 - `npm run check`: formato, referências, arquitetura, portabilidade, tipos, lint, functions, testes e build.
 - Caracterização (foto do comportamento atual, inclusive o errado): `npm run caracterizar` (também roda nos testes); contrato em `harness/caracterizacao/README.md`, novos casos pelo fluxo `harness/fluxos/caracterizar.md`.
 
+## Quem faz o quê
+
+Um só escritor por vez; em paralelo, só quem lê; agente não chama agente. Não delegar: edição de até ~15 linhas, tarefa sem "pronto quando", arquitetura, login, permissão e exclusão.
+
+- Planejar, checar premissa, decidir com o dono, alto risco: janela principal.
+- Código do ETHRA: `explorador`. Repositório, site ou documentação externa: `pesquisador` (uma fonte cada, até 3).
+- Laço longo (mais de ~30 chamadas) já especificado: `executor`, com ordem de serviço. Antes de aceitar, leia o `git diff` inteiro e rode os testes.
+- Diário em lições: `aprendiz`. Nota por pasta: `avaliador`. Rodar teste e conferir referência: script, não agente.
+
 ## Como investigar (obrigatório)
 
 Pergunta ou levantamento sobre o sistema se responde delegando ao papel `explorador` (`harness/papeis/explorador.md`): no máximo 3 em paralelo, um assunto cada, respondendo só com o que eles devolverem, sem ler código na janela principal nem reconferir os arquivos. Sem suporte a delegação, buscar só o necessário. Para alterar código, ler só os arquivos que vai editar.
