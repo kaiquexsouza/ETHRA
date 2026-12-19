@@ -1,6 +1,7 @@
 // Catálogo dos nomes das tabelas PostgreSQL do ETHRA (fonte dos nomes; o gerador não calcula números).
 // Formato do nome: <letra><3 dígitos>_<entidade em snake_case>. Regras em docs/DESENHO_MODELO_POSTGRES.md.
 // Número permanente: nunca reaproveitar; tabela aposentada fica com "status": "retired".
+// Tabela técnica do servidor: letra s, sem entidade, com "system" (DDL em scripts/lib/postgres-schema.mjs).
 {
   "version": 1,
   "tables": [
@@ -124,6 +125,7 @@
     { "entity": "IntegrationJob", "table": "s007_integration_job", "status": "active" },
     { "entity": "WorkflowRoutingRule", "table": "s008_workflow_routing_rule", "status": "active" },
     { "entity": "DataRetentionPolicy", "table": "s009_data_retention_policy", "status": "active" },
+    { "entity": null, "table": "s010_sequence", "status": "active", "system": "sequence" },
     { "entity": "UserUnit", "table": "r001_user_unit", "status": "active" }
   ]
 }

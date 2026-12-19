@@ -61,6 +61,16 @@ const TABLE_STATUSES = new Set(['active', 'retired']);
 // Letras cujo nome depois do código não precisa repetir o snake_case da entidade.
 const FREE_NAME_LETTERS = new Set(['r', 'e']);
 
+// Tabelas técnicas do servidor, sem entidade (letra s; "system" no catálogo diz qual).
+export const SYSTEM_TABLES = {
+  // Numeração atômica (nextSequence): uma linha por chave, último número emitido.
+  sequence: [
+    '  "key" text PRIMARY KEY CHECK ("key" <> \'\')',
+    '  "value" bigint NOT NULL CHECK ("value" >= 0)',
+    '  "updated_date" timestamptz NOT NULL DEFAULT now()',
+  ],
+};
+
 /**
  * Valida o catálogo de nomes de tabela (server/schemas/tables.jsonc) contra as
  * entidades ativas e devolve um Map entidade -> nome da tabela.
@@ -111,8 +121,13 @@ export function buildTableNameMap(catalog, entityNames = []) {
 
     const entity = entry.entity;
     if (entity == null || entity === '') {
-      if (!FREE_NAME_LETTERS.has(letter))
-        errors.push(where + ': só tabelas r e e podem ficar sem entidade');
+      if (letter === 's') {
+        if (!Object.hasOwn(SYSTEM_TABLES, entry.system ?? ''))
+          errors.push(where + ': tabela s sem entidade precisa de "system" conhecido');
+        else if (rest !== entry.system)
+          errors.push(where + ': nome depois do código deve ser "' + entry.system + '"');
+      } else if (!FREE_NAME_LETTERS.has(letter))
+        errors.push(where + ': só tabelas r, e e técnicas s podem ficar sem entidade');
     } else if (entry.status === 'active') {
       if (!active.has(entity))
         errors.push(where + ': entidade "' + entity + '" inexistente ou aposentada');
@@ -213,7 +228,20 @@ export function renderPostgresTable(schema, tableNames) {
   return statements.join('\n');
 }
 
-export function renderPostgresSchema(schemas = [], tableNames = new Map()) {
+// DDL das tabelas técnicas ativas do catálogo, na ordem do catálogo.
+export function renderSystemTables(catalog) {
+  return (catalog?.tables || [])
+    .filter((entry) => entry.status === 'active' && entry.system && !entry.entity)
+    .map((entry) =>
+      [
+        'CREATE TABLE IF NOT EXISTS ethra.' + quote(entry.table) + ' (',
+        SYSTEM_TABLES[entry.system].join(',\n'),
+        ');',
+      ].join('\n'),
+    );
+}
+
+export function renderPostgresSchema(schemas = [], tableNames = new Map(), systemTables = []) {
   const sorted = [...schemas].sort((a, b) => a.name.localeCompare(b.name));
   return [
     '-- ETHRA Hospital OS — PostgreSQL portability baseline',
@@ -224,6 +252,7 @@ export function renderPostgresSchema(schemas = [], tableNames = new Map()) {
     'CREATE SCHEMA IF NOT EXISTS ethra;',
     '',
     ...sorted.map((schema) => renderPostgresTable(schema, tableNames)),
+    ...systemTables,
     '',
   ].join('\n\n');
 }

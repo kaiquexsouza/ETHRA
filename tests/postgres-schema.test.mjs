@@ -202,3 +202,24 @@ test('the committed catalog covers exactly the active entities and validates', (
   assert.equal(map.size, 121);
   assert.equal(entities.length, 121);
 });
+
+test('Catálogo aceita tabela técnica s sem entidade só com "system" conhecido e nome certo', () => {
+  const base = [entry('Organization', 'c001_organization')];
+  const withSystem = (system, table) =>
+    catalogOf(...base, { entity: null, table, status: 'active', system });
+  assert.doesNotThrow(() =>
+    buildTableNameMap(withSystem('sequence', 's001_sequence'), ['Organization']),
+  );
+  assert.throws(
+    () => buildTableNameMap(withSystem('desconhecida', 's001_desconhecida'), ['Organization']),
+    /precisa de "system" conhecido/,
+  );
+  assert.throws(
+    () => buildTableNameMap(withSystem('sequence', 's001_outra'), ['Organization']),
+    /deve ser "sequence"/,
+  );
+  assert.throws(
+    () => buildTableNameMap(catalogOf(...base, entry(null, 't001_solta')), ['Organization']),
+    /só tabelas r, e e técnicas s/,
+  );
+});

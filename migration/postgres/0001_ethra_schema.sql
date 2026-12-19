@@ -3451,3 +3451,9 @@ CREATE TABLE IF NOT EXISTS ethra."l017_work_task_event" (
 CREATE INDEX IF NOT EXISTS "idx_712e98a81d" ON ethra."l017_work_task_event" ("organization_id");
 CREATE INDEX IF NOT EXISTS "idx_669be71a25" ON ethra."l017_work_task_event" ("occurred_at");
 
+CREATE TABLE IF NOT EXISTS ethra."s010_sequence" (
+  "key" text PRIMARY KEY CHECK ("key" <> ''),
+  "value" bigint NOT NULL CHECK ("value" >= 0),
+  "updated_date" timestamptz NOT NULL DEFAULT now()
+);
+

@@ -1,6 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import pg from 'pg';
+import { SYSTEM_TABLES } from '../scripts/lib/postgres-schema.mjs';
 import {
   assertTestDatabaseUrl,
   expectedTableCount,
@@ -38,13 +39,14 @@ test(
         [db.schema],
       );
       assert.equal(tables.rows[0].n, expectedTableCount);
+      // Metadados só nas tabelas de entidade; as técnicas (s010_sequence) têm colunas próprias.
       const missing = await db.pool.query(
         `SELECT t.table_name FROM information_schema.tables t
-          WHERE t.table_schema = $1 AND (
+          WHERE t.table_schema = $1 AND substring(t.table_name from 6) <> ALL($2) AND (
             SELECT count(*) FROM information_schema.columns c
              WHERE c.table_schema = t.table_schema AND c.table_name = t.table_name
                AND c.column_name IN ('created_date', 'updated_date', 'created_by')) <> 3`,
-        [db.schema],
+        [db.schema, Object.keys(SYSTEM_TABLES)],
       );
       assert.deepEqual(missing.rows, []);
       await db.close();

@@ -3,7 +3,11 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import ts from 'typescript';
-import { buildTableNameMap, renderPostgresSchema } from './lib/postgres-schema.mjs';
+import {
+  buildTableNameMap,
+  renderPostgresSchema,
+  renderSystemTables,
+} from './lib/postgres-schema.mjs';
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const entityDir = path.join(root, 'base44/entities');
@@ -53,12 +57,17 @@ try {
 const sql = renderPostgresSchema(
   rows.map((row) => row.schema),
   tableNames,
+  renderSystemTables(catalog),
 );
+// Hash com fim de linha LF: a mesma fonte dá o mesmo hash em cópia com CRLF (Windows).
+const lf = (text) => text.replace(/\r\n/g, '\n');
 const sourceHash = crypto
   .createHash('sha256')
   .update(
     rows
-      .map((row) => row.file + '\0' + crypto.createHash('sha256').update(row.source).digest('hex'))
+      .map(
+        (row) => row.file + '\0' + crypto.createHash('sha256').update(lf(row.source)).digest('hex'),
+      )
       .join('\n'),
   )
   .digest('hex');
@@ -74,7 +83,7 @@ const manifest = {
   source_schema_count: rows.length,
   source_sha256: sourceHash,
   table_catalog_file: catalogRelative,
-  table_catalog_sha256: crypto.createHash('sha256').update(catalogSource).digest('hex'),
+  table_catalog_sha256: crypto.createHash('sha256').update(lf(catalogSource)).digest('hex'),
   table_catalog_count: catalog.tables.length,
   sql_file: '0001_ethra_schema.sql',
   target_schema: 'ethra',
