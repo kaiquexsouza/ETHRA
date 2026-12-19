@@ -2,10 +2,10 @@
 """medir: nota de qualidade por arquivo do ETHRA, para acompanhar entre ciclos.
 
 Uso (da raiz do projeto ou de qualquer lugar):
-  python harness/hooks/medir.py [RAIZ]            grava harness/mapa/dados.js e imprime o resumo
-  python harness/hooks/medir.py [RAIZ] --pastas   lista as pastas que o fluxo mapa entrega aos avaliadores
-  python harness/hooks/medir.py [RAIZ] --itens    também lista cada item medido (tipo, arquivo:linha)
-  python harness/hooks/medir.py [RAIZ] --area src/pages   mede só um prefixo (mapa por área)
+  node harness/hooks/rodar.mjs medir.py [RAIZ]            grava harness/mapa/dados.js e imprime o resumo
+  node harness/hooks/rodar.mjs medir.py [RAIZ] --pastas   lista as pastas que o fluxo mapa entrega aos avaliadores
+  node harness/hooks/rodar.mjs medir.py [RAIZ] --itens    também lista cada item medido (tipo, arquivo:linha)
+  node harness/hooks/rodar.mjs medir.py [RAIZ] --area src/pages   mede só um prefixo (mapa por área)
 
 Sem dependências. Determinístico: mesma entrada, mesma saída (nada de data, hora ou ordem do disco).
 Mede só o que é contável; a opinião dos agentes entra por harness/mapa/opinioes/*.json.

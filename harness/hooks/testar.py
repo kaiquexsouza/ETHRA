@@ -4,7 +4,7 @@
 Rede final dos guardiões (harness/regras/guardioes.md), que pega também o contorno pelo shell (item 10):
 - item 4: harness/caracterizacao/esperado.txt diferente do último commit;
 - item 11: .cmd da raiz com LF ou BOM.
-Depois, se há mudança não commitada no código: npm test (inclui npm run caracterizar) e as conferências das cópias
+Depois, se há mudança não commitada no código: npm run testar:resumo (os testes do npm test, com saída curta; inclui a caracterização) e as conferências das cópias
 geradas do item 5 (check:architecture, check:postgres-model), tudo em no máximo 240 s.
 """
 import sys
@@ -21,9 +21,9 @@ from evento import avisar, bloquear, executar, git, ler_evento, raiz  # noqa: E4
 
 PASTAS_DO_CODIGO = ['src', 'base44', 'server', 'scripts', 'tests', 'migration', 'harness/caracterizacao',
                     'package.json']
-RUNNER = [['test'], ['run', '-s', 'check:architecture'], ['run', '-s', 'check:postgres-model']]
+RUNNER = [['run', '-s', 'testar:resumo'], ['run', '-s', 'check:architecture'], ['run', '-s', 'check:postgres-model']]
 LIMITE_S = 240
-CAUDA = 1800
+CAUDA = 6000   # cabe o resumo inteiro (harness/hooks/resumo.mjs: até ~60 linhas)
 
 
 def protegidos_alterados():
@@ -45,7 +45,7 @@ def runner_existe():
     if not os.path.isfile(caminho) or not shutil.which('npm'):
         return False
     with open(caminho, encoding='utf-8') as f:
-        return 'test' in json.load(f).get('scripts', {})
+        return 'testar:resumo' in json.load(f).get('scripts', {})
 
 
 def rodar_testes():

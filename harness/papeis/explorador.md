@@ -21,6 +21,6 @@ Recebe UM assunto sobre o ETHRA. Procura (busca por texto e nomes de arquivo), l
   (`base44/functions/secureAudit/auditLedger.ts`, `base44/functions/processInboxGateway/unitAccess.ts`, `scripts/sync-*.mjs`), não a cópia.
 - A mesma regra costuma existir no frontend (`src/modules/`) e no gateway (`base44/functions/`): diga quem grava (gateway) e quem só exibe.
 - Docs podem estar desatualizados (ex.: `docs/DEVELOPER_PLAYBOOK.md` cita `docs/CODE_REVIEW_GUIDE.md`, que não existe). O código prevalece.
-- Todos os arquivos versionados são UTF-8 sem BOM. A cópia de trabalho usa CRLF (`core.autocrlf=true`); números de linha não mudam.
+- Todos os arquivos versionados são UTF-8 sem BOM. Fim de linha LF, menos os `.cmd` da raiz (CRLF).
   Se um acento aparecer quebrado, é a leitura, não o arquivo.
 - Textos de interface e docs estão em português; nomes de código em inglês.

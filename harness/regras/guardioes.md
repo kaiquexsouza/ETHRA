@@ -39,7 +39,7 @@ Legenda do mecanismo:
 | `secureProcessAction/processRouting.ts` | `src/modules/processes/config/processRouting.js` | `node scripts/sync-process-routing.mjs` |
 | `cortexGateway/carePolicy.generated.ts`, `careCensus.generated.ts` | `careOperationsGateway/common.ts`, `census.ts` | `node scripts/sync-care-presence.mjs` |
 | `cortexGateway/generatedKnowledge.ts` | `contractFinancials.js` e outras | `node scripts/sync-cortex-knowledge.mjs` |
-| `harness/mapa/dados.js` | código do projeto | `python harness/hooks/medir.py` |
+| `harness/mapa/dados.js` | código do projeto | `node harness/hooks/rodar.mjs medir.py` |
 | `package-lock.json` | `package.json` | `npm` |
 | `dist/`, `dist-local/`, `harness/caracterizacao/.build/`, `node_modules/` | código do projeto e dependências | `npm run build:base44`, `npm run build`, `npm run caracterizar`, `npm ci` |
 

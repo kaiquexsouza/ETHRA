@@ -33,7 +33,7 @@ CAMINHOS = [
      GERADO + ' (fonte careOperationsGateway/; node scripts/sync-care-presence.mjs)'),
     (r'^base44/functions/cortexGateway/generatedKnowledge\.ts$',
      GERADO + ' (node scripts/sync-cortex-knowledge.mjs)'),
-    (r'^harness/mapa/dados\.js$', GERADO + ' (python harness/hooks/medir.py)'),
+    (r'^harness/mapa/dados\.js$', GERADO + ' (node harness/hooks/rodar.mjs medir.py)'),
     (r'(^|/)package-lock\.json$', GERADO + ' (npm; instalar dependência exige pedido, item 9)'),
     (r'^(dist|dist-local|harness/caracterizacao/\.build)/|(^|/)node_modules/', GERADO + ' (build ou npm ci)'),
 ]

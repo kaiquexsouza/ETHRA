@@ -16,10 +16,9 @@ que o pedido indicar. Use o modelo de raciocínio mais forte disponível.
 
 - `git diff` (com `--stat`, `--cached`, `--ignore-cr-at-eol`, `-w`), `git show`, `git log`, `git status`, `git blame`.
 - Checagens que não gravam: `npm run typecheck`, `npm run lint`, `npm run check:functions`, `npm run check:architecture`,
-  `npm run check:portability`. Saída delas vira evidência como qualquer outra; falha conta como BLOQUEIA.
-  Não use `npm run format:check`: na cópia de trabalho (CRLF, `core.autocrlf=true`) ele acusa todos os arquivos.
+  `npm run check:portability`, `npm run format:check`. Saída delas vira evidência como qualquer outra; falha conta como BLOQUEIA.
 - Decodificação (item 4 da tarefa): `git diff --ignore-cr-at-eol --stat`, `git show HEAD:<arq>` e
-  `python -I -c "import sys;b=open(sys.argv[1],'rb').read();print('BOM' if b[:3]==b'\xef\xbb\xbf' else 'sem BOM');b.decode('utf-8')" <arq>`
+  `py -3 -I -c "import sys;b=open(sys.argv[1],'rb').read();print('BOM' if b[:3]==b'\xef\xbb\xbf' else 'sem BOM');b.decode('utf-8')" <arq>`
   (erro de decodificação = não é UTF-8).
 - Proibido: tudo que grava ou muda estado (`format`, `lint:fix`, `generate:*`, sync sem `--check`, `npm test`, `caracterizar`,
   `npm install`, `git add/commit/stash/checkout/restore/reset`) e tudo da seção **Nunca** do `AGENTS.md`.

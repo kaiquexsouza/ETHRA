@@ -13,31 +13,31 @@
   },
   "hooks": {
     "SessionStart": [
-      { "hooks": [{ "type": "command", "command": "python \"${CLAUDE_PROJECT_DIR}/harness/hooks/lembrar.py\"", "timeout": 10 }] }
+      { "hooks": [{ "type": "command", "command": "node \"${CLAUDE_PROJECT_DIR}/harness/hooks/rodar.mjs\" lembrar.py", "timeout": 10 }] }
     ],
     "UserPromptSubmit": [
-      { "hooks": [{ "type": "command", "command": "python \"${CLAUDE_PROJECT_DIR}/harness/hooks/diario.py\"", "timeout": 10 }] }
+      { "hooks": [{ "type": "command", "command": "node \"${CLAUDE_PROJECT_DIR}/harness/hooks/rodar.mjs\" diario.py", "timeout": 10 }] }
     ],
     "PostToolUseFailure": [
-      { "hooks": [{ "type": "command", "command": "python \"${CLAUDE_PROJECT_DIR}/harness/hooks/diario.py\"", "timeout": 10 }] }
+      { "hooks": [{ "type": "command", "command": "node \"${CLAUDE_PROJECT_DIR}/harness/hooks/rodar.mjs\" diario.py", "timeout": 10 }] }
     ],
     "PreToolUse": [
       {
         "matcher": "Bash|PowerShell|Edit|Write|MultiEdit|NotebookEdit",
-        "hooks": [{ "type": "command", "command": "python \"${CLAUDE_PROJECT_DIR}/harness/hooks/guarda.py\"", "timeout": 15 }]
+        "hooks": [{ "type": "command", "command": "node \"${CLAUDE_PROJECT_DIR}/harness/hooks/rodar.mjs\" guarda.py", "timeout": 15 }]
       }
     ],
     "PostToolUse": [
       {
         "matcher": "Edit|Write|MultiEdit|NotebookEdit",
-        "hooks": [{ "type": "command", "command": "python \"${CLAUDE_PROJECT_DIR}/harness/hooks/verificar.py\"", "timeout": 20 }]
+        "hooks": [{ "type": "command", "command": "node \"${CLAUDE_PROJECT_DIR}/harness/hooks/rodar.mjs\" verificar.py", "timeout": 20 }]
       }
     ],
     "Stop": [
       {
         "hooks": [
-          { "type": "command", "command": "python \"${CLAUDE_PROJECT_DIR}/harness/hooks/cobrar.py\"", "timeout": 10 },
-          { "type": "command", "command": "python \"${CLAUDE_PROJECT_DIR}/harness/hooks/testar.py\"", "timeout": 300 }
+          { "type": "command", "command": "node \"${CLAUDE_PROJECT_DIR}/harness/hooks/rodar.mjs\" cobrar.py", "timeout": 10 },
+          { "type": "command", "command": "node \"${CLAUDE_PROJECT_DIR}/harness/hooks/rodar.mjs\" testar.py", "timeout": 300 }
         ]
       }
     ]

@@ -22,7 +22,7 @@
 ### Ambiente desta cópia (Windows, `core.autocrlf=true`)
 
 - Sem `node_modules`: rode `npm ci` (é livre).
-- Falham só por CRLF, não por regressão: o teste "Knowledge generation stays synchronized", `format:check` em arquivos antigos e `sync-care-presence --check` / `sync-audit-ledger --check`. Não regenerar esses arquivos nesta cópia.
+- As falhas por CRLF acabaram em 19/12/2026 (cópia convertida para LF): `npm test` e `format:check` têm de passar sem exceção.
 - `check:postgres-model` passa (o hash já é com LF).
 
 ## 2. Blocos
@@ -35,7 +35,7 @@ Separar `server/local/data.mjs` em núcleo comum + motor SQLite, sem mudar compo
 - Motor (interface): `compile(schema, query)`, `field(schema, campo)`, `readRaw`, `selectDocs`, `rowMatches(entidade, linha, sql, params)`, `insert`, `update`, `remove`, `activeUnits(userId, orgId)`, `processChildSql(sqlDoPai)`, `atomic(work)`, `transaction`, `nextSequence`.
 - O núcleo recebe `guard.read` e `guard.write`. No SQLite, os dois são o `guarded` atual. Parâmetros continuam `?`; o motor PostgreSQL troca por `$n` fora de aspas.
 - `policy.mjs` continua igual (já recebe o compilador como parâmetro).
-- **Pronto quando:** `npm test` igual ao de antes (só a falha de CRLF), sem `node:sqlite` fora dos motores SQLite.
+- **Pronto quando:** `npm test` igual ao de antes (sem falhas), sem `node:sqlite` fora dos motores SQLite.
 
 > **Prompt:** Leia docs/PLANO_TERMINO_BANCO.md e faça o Bloco 1: separe server/local/data.mjs em núcleo comum (server/local/data/repository.mjs) e motor SQLite, sem mudar comportamento. Rode npm test antes e depois; o resultado tem de ser o mesmo. Commit ao fim.
 
@@ -106,6 +106,6 @@ Uma correção por vez, cada uma com teste que falha no código antigo (base `te
 
 ## 3. Ao terminar
 
-- `npm run check` verde (fora as falhas de CRLF desta cópia).
+- `npm run check` verde.
 - Atualizar o andamento das etapas 5, 6, 7 e 11 em `docs/PLANO_SAIDA_BASE44.md`.
 - Depois disso, o que segue é remover o Base44 (etapas 2 a 4), quando o dono pedir.
