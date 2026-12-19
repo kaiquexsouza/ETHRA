@@ -1,16 +1,13 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { parseJsonc } from '../../../server/local/data/jsonc.mjs';
-import { snakeCase } from '../postgres-schema.mjs';
+import { parseJsonc } from '../../server/local/data/jsonc.mjs';
 
-const defaultRoot = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '../../..');
-export const META_COLUMNS = ['id', 'created_date', 'updated_date', 'created_by'];
-
+const defaultRoot = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '../..');
 const readJsonc = (file) => parseJsonc(fs.readFileSync(file, 'utf8'));
 
-// Tudo que a migração precisa saber do modelo, lido das mesmas fontes do gerador.
-export function loadMigrationModel(root = defaultRoot) {
+// Schemas ativos e catálogos de server/schemas/ (tabelas, relações, restrições).
+export function loadSchemaCatalogs(root = defaultRoot) {
   const retired = new Set(
     JSON.parse(fs.readFileSync(path.join(root, 'scripts/retired-artifacts.json'), 'utf8')),
   );
@@ -36,8 +33,6 @@ export function loadMigrationModel(root = defaultRoot) {
   };
 }
 
-export const columnName = (property) => snakeCase(property);
-
 // Alvos de uma coluna *_id: { targets } , { exception } ou null quando falta decisão.
 export function resolveRelation(relations, entity, column) {
   const specific = entity + '.' + column;
@@ -50,13 +45,13 @@ export function resolveRelation(relations, entity, column) {
   return null;
 }
 
-export const statusField = (rule) => rule.status_field || 'status';
+const statusField = (rule) => rule.status_field || 'status';
 
 export const isReferenceColumn = (name, property) =>
   name.endsWith('_id') && property?.type === 'string';
 
 // Problemas nos catálogos de relações e restrições; lista vazia = catálogo coerente.
-export function modelIssues(model) {
+export function catalogIssues(model) {
   const issues = [];
   const used = new Set();
   for (const [entity, schema] of model.schemas) {

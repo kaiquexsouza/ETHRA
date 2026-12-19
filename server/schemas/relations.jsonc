@@ -1,6 +1,6 @@
 // Alvo de cada coluna *_id do ETHRA (docs/DESENHO_MODELO_POSTGRES.md, item 3).
 // Chave "coluna" vale em toda tabela; "Entidade.coluna" prevalece. Lista = alvo depende da linha.
-// Toda coluna *_id de entidade ativa precisa de alvo ou de exceção com motivo (tests/data-migration.test.mjs).
+// Toda coluna *_id de entidade ativa precisa de alvo ou de exceção com motivo (tests/schema-catalogs.test.mjs).
 {
   "version": 1,
   "suffixes": {

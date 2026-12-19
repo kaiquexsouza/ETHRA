@@ -64,7 +64,7 @@ e [variáveis de ambiente Vite](https://vite.dev/guide/env-and-mode.html).
 ## Executar no seu PC, sem Base44
 
 Esta cópia inclui um runtime **local de desenvolvimento** com login, SQLite persistente,
-arquivos privados e execução dos 30 gateways existentes. As telas e os services continuam
+arquivos privados e execução dos 29 gateways existentes. As telas e os services continuam
 usando as mesmas fronteiras de domínio. Não contém banco nem PDFs do hospital.
 
 Use **Node.js 24.x LTS**. No Windows, abra `INICIAR-ETHRA.cmd`; para preparar pelo terminal:
@@ -133,12 +133,12 @@ plataforma; a execução das functions em Deno não faz parte do comando de vali
 | --------------------------------- | ----------------------------------------------------------------------------------------------------------------------- |
 | `npm run format:check`            | Formatação das fontes próprias e documentação                                                                           |
 | `npm run check:architecture`      | Imports locais, camadas, ciclos, rotas/permissões, schemas, ausência do LAB e acoplamento de provider fora dos adapters |
-| `npm run check:portability`       | Runtime ETHRA, Data Port, confinamento do SDK Base44 e consistência dos 30 adapters server-side                         |
+| `npm run check:portability`       | Runtime ETHRA, Data Port, confinamento do SDK Base44 e consistência dos 29 adapters server-side                         |
 | `npm run generate:postgres-model` | Regenera o baseline PostgreSQL a partir dos schemas ativos                                                              |
 | `npm run check:postgres-model`    | Detecta drift entre os 123 JSONC ativos e o alvo PostgreSQL                                                             |
 | `npm run typecheck`               | Tipos do frontend, incluindo módulos/configuração/hooks; sem emitir arquivos                                            |
 | `npm run lint`                    | Regras e imports não utilizados nas fontes próprias cobertas pelo ESLint                                                |
-| `npm run check:functions`         | Bundle dos 30 entrypoints; resolve os imports locais sem executar funções                                               |
+| `npm run check:functions`         | Bundle dos 29 entrypoints; resolve os imports locais sem executar funções                                               |
 | `npm test`                        | 1.615 testes isolados nesta revisão; um é ignorado sem o pacote oficial SIGTAP                                          |
 | `npm run build`                   | Build local de desenvolvimento, em `dist-local`                                                                         |
 | `npm run build:base44`            | Build do frontend com runtime Base44, em `dist` (comando usado na Vercel)                                               |
