@@ -1,0 +1,92 @@
+// Restrições do esquema PostgreSQL de produção (docs/DESENHO_MODELO_POSTGRES.md, itens 5 e 6).
+// Fonte única: o relatório de migração lê daqui agora; o gerador da etapa 6 lerá depois.
+// unique: linha com coluna vazia fica fora; "except_status" libera o valor; "only_status" restringe.
+{
+  "version": 1,
+  "unique": [
+    { "entity": "Contract", "columns": ["organization_id", "contract_number"] },
+    { "entity": "Process", "columns": ["unit_id", "protocol_number"] },
+    { "entity": "Process", "columns": ["unit_id", "year", "sequence"] },
+    {
+      "entity": "ContractAddendum",
+      "columns": ["contract_id", "addendum_number"],
+      "except_status": ["cancelled"],
+    },
+    { "entity": "Supplier", "columns": ["organization_id", "cnpj"] },
+    { "entity": "Organization", "columns": ["cnpj"] },
+    { "entity": "Patient", "columns": ["organization_id", "cpf"] },
+    { "entity": "Patient", "columns": ["organization_id", "cns"] },
+    { "entity": "Patient", "columns": ["organization_id", "medical_record_number"] },
+    { "entity": "HealthProfessional", "columns": ["organization_id", "cns"] },
+    {
+      "entity": "HealthProfessional",
+      "columns": ["organization_id", "council", "council_number", "council_uf"],
+    },
+    { "entity": "UserUnit", "columns": ["user_id", "unit_id"], "except_status": ["inactive"] },
+    { "entity": "InventoryBalance", "columns": ["location_id", "product_id"] },
+    { "entity": "InventoryBatch", "columns": ["location_id", "product_id", "lot_number"] },
+    {
+      "entity": "ContractMonthlyLimit",
+      "columns": ["contract_id", "competence"],
+      "except_status": ["cancelled"],
+    },
+    { "entity": "BillingCompetence", "columns": ["unit_id", "competence"] },
+    {
+      "entity": "BillingBatch",
+      "columns": ["unit_id", "competence", "payer_type", "billing_type", "request_key"],
+    },
+    { "entity": "CommandExecution", "columns": ["command_id"] },
+    {
+      "entity": "AuditLedgerEvent",
+      "columns": ["organization_id", "sequence"],
+      "status_field": "chain_status",
+      "only_status": ["valid"],
+    },
+
+    // Números gerados, na unidade.
+    { "entity": "BillingBatch", "columns": ["unit_id", "batch_number"] },
+    { "entity": "CareAppointment", "columns": ["unit_id", "appointment_number"] },
+    { "entity": "ClinicalVisit", "columns": ["unit_id", "visit_number"] },
+    { "entity": "DataProtectionCase", "columns": ["unit_id", "case_number"] },
+    { "entity": "InventoryCount", "columns": ["unit_id", "count_number"] },
+    { "entity": "InventoryPurchaseReceipt", "columns": ["unit_id", "receipt_number"] },
+    { "entity": "InventoryRequest", "columns": ["unit_id", "request_number"] },
+    { "entity": "MaintenanceWorkOrder", "columns": ["unit_id", "order_number"] },
+    { "entity": "QuotationMap", "columns": ["unit_id", "map_number"] },
+    { "entity": "RegulationRequest", "columns": ["unit_id", "request_number"] },
+    { "entity": "SecurityIncident", "columns": ["unit_id", "incident_number"] },
+    { "entity": "SurgicalCase", "columns": ["unit_id", "case_number"] },
+
+    // Código de cadastro com unidade.
+    { "entity": "BedResource", "columns": ["unit_id", "code"] },
+    { "entity": "BillingSourceSystem", "columns": ["unit_id", "code"] },
+    { "entity": "CareResource", "columns": ["unit_id", "code"] },
+    {
+      "entity": "FinancialAccount",
+      "columns": ["unit_id", "code"],
+      "only_status": ["active"],
+    },
+    { "entity": "FundingSource", "columns": ["unit_id", "code"] },
+    { "entity": "HospitalAsset", "columns": ["unit_id", "asset_code"] },
+    { "entity": "InventoryLocation", "columns": ["unit_id", "code"] },
+    { "entity": "ParliamentaryAmendment", "columns": ["unit_id", "code"] },
+    { "entity": "QueueDefinition", "columns": ["unit_id", "code"] },
+    { "entity": "QueuePriority", "columns": ["unit_id", "code"] },
+    { "entity": "WorkDemand", "columns": ["unit_id", "code"] },
+    { "entity": "WorkPlan", "columns": ["unit_id", "code"] },
+    { "entity": "WorkPlanGoal", "columns": ["unit_id", "code"] },
+
+    // Código de cadastro sem unidade, na organização.
+    { "entity": "BillingSpecialty", "columns": ["organization_id", "code"] },
+    { "entity": "Department", "columns": ["organization_id", "code"] },
+    { "entity": "InventoryMaterialType", "columns": ["organization_id", "code"] },
+    { "entity": "InventoryProduct", "columns": ["organization_id", "code"] },
+    { "entity": "InventoryProductGroup", "columns": ["organization_id", "code"] },
+    { "entity": "InventoryProductSubgroup", "columns": ["organization_id", "code"] },
+    { "entity": "ProcedureCatalog", "columns": ["organization_id", "code"] },
+    { "entity": "Unit", "columns": ["organization_id", "code"] },
+    { "entity": "UnitOfMeasure", "columns": ["organization_id", "code"] },
+  ],
+  // Item 6: NOT NULL nas colunas que têm valor padrão; texto obrigatório não pode ser ''.
+  "not_null": { "columns_with_default": true, "required_text_not_empty": true },
+}
