@@ -5,6 +5,10 @@ e os repositórios públicos do Fabio Akita (o que foi e o que não foi lido est
 **Como usar:** um bloco por vez, na ordem, cada um numa sessão nova, colando o prompt do bloco. O Bloco 0 é urgente.
 Cada bloco termina com prova e um commit (sem coautor, sem push).
 
+**Andamento (19/12/2026):** Blocos 0 a 4 e 6 feitos e provados. Custo das provas com agentes: sessão nova US$ 0,06, `pesquisador` US$ 0,02,
+`executor` US$ 0,11, `revisor` US$ 0,52 (achou os dois defeitos plantados). Falta o Bloco 5 (worktrees prontas) e, no Bloco 6, mover a
+memória automática para o repositório com aprovação item por item.
+
 ## 1. Resumo
 
 1. **O harness está bem desenhado, mas desligado nesta máquina.** Os 7 hooks chamam `python`, que aqui não roda.

@@ -15,6 +15,8 @@
 ## Próximo passo
 
 1. Bloco 5 do harness. A tarefa medida é o **Bloco 1 do banco** (separar `server/local/data.mjs` em núcleo e motor): fazer um faz o outro.
+   Worktrees prontas: `../ETHRA-medir-sonnet` e `../ETHRA-medir-opus` (branches `medir-sonnet` e `medir-opus`). O dono roda uma sessão em
+   cada, uma depois da outra, com o prompt do Bloco 1 do banco; depois o `revisor` julga os dois diffs sem saber quem fez qual.
 2. Depois, Bloco 2 do banco (motor PostgreSQL).
 
 ## Premissas conferidas
@@ -29,6 +31,8 @@
   mensagem do dono e no fim do turno prende a sessão. Custo se errado: trocar uma linha em `harness/hooks/rodar.mjs`.
 - As regras de negócio foram para um arquivo só (`harness/regras/regras-de-negocio.md`), não espalhadas por área. Porquê: cada regra cruza
   tela e gateway. Custo se errado: recortar o arquivo.
+- As provas dos hooks ficam em `harness/testes/`, fora do `npm test`. Porquê: levavam o fim de cada turno de ~25 s para ~65 s. Custo se
+  errado: mover de volta para `tests/`.
 
 ## Estacionamento (fora do bloco, uma linha cada)
 

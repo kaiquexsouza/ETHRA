@@ -153,7 +153,7 @@ test(
 );
 
 test('referência arquivo:linha quebrada é acusada', async () => {
-  const { referenceIssues } = await import('../scripts/check-harness-references.mjs');
+  const { referenceIssues } = await import('../../scripts/check-harness-references.mjs');
   const ler = () => ['a', '', 'c'];
   const conferir = (texto) => referenceIssues(texto, ['src/a.js'], ler).issues.length;
   assert.equal(conferir('`src/a.js:1` e `a.js:1-3` (:3)'), 0);

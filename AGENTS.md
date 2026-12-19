@@ -54,7 +54,7 @@ Motivos e mecanismos: `harness/regras/guardioes.md`. Barrados por hooks do Claud
 ## Comandos (Node 24)
 
 - `npm ci`; `npm run dev` (local); `npm run local:setup` e `npm run local:start`; demo: `npm run local:demo`; `npm run build` (`dist-local/`); `npm run build:base44` (`dist/`, Vercel).
-- `npm run testar:resumo`: os mesmos testes do `npm test` com saída curta; prefira este. `npm run local:check`: só os do servidor local.
+- `npm run testar:resumo`: os mesmos testes do `npm test` com saída curta; prefira este. `npm run local:check`: só os do servidor local. `npm run testar:harness`: provas dos hooks.
 - `npm run check`: formato, referências, arquitetura, portabilidade, tipos, lint, functions, testes e build.
 - Caracterização (foto do comportamento atual, inclusive o errado): `npm run caracterizar` (também roda nos testes); contrato em `harness/caracterizacao/README.md`, novos casos pelo fluxo `harness/fluxos/caracterizar.md`.
 

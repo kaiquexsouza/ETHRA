@@ -7,7 +7,8 @@ const LINHAS_POR_FALHA = 7;
 const MAX_FALHAS = 6;
 const MAX_NOMES = 10;
 
-const cortar = (linha) => (linha.length > LARGURA ? `${linha.slice(0, LARGURA)}… [cortada]` : linha);
+const cortar = (linha) =>
+  linha.length > LARGURA ? `${linha.slice(0, LARGURA)}… [cortada]` : linha;
 
 function detalhe(erro, stderr) {
   const causa = erro?.cause ?? erro;
@@ -16,7 +17,9 @@ function detalhe(erro, stderr) {
     causa === 'test failed' && stderr
       ? stderr
       : String(causa?.stack || causa?.message || causa || 'sem detalhe');
-  const linhas = texto.split('\n').filter((l) => l.trim() && !/node:(internal|async_hooks)/.test(l));
+  const linhas = texto
+    .split('\n')
+    .filter((l) => l.trim() && !/node:(internal|async_hooks)/.test(l));
   return linhas.slice(0, LINHAS_POR_FALHA).map((l) => `    ${cortar(l.trim())}`);
 }
 
@@ -43,7 +46,9 @@ export default async function* resumo(eventos) {
     `testes: ${c.tests ?? '?'} | passam: ${c.passed ?? '?'} | falham: ${falhas.length} | pulados: ${c.skipped ?? '?'} | ${segundos} s`,
   ];
   for (const f of falhas.slice(0, MAX_FALHAS)) {
-    const onde = f.file ? ` (${path.relative(process.cwd(), f.file).replaceAll('\\', '/')}:${f.line ?? 1})` : '';
+    const onde = f.file
+      ? ` (${path.relative(process.cwd(), f.file).replaceAll('\\', '/')}:${f.line ?? 1})`
+      : '';
     linhas.push(cortar(`FALHA ${f.name}${onde}`), ...detalhe(f.details?.error, stderr.get(f.file)));
   }
   const resto = falhas.slice(MAX_FALHAS);
