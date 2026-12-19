@@ -11,7 +11,7 @@ import sys
 
 # ======================================================================= ÚNICO trecho dependente da ferramenta
 # Claude Code. Campos conferidos em code.claude.com/docs/en/hooks (2026-12-10):
-# comuns: session_id, hook_event_name; UserPromptSubmit: prompt; Pre/PostToolUse: tool_name, tool_input;
+# comuns: session_id, hook_event_name; SessionStart: source (startup, resume, clear, compact); UserPromptSubmit: prompt; Pre/PostToolUse: tool_name, tool_input;
 # PostToolUseFailure: error; Stop/SubagentStop: stop_hook_active. Edit/Write: file_path; NotebookEdit: notebook_path;
 # Bash/PowerShell: command.
 VAR_RAIZ = 'CLAUDE_PROJECT_DIR'
@@ -29,6 +29,7 @@ def _normalizar(bruto):
             'command': str(entrada.get('command') or ''),
             'file_path': str(entrada.get('file_path') or entrada.get('notebook_path') or ''),
         },
+        'origem': str(bruto.get('source') or ''),
         'erro': str(bruto.get('error') or ''),
         'sessao': str(bruto.get('session_id') or ''),
         'ja_continuando': bool(bruto.get('stop_hook_active')),

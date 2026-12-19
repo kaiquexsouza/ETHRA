@@ -6,6 +6,10 @@ ETHRA Hospital OS: gestão hospitalar (compras e contratações, contratos, esto
 
 - Leia `harness/aprendizado/INDICE.md` (lições aprendidas, uma por linha) e abra a lição de `harness/aprendizado/licoes/` relacionada à tarefa.
 - Ao fim do trabalho, se `harness/aprendizado/diario/` tiver itens `- [ ]`, acione o papel `aprendiz` (`harness/papeis/aprendiz.md`) antes de encerrar.
+- `harness/estado/ATUAL.md` (até 60 linhas) diz onde paramos: pedido do dono, bloco, próximo passo, decisões tomadas sozinho (`Decisão: X; porquê; custo se errado`) e assuntos fora do bloco. O `lembrar` mostra no início e após compactação; atualize ao fechar cada bloco.
+- Antes de criar módulo novo ou passar de ~30 chamadas: escreva até 3 premissas que, se falsas, jogam o trabalho fora; confira no código as que der e pergunte as outras ao dono.
+- Um bloco por sessão: ao fechar, sugira ao dono abrir outra. Assunto novo, sessão nova.
+- Três tentativas sem avanço no mesmo erro: pare, registre em `ATUAL.md` e mude de abordagem ou pergunte.
 
 ## Não mexer sem pedido explícito
 
